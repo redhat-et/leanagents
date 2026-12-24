@@ -34,7 +34,9 @@ JSON. See the [benchmark plan](cuad-benchmark-plan.md) and the
    of 44 MiB, so the memory request was half as large. *(Measured, one model)*
 2. **Tell the agent what it has.** Models expect an ordinary Linux machine. One
    model tried Python in 15% of its shell calls, and the image had no Python. List
-   the available and the missing tools in the prompt. *(Test in progress)*
+   the available and the missing tools in the prompt. In our test, this reduced
+   the failed shell calls from 16% to 7%. It didn't save model calls or tokens,
+   because the model found another way. *(Measured, 40 contracts)*
 3. **Generate this list from the image.** A list written by hand becomes wrong
    when the image changes. *(Idea)*
 4. **Read the traces.** Failed commands show which tools are missing, and unused
@@ -45,8 +47,9 @@ JSON. See the [benchmark plan](cuad-benchmark-plan.md) and the
 1. **Start from a hardened or minimal base image**, and leave out the package
    manager. In one run, a model tried to install Python. The package manager
    needed more memory than the agent, and 4 of 10 agents were killed. *(Observed)*
-2. **Include the few common tools that models use often**, such as `jq`. *(Test in
-   progress)*
+2. **Include the few common tools that models use often**, such as `jq`,
+   `grep` and `sed`. Without `grep` and `sed`, 19% of the shell calls used a missing
+   command. *(Observed)*
 3. **Test the image that you release.** Our development image had other tools than
    the release image, so our tests showed problems that users wouldn't have.
    *(Observed)*
