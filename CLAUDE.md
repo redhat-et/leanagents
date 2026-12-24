@@ -60,4 +60,4 @@ Run everything from `bench/cuad`.
   built-ins and coreutils there.
 - Scripts must also work with bash 3.2 on macOS. Use `uv` for Python.
 - Markdown: sentence case headings, blank lines around lists and code blocks,
-  `1.` for every item of a numbered list.
+  numbered lists as `1.`, `2.`, `3.`.
