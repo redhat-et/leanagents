@@ -29,7 +29,9 @@ JSON. See the [benchmark plan](cuad-benchmark-plan.md) and the
 ## Choose the tools
 
 1. **Give the agent only the tools that the task needs.** If it only reads and
-   writes files, leave out the shell. *(Test in progress)*
+   writes files, don't enable the tool that runs shell commands. In our test, the
+   agent did the same job without it. The highest memory peak was 15 MiB instead
+   of 44 MiB, so the memory request was half as large. *(Measured, one model)*
 2. **Tell the agent what it has.** Models expect an ordinary Linux machine. One
    model tried Python in 15% of its shell calls, and the image had no Python. List
    the available and the missing tools in the prompt. *(Test in progress)*
@@ -114,3 +116,5 @@ JSON. See the [benchmark plan](cuad-benchmark-plan.md) and the
 - How much memory and CPU does OpenShell add per agent and per node?
 - How do agents that wait for work compare with agents that run once?
 - Which of these recommendations can a tool check automatically?
+- When is an image without a shell, or built from scratch, worth the effort? For
+  most agents, this is probably more protection than they need.
