@@ -1,0 +1,148 @@
+"""A fake OpenAI-compatible model server that plays the contract task.
+
+It reads the contract with the agent's own tools, writes an answer file, and
+says DONE. Use it to test the setup without a model, and to run many agents
+without the model server becoming the bottleneck.
+
+Usage: python3 mock_llm.py [--port 8080] [--delay 2.0] [--rate 50]
+"""
+
+import argparse
+import json
+import re
+import signal
+import sys
+import time
+import uuid
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+KEYS = [
+    "parties", "agreement_date", "expiration_date", "renewal_term", "renewal_notice",
+    "governing_law", "termination_for_convenience", "assignment", "liability_cap",
+    "audit_rights",
+]
+ANSWER = json.dumps(
+    {k: {"answer": "Example answer from the mock model. " * 3, "quote": None} for k in KEYS},
+    indent=2,
+)
+NEXT_OFFSET = re.compile(r"offset\W{1,3}(\d+)")
+
+
+def text_of(message: dict) -> str:
+    content = message.get("content") or ""
+    if isinstance(content, list):
+        return "".join(part.get("text", "") for part in content)
+    return content
+
+
+def find_tool(tools: list, *names: str) -> tuple[str, str] | None:
+    """Return the name and the path parameter of the first matching tool."""
+    for tool in tools:
+        fn = tool["function"]
+        if fn["name"] in names:
+            props = fn["parameters"].get("properties", {})
+            path = next(p for p in props if p.lower().replace("_", "") in ("path", "filepath"))
+            return fn["name"], path
+    return None
+
+
+def decide(request: dict) -> tuple[str | None, tuple[str, dict] | None]:
+    """Choose the next step from the conversation so far: a text or a tool call."""
+    messages, tools = request["messages"], request.get("tools") or []
+    read = find_tool(tools, "read_file", "read")
+    write = find_tool(tools, "write_file", "write")
+    prompt = next((text_of(m) for m in messages
+                   if m["role"] == "user" and "/contracts/" in text_of(m)), "")
+    paths = re.findall(r"/\S+/(?:contracts/\w+\.txt|out/\w+\.json)", prompt)
+    if not (read and write and len(paths) >= 2):
+        return "Contract register", None  # for example, a request for a title
+
+    results = [text_of(m) for m in messages if m["role"] == "tool"]
+    calls = [c["function"]["name"] for m in messages for c in m.get("tool_calls") or []]
+    if write[0] in calls:
+        return "DONE", None
+    if not results:
+        return None, (read[0], {read[1]: paths[0]})
+    more = NEXT_OFFSET.search(results[-1][-300:])
+    if more:
+        return None, (read[0], {read[1]: paths[0], "offset": int(more[1])})
+    return None, (write[0], {write[1]: paths[1], "content": ANSWER})
+
+
+class Handler(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+    delay, rate = 0.0, 0.0
+
+    def do_GET(self) -> None:
+        self.reply(200, "application/json", b'{"object":"list","data":[]}')
+
+    def do_POST(self) -> None:
+        raw = self.rfile.read(int(self.headers["Content-Length"]))
+        request = json.loads(raw)
+        text, call = decide(request)
+        output = text or json.dumps(call[1])
+        tokens = max(1, len(output) // 4)
+        usage = {"prompt_tokens": len(raw) // 4, "completion_tokens": tokens,
+                 "total_tokens": len(raw) // 4 + tokens}
+        print(json.dumps({
+            "agent": self.headers.get("User-Agent", "")[:40], "prompt_tokens": len(raw) // 4,
+            "tools": len(request.get("tools") or []), "messages": len(request["messages"]),
+            "step": call[0] if call else "text",
+        }), flush=True)
+
+        message: dict = {"role": "assistant"}
+        if call:
+            message["tool_calls"] = [{
+                "index": 0, "id": f"call_{uuid.uuid4().hex[:12]}", "type": "function",
+                "function": {"name": call[0], "arguments": json.dumps(call[1])},
+            }]
+        else:
+            message["content"] = text
+        finish = "tool_calls" if call else "stop"
+        base = {"id": "mock", "created": int(time.time()), "model": request.get("model", "")}
+
+        time.sleep(self.delay + (tokens / self.rate if self.rate else 0))
+        if not request.get("stream"):
+            body = base | {"object": "chat.completion", "usage": usage, "choices": [
+                {"index": 0, "message": message, "finish_reason": finish}]}
+            self.reply(200, "application/json", json.dumps(body).encode())
+            return
+        base["object"] = "chat.completion.chunk"
+        chunks = [
+            base | {"choices": [{"index": 0, "delta": message, "finish_reason": None}]},
+            base | {"choices": [{"index": 0, "delta": {}, "finish_reason": finish}]},
+            base | {"choices": [], "usage": usage},
+        ]
+        stream = "".join(f"data: {json.dumps(c)}\n\n" for c in chunks) + "data: [DONE]\n\n"
+        self.reply(200, "text/event-stream", stream.encode())
+
+    def reply(self, status: int, content_type: str, body: bytes) -> None:
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *args: object) -> None:
+        pass
+
+
+class Server(ThreadingHTTPServer):
+    daemon_threads = True
+    request_queue_size = 512
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--port", type=int, default=8080)
+    parser.add_argument("--delay", type=float, default=2.0, help="seconds before each answer")
+    parser.add_argument("--rate", type=float, default=50.0, help="output tokens per second")
+    args = parser.parse_args()
+    Handler.delay, Handler.rate = args.delay, args.rate
+    # As process 1 in a container, Python ignores SIGTERM without a handler.
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+    Server(("", args.port), Handler).serve_forever()
+
+
+if __name__ == "__main__":
+    main()

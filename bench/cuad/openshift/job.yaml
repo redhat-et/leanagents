@@ -1,0 +1,77 @@
+# Template: scripts/run.sh fills in the @...@ values.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: "@RUN@"
+  labels:
+    app: lean-bench
+    agent: "@AGENT@"
+spec:
+  completionMode: Indexed
+  completions: @PODS@
+  parallelism: @PODS@
+  # Never repeat a failed Pod: a failure is a result.
+  backoffLimitPerIndex: 0
+  template:
+    metadata:
+      labels:
+        app: lean-bench
+        agent: "@AGENT@"
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 10
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: agent
+          image: "@IMAGE@"
+          command: ["/bin/sh", "/config/bench/run-agent.sh"]
+          env:
+            - name: AGENT
+              value: "@AGENT@"
+            - name: CONTRACT_LIMIT
+              value: "@CONTRACT_LIMIT@"
+          envFrom:
+            - secretRef:
+                name: llm-secret
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: "@CPU_REQUEST@"
+              memory: "@MEMORY_REQUEST@"
+            limits:
+              memory: "@MEMORY_LIMIT@"
+          volumeMounts:
+            - name: workspace
+              mountPath: /workspace
+            - name: contracts
+              mountPath: /workspace/contracts
+              readOnly: true
+            - name: agent-config
+              mountPath: /config/agent
+              readOnly: true
+            - name: bench
+              mountPath: /config/bench
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: workspace
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}
+        - name: contracts
+          configMap:
+            name: contracts
+        - name: agent-config
+          configMap:
+            name: "@AGENT@-config"
+        - name: bench
+          configMap:
+            name: bench

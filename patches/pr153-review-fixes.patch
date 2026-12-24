@@ -1,0 +1,103 @@
+diff --git a/internal/openai/retry.go b/internal/openai/retry.go
+index ed50d4c..62fd5c6 100644
+--- a/internal/openai/retry.go
++++ b/internal/openai/retry.go
+@@ -70,6 +70,12 @@ func (p *OpenAICompatProvider) send(ctx context.Context, body []byte) (
+ 			}
+ 			_, _ = io.CopyN(io.Discard, resp.Body, 64<<10)
+ 			_ = resp.Body.Close()
++			// The error body can stall until the attempt times out.
++			if ctxErr := attemptCtx.Err(); ctxErr != nil {
++				cancel()
++				return nil, nil, fmt.Errorf("reading the body of status %d: %w",
++					resp.StatusCode, ctxErr)
++			}
+ 		}
+ 		cancel()
+ 		slog.Warn("LLM request failed, retrying", append(attrs, "wait", wait)...)
+diff --git a/internal/openai/retry_test.go b/internal/openai/retry_test.go
+index 28a18c4..596f1a0 100644
+--- a/internal/openai/retry_test.go
++++ b/internal/openai/retry_test.go
+@@ -104,6 +104,28 @@ func TestTimeoutIsNotRetried(t *testing.T) {
+ 	}
+ }
+ 
++func TestStalledErrorBodyIsNotRetried(t *testing.T) {
++	p, calls := serve(t, 5, func(_ int32, w http.ResponseWriter, r *http.Request) {
++		w.WriteHeader(http.StatusServiceUnavailable)
++		w.(http.Flusher).Flush()
++		select {
++		case <-r.Context().Done():
++		case <-time.After(2 * time.Second):
++		}
++	})
++	p.timeout = 50 * time.Millisecond
++	_, completeErr := p.Complete(context.Background(), "system", "hi")
++	_, streamErr := ask(context.Background(), p)
++	for name, err := range map[string]error{"Complete": completeErr, "StreamWithTools": streamErr} {
++		if !errors.Is(err, context.DeadlineExceeded) {
++			t.Errorf("%s: error = %v, want deadline exceeded", name, err)
++		}
++	}
++	if calls.Load() != 2 {
++		t.Errorf("%d calls, want one from each method", calls.Load())
++	}
++}
++
+ func TestCancelStopsWaiting(t *testing.T) {
+ 	p, _ := serve(t, 5, func(_ int32, w http.ResponseWriter, _ *http.Request) {
+ 		w.Header().Set("Retry-After", "60")
+diff --git a/pkg/tools/loop.go b/pkg/tools/loop.go
+index 9cb30fe..98da05e 100644
+--- a/pkg/tools/loop.go
++++ b/pkg/tools/loop.go
+@@ -143,7 +143,11 @@ func RunToolLoop(ctx context.Context, provider llm.Provider,
+ 			messages = append(messages, llm.Message{Role: "user", Content: next})
+ 			continue
+ 		}
+-		partial.Reset()
++		if partial.Len() > 0 {
++			// The model used a tool while continuing a cut-off answer: keep
++			// the text on both sides of the call.
++			partial.WriteString(resp.Content)
++		}
+ 
+ 		messages = append(messages, llm.Message{
+ 			Role:      "assistant",
+diff --git a/pkg/tools/loop_cutoff_test.go b/pkg/tools/loop_cutoff_test.go
+index 88d6d47..044f09e 100644
+--- a/pkg/tools/loop_cutoff_test.go
++++ b/pkg/tools/loop_cutoff_test.go
+@@ -53,6 +53,31 @@ func TestCutOffTextIsContinued(t *testing.T) {
+ 	}
+ }
+ 
++func TestToolCallInsideContinuedAnswer(t *testing.T) {
++	call := []llm.ToolCall{{ID: "1", Name: "write_file", Args: map[string]any{}}}
++	for name, tc := range map[string]struct {
++		responses []*llm.Response
++		want      string
++	}{
++		"after a cutoff": {[]*llm.Response{
++			cut("one, "),
++			{StopReason: llm.StopReasonToolUse, Content: "two, ", ToolCalls: call},
++			{StopReason: llm.StopReasonEndTurn, Content: "three"},
++		}, "one, two, three"},
++		"without a cutoff": {[]*llm.Response{
++			{StopReason: llm.StopReasonToolUse, Content: "Let me check.", ToolCalls: call},
++			{StopReason: llm.StopReasonEndTurn, Content: "answer"},
++		}, "answer"},
++	} {
++		r := NewRegistry([]string{"write_file"})
++		r.Register(&countingTool{})
++		got, err := runLoop(&mockProvider{responses: tc.responses}, r)
++		if err != nil || got != tc.want {
++			t.Errorf("%s: got %q, %v; want %q", name, got, err, tc.want)
++		}
++	}
++}
++
+ func TestRepeatedCutOffFails(t *testing.T) {
+ 	p := &recordingProvider{mockProvider: mockProvider{responses: []*llm.Response{
+ 		cut(""), cut(""), cut(""), cut(""),

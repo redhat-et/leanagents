@@ -1,0 +1,455 @@
+diff --git a/README.md b/README.md
+index 9909b33..5aa3386 100644
+--- a/README.md
++++ b/README.md
+@@ -191,6 +191,7 @@ tools:
+ 
+ loop:
+   max_iterations: 10  # Max tool-use rounds before giving up
++  max_result_bytes: 32768  # Max size of one tool result; read_file pages to fit (-1 = no cap)
+ ```
+ 
+ An empty or omitted `tools.allowed` enables none of the built-in tools.
+diff --git a/internal/cmd/agentconfig.go b/internal/cmd/agentconfig.go
+index 1814443..afef24a 100644
+--- a/internal/cmd/agentconfig.go
++++ b/internal/cmd/agentconfig.go
+@@ -142,6 +142,9 @@ type WebFetchCfg struct {
+ // LoopCfg configures the agentic loop.
+ type LoopCfg struct {
+ 	MaxIterations int `yaml:"max_iterations"`
++	// MaxResultBytes caps one tool result, and so the read_file page size.
++	// Zero keeps the default; a negative value removes the cap.
++	MaxResultBytes int `yaml:"max_result_bytes"`
+ }
+ 
+ // loadAgentConfig reads agent-config.yaml from the config directory.
+@@ -247,5 +250,11 @@ func (c *AgentConfig) toLoopConfig() tools.LoopConfig {
+ 	if c.Loop.MaxIterations > 0 {
+ 		cfg.MaxIterations = c.Loop.MaxIterations
+ 	}
++	switch {
++	case c.Loop.MaxResultBytes > 0:
++		cfg.MaxResultBytes = c.Loop.MaxResultBytes
++	case c.Loop.MaxResultBytes < 0:
++		cfg.MaxResultBytes = 0 // the loop treats zero as unlimited
++	}
+ 	return cfg
+ }
+diff --git a/internal/cmd/agentconfig_manifest_test.go b/internal/cmd/agentconfig_manifest_test.go
+new file mode 100644
+index 0000000..e6c4a1c
+--- /dev/null
++++ b/internal/cmd/agentconfig_manifest_test.go
+@@ -0,0 +1,39 @@
++package cmd
++
++import (
++	"os"
++	"path/filepath"
++	"testing"
++
++	"github.com/redhat-et/tarvik/pkg/manifest"
++)
++
++// The manifest generator and the runtime loader must agree on key names:
++// an unknown key is ignored, which would silently drop the setting.
++func TestGeneratedAgentConfigIsReadBack(t *testing.T) {
++	m := &manifest.AgentManifest{}
++	m.Spec.Runtime.Tools.Allowed = []string{"exec", "web_fetch"}
++	m.Spec.Runtime.Tools.Exec.Timeout = 60
++	m.Spec.Runtime.Tools.Exec.MaxOutput = 1234
++	m.Spec.Runtime.Tools.WebFetch.AllowedHosts = []string{"go.dev"}
++	m.Spec.Runtime.Loop.MaxIterations = 25
++
++	dir := t.TempDir()
++	if err := os.WriteFile(filepath.Join(dir, "agent-config.yaml"),
++		[]byte(manifest.BuildAgentConfigYAML(m)), 0o600); err != nil {
++		t.Fatal(err)
++	}
++	cfg, err := loadAgentConfig(dir)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if cfg.Tools.Exec.Timeout != 60 || cfg.Tools.Exec.MaxOutput != 1234 {
++		t.Errorf("exec settings lost: %+v", cfg.Tools.Exec)
++	}
++	if h := cfg.Tools.WebFetch.AllowedHosts; len(h) != 1 || h[0] != "go.dev" {
++		t.Errorf("web_fetch.allowed_hosts lost: %v", h)
++	}
++	if cfg.toLoopConfig().MaxIterations != 25 {
++		t.Errorf("loop.max_iterations lost: %d", cfg.Loop.MaxIterations)
++	}
++}
+diff --git a/internal/cmd/runtime.go b/internal/cmd/runtime.go
+index 3296aeb..506b3e7 100644
+--- a/internal/cmd/runtime.go
++++ b/internal/cmd/runtime.go
+@@ -148,6 +148,7 @@ func buildRuntime(ctx context.Context, cfg Config, opts runtimeOptions) (rt *age
+ 			allowedTools = []string{}
+ 		}
+ 		toolRegistry = tools.NewRegistry(allowedTools)
++		loopCfg = agentCfg.toLoopConfig()
+ 
+ 		if err := os.MkdirAll(workspace, 0755); err != nil {
+ 			return nil, fmt.Errorf("failed to create workspace: %w", err)
+@@ -162,14 +163,12 @@ func buildRuntime(ctx context.Context, cfg Config, opts runtimeOptions) (rt *age
+ 		toolRegistry.Register(webfetch.NewWebFetchTool(webfetch.WebFetchConfig{
+ 			AllowedHosts: agentCfg.Tools.WebFetch.AllowedHosts,
+ 		}))
+-		toolRegistry.Register(readfile.NewReadFileTool(workspace))
++		toolRegistry.Register(readfile.NewReadFileTool(workspace, loopCfg.MaxResultBytes))
+ 		toolRegistry.Register(writefile.NewWriteFileTool(workspace))
+ 		toolRegistry.Register(memorytool.NewRememberTool(
+ 			memory.NewFileStore(filepath.Join(workspace, "MEMORY.md")),
+ 		))
+ 
+-		loopCfg = agentCfg.toLoopConfig()
+-
+ 		if len(agentCfg.Tools.MCP) > 0 {
+ 			mcpMgr, err := mcpclient.NewManager(ctx, agentCfg.Tools.MCP)
+ 			if err != nil {
+diff --git a/internal/readfile/readfile.go b/internal/readfile/readfile.go
+index a47fded..4d05af3 100644
+--- a/internal/readfile/readfile.go
++++ b/internal/readfile/readfile.go
+@@ -1,8 +1,11 @@
+ package readfile
+ 
+ import (
++	"bufio"
+ 	"context"
++	"errors"
+ 	"fmt"
++	"io"
+ 	"os"
+ 	"strings"
+ 
+@@ -10,19 +13,30 @@ import (
+ 	"github.com/redhat-et/tarvik/pkg/tools"
+ )
+ 
++const (
++	// footerReserve keeps room for the paging footer inside maxBytes, so the
++	// tool loop never cuts it off.
++	footerReserve = 256
++	minPageBytes  = 1024
++)
++
+ type readFileTool struct {
+ 	workspaceDir string
++	maxBytes     int
+ }
+ 
+ // NewReadFileTool creates a new read file tool scoped to the given workspace.
+-func NewReadFileTool(workspaceDir string) tools.Tool {
+-	return &readFileTool{workspaceDir: workspaceDir}
++// maxBytes limits the size of one result, including the paging footer; pass
++// the tool loop's MaxResultBytes. Zero or less means no limit.
++func NewReadFileTool(workspaceDir string, maxBytes int) tools.Tool {
++	return &readFileTool{workspaceDir: workspaceDir, maxBytes: maxBytes}
+ }
+ 
+ func (t *readFileTool) Name() string { return "read_file" }
+ func (t *readFileTool) Description() string {
+ 	return "Read a file and return its contents with numbered lines. " +
+-		"Use when you need to examine file contents."
++		"Large files are returned in pages: when the result ends with a " +
++		"\"To continue\" note, call read_file again with that offset."
+ }
+ func (t *readFileTool) Parameters() map[string]any {
+ 	return map[string]any{
+@@ -32,16 +46,32 @@ func (t *readFileTool) Parameters() map[string]any {
+ 				"type":        "string",
+ 				"description": "Path to the file to read",
+ 			},
++			"offset": map[string]any{
++				"type":        "integer",
++				"description": "Line number to start from (default 1)",
++			},
++			"limit": map[string]any{
++				"type":        "integer",
++				"description": "Maximum number of lines to return (default: as many as fit)",
++			},
+ 		},
+ 		"required": []string{"path"},
+ 	}
+ }
+ 
+-func (t *readFileTool) Execute(_ context.Context, args map[string]any) *tools.ToolResult {
++func (t *readFileTool) Execute(ctx context.Context, args map[string]any) *tools.ToolResult {
+ 	path, ok := args["path"].(string)
+ 	if !ok || path == "" {
+ 		return tools.Errorf("path is required")
+ 	}
++	offset, err := positiveInt(args, "offset", 1)
++	if err != nil {
++		return tools.Errorf("%s", err)
++	}
++	limit, err := positiveInt(args, "limit", 0)
++	if err != nil {
++		return tools.Errorf("%s", err)
++	}
+ 
+ 	if t.workspaceDir != "" {
+ 		if !workspace.IsInsideWorkspace(path, t.workspaceDir) {
+@@ -49,21 +79,95 @@ func (t *readFileTool) Execute(_ context.Context, args map[string]any) *tools.To
+ 		}
+ 	}
+ 
+-	data, err := os.ReadFile(path)
++	f, err := os.Open(path)
+ 	if err != nil {
+ 		return tools.Errorf("Error reading file: %s", err)
+ 	}
++	defer func() { _ = f.Close() }()
+ 
+-	lines := strings.Split(string(data), "\n")
+-	var numbered strings.Builder
+-	for i, line := range lines {
+-		fmt.Fprintf(&numbered, "%4d\t%s\n", i+1, line)
++	output, err := readPage(ctx, f, offset, limit, t.pageBytes())
++	if err != nil {
++		return tools.Errorf("Error reading file: %s", err)
+ 	}
++	return tools.OK(output)
++}
+ 
+-	output := numbered.String()
+-	if len(output) > 50000 {
+-		output = output[:50000] + "\n...(truncated)"
++func (t *readFileTool) pageBytes() int {
++	if t.maxBytes <= 0 {
++		return 0
+ 	}
++	return max(t.maxBytes-footerReserve, minPageBytes)
++}
+ 
+-	return tools.OK(output)
++// readPage returns numbered lines starting at offset. It stops at limit lines
++// or pageBytes bytes (zero means no limit) and only ever breaks between lines,
++// except that a single line longer than a whole page is shortened.
++func readPage(ctx context.Context, r io.Reader, offset, limit, pageBytes int) (string, error) {
++	br := bufio.NewReader(r)
++	var page strings.Builder
++	total, last := 0, 0
++	full := false
++
++	for {
++		if err := ctx.Err(); err != nil {
++			return "", err
++		}
++		line, err := br.ReadString('\n')
++		if err != nil && !errors.Is(err, io.EOF) {
++			return "", err
++		}
++		if line != "" {
++			total++
++			if total >= offset && !full {
++				entry := fmt.Sprintf("%4d\t%s\n", total, strings.TrimSuffix(line, "\n"))
++				if pageBytes > 0 && len(entry) > pageBytes {
++					const note = " [line shortened]\n"
++					entry = strings.ToValidUTF8(entry[:pageBytes-len(note)], "") + note
++				}
++				if pageBytes > 0 && page.Len()+len(entry) > pageBytes {
++					full = true
++				} else {
++					page.WriteString(entry)
++					last = total
++					full = limit > 0 && last-offset+1 >= limit
++				}
++			}
++		}
++		if err != nil {
++			break
++		}
++	}
++
++	if offset > 1 && offset > total {
++		return "", fmt.Errorf("offset %d is past the end of the file (%d lines)", offset, total)
++	}
++	if last < total {
++		fmt.Fprintf(&page, "\n[Lines %d-%d of %d. To continue, call read_file with offset=%d]",
++			offset, last, total, last+1)
++	}
++	return page.String(), nil
++}
++
++// positiveInt reads an optional integer argument. JSON numbers arrive as float64.
++func positiveInt(args map[string]any, key string, def int) (int, error) {
++	raw, ok := args[key]
++	if !ok || raw == nil {
++		return def, nil
++	}
++	var n int
++	switch v := raw.(type) {
++	case float64:
++		n = int(v)
++		if float64(n) != v {
++			return 0, fmt.Errorf("%s must be a whole number", key)
++		}
++	case int:
++		n = v
++	default:
++		return 0, fmt.Errorf("%s must be a number", key)
++	}
++	if n < 1 {
++		return 0, fmt.Errorf("%s must be 1 or greater", key)
++	}
++	return n, nil
+ }
+diff --git a/internal/readfile/readfile_test.go b/internal/readfile/readfile_test.go
+new file mode 100644
+index 0000000..fa02425
+--- /dev/null
++++ b/internal/readfile/readfile_test.go
+@@ -0,0 +1,119 @@
++package readfile
++
++import (
++	"context"
++	"fmt"
++	"os"
++	"path/filepath"
++	"regexp"
++	"strconv"
++	"strings"
++	"testing"
++)
++
++var nextOffset = regexp.MustCompile(`offset=(\d+)\]$`)
++
++func writeTemp(t *testing.T, content string) (dir, path string) {
++	t.Helper()
++	dir = t.TempDir()
++	path = filepath.Join(dir, "file.txt")
++	if err := os.WriteFile(path, []byte(content), 0o600); err != nil {
++		t.Fatal(err)
++	}
++	return dir, path
++}
++
++// readAll follows the paging footer the way an agent would.
++func readAll(t *testing.T, dir, path string, maxBytes int) (lines []string, pages int) {
++	t.Helper()
++	tool := NewReadFileTool(dir, maxBytes)
++	args := map[string]any{"path": path}
++	for {
++		res := tool.Execute(context.Background(), args)
++		if res.Error {
++			t.Fatalf("read failed: %s", res.Output)
++		}
++		if maxBytes > 0 && len(res.Output) > maxBytes {
++			t.Fatalf("page is %d bytes, limit %d", len(res.Output), maxBytes)
++		}
++		pages++
++		m := nextOffset.FindStringSubmatchIndex(res.Output)
++		body := res.Output
++		if m != nil {
++			body = body[:strings.LastIndex(body, "\n[Lines ")]
++		}
++		for _, l := range strings.Split(strings.TrimSuffix(body, "\n"), "\n") {
++			_, text, _ := strings.Cut(l, "\t")
++			lines = append(lines, text)
++		}
++		if m == nil {
++			return lines, pages
++		}
++		n, _ := strconv.Atoi(res.Output[m[2]:m[3]])
++		args["offset"] = float64(n)
++	}
++}
++
++func TestReadFilePagesCoverWholeFile(t *testing.T) {
++	var want []string
++	for i := range 5000 {
++		want = append(want, fmt.Sprintf("line %d: %s", i, strings.Repeat("é", i%60)))
++	}
++	dir, path := writeTemp(t, strings.Join(want, "\n")+"\n")
++
++	for _, maxBytes := range []int{0, 4096, 32768} {
++		got, pages := readAll(t, dir, path, maxBytes)
++		if strings.Join(got, "\n") != strings.Join(want, "\n") {
++			t.Errorf("maxBytes=%d: content differs after paging", maxBytes)
++		}
++		if (maxBytes == 0) != (pages == 1) {
++			t.Errorf("maxBytes=%d: got %d pages", maxBytes, pages)
++		}
++	}
++}
++
++func TestReadFileOffsetAndLimit(t *testing.T) {
++	dir, path := writeTemp(t, "a\nb\nc\nd\n")
++	res := NewReadFileTool(dir, 32768).Execute(context.Background(),
++		map[string]any{"path": path, "offset": float64(2), "limit": float64(2)})
++	want := "   2\tb\n   3\tc\n\n[Lines 2-3 of 4. To continue, call read_file with offset=4]"
++	if res.Error || res.Output != want {
++		t.Errorf("got %q, want %q", res.Output, want)
++	}
++}
++
++func TestReadFileShortensOversizedLine(t *testing.T) {
++	dir, path := writeTemp(t, strings.Repeat("é", 10000)+"\nnext\n")
++	got, pages := readAll(t, dir, path, 4096)
++	if pages != 2 || len(got) != 2 || got[1] != "next" {
++		t.Fatalf("pages=%d lines=%d", pages, len(got))
++	}
++	if !strings.HasSuffix(got[0], "[line shortened]") {
++		t.Error("missing shortened marker")
++	}
++}
++
++func TestReadFileRejectsBadArgs(t *testing.T) {
++	dir, path := writeTemp(t, "a\n")
++	outside, _ := writeTemp(t, "secret\n")
++	for name, args := range map[string]map[string]any{
++		"no path":           {},
++		"zero offset":       {"path": path, "offset": float64(0)},
++		"fractional offset": {"path": path, "offset": 1.5},
++		"text limit":        {"path": path, "limit": "ten"},
++		"past end":          {"path": path, "offset": float64(9)},
++		"outside workspace": {"path": filepath.Join(outside, "file.txt")},
++	} {
++		if res := NewReadFileTool(dir, 32768).Execute(context.Background(), args); !res.Error {
++			t.Errorf("%s: expected an error, got %q", name, res.Output)
++		}
++	}
++}
++
++func TestReadFileEmpty(t *testing.T) {
++	dir, path := writeTemp(t, "")
++	res := NewReadFileTool(dir, 32768).Execute(context.Background(), map[string]any{"path": path})
++	if res.Error || res.Output != "" {
++		t.Errorf("got %+v", res)
++	}
++}
+diff --git a/pkg/manifest/agentconfig.go b/pkg/manifest/agentconfig.go
+index 4d202b6..2e113f5 100644
+--- a/pkg/manifest/agentconfig.go
++++ b/pkg/manifest/agentconfig.go
+@@ -26,13 +26,13 @@ func BuildAgentConfigYAML(m *AgentManifest) string {
+ 			fmt.Fprintf(&b, "    timeout: %d\n", m.Spec.Runtime.Tools.Exec.Timeout)
+ 		}
+ 		if m.Spec.Runtime.Tools.Exec.MaxOutput > 0 {
+-			fmt.Fprintf(&b, "    maxOutput: %d\n", m.Spec.Runtime.Tools.Exec.MaxOutput)
++			fmt.Fprintf(&b, "    max_output: %d\n", m.Spec.Runtime.Tools.Exec.MaxOutput)
+ 		}
+ 	}
+ 
+ 	if len(m.Spec.Runtime.Tools.WebFetch.AllowedHosts) > 0 {
+-		b.WriteString("  webFetch:\n")
+-		b.WriteString("    allowedHosts:\n")
++		b.WriteString("  web_fetch:\n")
++		b.WriteString("    allowed_hosts:\n")
+ 		for _, host := range m.Spec.Runtime.Tools.WebFetch.AllowedHosts {
+ 			fmt.Fprintf(&b, "      - %s\n", host)
+ 		}
+@@ -40,7 +40,7 @@ func BuildAgentConfigYAML(m *AgentManifest) string {
+ 
+ 	if m.Spec.Runtime.Loop.MaxIterations > 0 {
+ 		b.WriteString("loop:\n")
+-		fmt.Fprintf(&b, "  maxIterations: %d\n", m.Spec.Runtime.Loop.MaxIterations)
++		fmt.Fprintf(&b, "  max_iterations: %d\n", m.Spec.Runtime.Loop.MaxIterations)
+ 	}
+ 
+ 	return b.String()

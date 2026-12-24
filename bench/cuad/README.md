@@ -1,0 +1,108 @@
+# CUAD benchmark kit
+
+Runs Tarvik and OpenCode on the same 20 commercial contracts and measures their
+CPU and memory use. The plan and the reasons behind it are in
+[docs/cuad-benchmark-plan.md](../../docs/cuad-benchmark-plan.md).
+
+## Files
+
+| Path | Purpose |
+| --- | --- |
+| `contracts/`, `manifest.csv`, `labels.json` | The contract set, taken from CUAD |
+| `prompt.md` | The task, the same for every agent |
+| `agents/` | The configuration of each agent |
+| `scripts/run-agent.sh` | Runs in the container: gives out tasks and measures |
+| `scripts/run-local.sh` | One agent with Podman |
+| `scripts/setup.sh`, `scripts/run.sh` | OpenShift: prepare a cluster, run N agents |
+| `scripts/capacity.py` | Computes how many agents fit on the current cluster |
+| `scripts/report.py` | Checks completeness and prints the summary table |
+| `scripts/mock_llm.py` | A fake model server for testing and scale runs |
+| `scripts/prepare.py` | Rebuilds the contract set from `CUADv1.json` |
+
+## Build a Tarvik image
+
+The benchmark needs Tarvik from `main` after pull requests 151, 152 and 153.
+Release 0.22.0 cuts files at 32 KB. The scripts use `quay.io/panni/tarvik:bench`
+by default. To build it again:
+
+```bash
+cd ~/work/tarvik
+git switch main
+git pull
+make image-push REGISTRY=quay.io/panni/tarvik DEV_TAG=bench
+```
+
+## Run on the homelab
+
+Copy this directory to the RHEL server. Start with the mock server, because it
+shows whether the setup works before the model is involved:
+
+```bash
+MOCK=1 CONTRACT_LIMIT=2 scripts/run-local.sh tarvik
+MOCK=1 CONTRACT_LIMIT=2 scripts/run-local.sh opencode
+```
+
+Then use the real model, with one contract first:
+
+```bash
+export LLM_BASE_URL=https://.../v1 LLM_MODEL=glm-5.3 LLM_API_KEY=...
+CONTRACT_LIMIT=1 scripts/run-local.sh tarvik
+```
+
+## Run on OpenShift
+
+```bash
+oc login ...
+scripts/setup.sh                                  # or: scripts/setup.sh --mock
+CONTRACT_LIMIT=1 scripts/run.sh tarvik 1
+scripts/run.sh tarvik 10
+scripts/run.sh opencode 10
+```
+
+Each run saves its logs, answers and Pod details in `results/<run>/`. To
+compare runs:
+
+```bash
+uv run scripts/report.py results/tarvik-10-* results/opencode-10-*
+```
+
+## Find how many agents fit
+
+Compute the numbers first, with the requests that the report suggests:
+
+```bash
+uv run scripts/capacity.py tarvik=32Mi,10m opencode=480Mi,60m
+```
+
+Then start more agents than that and compare. `run.sh` prints the largest number
+of agents that ran at the same time:
+
+```bash
+scripts/run.sh opencode 60
+```
+
+## Settings
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `IMAGE` | `quay.io/panni/tarvik:bench` or OpenCode 2.6.7 | Agent image |
+| `CONTRACT_LIMIT` | `0` (all 20) | Contracts per agent; controls the run time |
+| `MEMORY_REQUEST` | Tarvik `32Mi`, OpenCode `480Mi` | Memory request, OpenShift only |
+| `CPU_REQUEST` | Tarvik `10m`, OpenCode `60m` | CPU request, OpenShift only |
+| `MEMORY_LIMIT` | the request; `2g` with Podman | Memory limit |
+| `NAMESPACE` | `lean-bench` | Namespace on OpenShift |
+
+## Reading the report
+
+- **Complete**: contracts with a valid answer file. Compare two runs only if
+  both are complete.
+- **Peak MiB** and **Mean MiB**: working set, the number Kubernetes uses for
+  eviction. Each is measured per Pod, and the table shows the median Pod.
+- **Peak anon MiB**: memory that cannot be shared or reclaimed.
+- **CPU s/contract**: CPU time, without the time spent waiting for the model.
+- **Suggested request**: the highest peak of any Pod plus 20%, rounded up to
+  16 MiB, and the average CPU, rounded up to 10m. The same rule for every agent.
+- **Retries**: counted for Tarvik only, from its log. A high number means the
+  model server is overloaded, so ignore the wall time of that run.
+- **Quotes found** and **Agrees with CUAD**: a rough check that the agent did
+  read the contracts. This is not a quality score.

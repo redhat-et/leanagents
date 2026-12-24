@@ -1,0 +1,237 @@
+diff --git a/internal/cmd/agentconfig.go b/internal/cmd/agentconfig.go
+index afef24a..6653372 100644
+--- a/internal/cmd/agentconfig.go
++++ b/internal/cmd/agentconfig.go
+@@ -16,6 +16,7 @@ import (
+ 
+ 	"github.com/redhat-et/tarvik/internal/a2acall"
+ 	"github.com/redhat-et/tarvik/internal/mcpclient"
++	"github.com/redhat-et/tarvik/internal/readfile"
+ 	"github.com/redhat-et/tarvik/pkg/inboundauth"
+ 	"github.com/redhat-et/tarvik/pkg/rag"
+ 	"github.com/redhat-et/tarvik/pkg/tools"
+@@ -147,6 +148,15 @@ type LoopCfg struct {
+ 	MaxResultBytes int `yaml:"max_result_bytes"`
+ }
+ 
++// validate rejects a result limit that has no room for a read_file page.
++func (c LoopCfg) validate() error {
++	if c.MaxResultBytes > 0 && c.MaxResultBytes < readfile.MinResultBytes {
++		return fmt.Errorf("loop.max_result_bytes must be at least %d, 0 for the default, "+
++			"or negative for no limit", readfile.MinResultBytes)
++	}
++	return nil
++}
++
+ // loadAgentConfig reads agent-config.yaml from the config directory.
+ // Returns nil if the file does not exist (phase 1 mode).
+ func loadAgentConfig(configDir string) (*AgentConfig, error) {
+@@ -163,6 +173,9 @@ func loadAgentConfig(configDir string) (*AgentConfig, error) {
+ 	if err := yaml.Unmarshal(data, &cfg); err != nil {
+ 		return nil, fmt.Errorf("failed to parse agent config: %w", err)
+ 	}
++	if err := cfg.Loop.validate(); err != nil {
++		return nil, err
++	}
+ 	if err := validateDocumentServices(cfg.DocumentServices); err != nil {
+ 		return nil, err
+ 	}
+diff --git a/internal/cmd/agentconfig_test.go b/internal/cmd/agentconfig_test.go
+index d0b243c..5ed3a03 100644
+--- a/internal/cmd/agentconfig_test.go
++++ b/internal/cmd/agentconfig_test.go
+@@ -362,3 +362,13 @@ func TestLoadAgentConfig_CardPublicKey(t *testing.T) {
+ 		}
+ 	})
+ }
++
++func TestLoopCfgValidate(t *testing.T) {
++	for limit, wantErr := range map[int]bool{
++		-1: false, 0: false, 1: true, 1023: true, 1024: false, 51200: false,
++	} {
++		if err := (LoopCfg{MaxResultBytes: limit}).validate(); (err != nil) != wantErr {
++			t.Errorf("max_result_bytes %d: error = %v", limit, err)
++		}
++	}
++}
+diff --git a/internal/readfile/readfile.go b/internal/readfile/readfile.go
+index 4d05af3..d129534 100644
+--- a/internal/readfile/readfile.go
++++ b/internal/readfile/readfile.go
+@@ -13,12 +13,13 @@ import (
+ 	"github.com/redhat-et/tarvik/pkg/tools"
+ )
+ 
+-const (
+-	// footerReserve keeps room for the paging footer inside maxBytes, so the
+-	// tool loop never cuts it off.
+-	footerReserve = 256
+-	minPageBytes  = 1024
+-)
++// MinResultBytes is the smallest useful size limit: room for a short page and
++// its footer.
++const MinResultBytes = 1024
++
++// footerReserve keeps room for the paging footer inside maxBytes, so the tool
++// loop never cuts it off.
++const footerReserve = 256
+ 
+ type readFileTool struct {
+ 	workspaceDir string
+@@ -27,7 +28,8 @@ type readFileTool struct {
+ 
+ // NewReadFileTool creates a new read file tool scoped to the given workspace.
+ // maxBytes limits the size of one result, including the paging footer; pass
+-// the tool loop's MaxResultBytes. Zero or less means no limit.
++// the tool loop's MaxResultBytes. Zero or less means no limit, and smaller
++// limits than MinResultBytes are raised to it.
+ func NewReadFileTool(workspaceDir string, maxBytes int) tools.Tool {
+ 	return &readFileTool{workspaceDir: workspaceDir, maxBytes: maxBytes}
+ }
+@@ -96,39 +98,40 @@ func (t *readFileTool) pageBytes() int {
+ 	if t.maxBytes <= 0 {
+ 		return 0
+ 	}
+-	return max(t.maxBytes-footerReserve, minPageBytes)
++	return max(t.maxBytes, MinResultBytes) - footerReserve
+ }
+ 
+ // readPage returns numbered lines starting at offset. It stops at limit lines
+ // or pageBytes bytes (zero means no limit) and only ever breaks between lines,
+-// except that a single line longer than a whole page is shortened.
++// except that a single line longer than a whole page is shortened. It reads at
++// most one line past the page, to find out whether the file continues.
+ func readPage(ctx context.Context, r io.Reader, offset, limit, pageBytes int) (string, error) {
+ 	br := bufio.NewReader(r)
+ 	var page strings.Builder
+-	total, last := 0, 0
+-	full := false
++	line, last := 0, 0
++	full, more := false, false
+ 
+-	for {
++	for !more {
+ 		if err := ctx.Err(); err != nil {
+ 			return "", err
+ 		}
+-		line, err := br.ReadString('\n')
++		text, err := br.ReadString('\n')
+ 		if err != nil && !errors.Is(err, io.EOF) {
+ 			return "", err
+ 		}
+-		if line != "" {
+-			total++
+-			if total >= offset && !full {
+-				entry := fmt.Sprintf("%4d\t%s\n", total, strings.TrimSuffix(line, "\n"))
++		if text != "" {
++			line++
++			if line >= offset {
++				entry := fmt.Sprintf("%4d\t%s\n", line, strings.TrimSuffix(text, "\n"))
+ 				if pageBytes > 0 && len(entry) > pageBytes {
+ 					const note = " [line shortened]\n"
+ 					entry = strings.ToValidUTF8(entry[:pageBytes-len(note)], "") + note
+ 				}
+-				if pageBytes > 0 && page.Len()+len(entry) > pageBytes {
+-					full = true
++				if full || (pageBytes > 0 && page.Len()+len(entry) > pageBytes) {
++					more = true
+ 				} else {
+ 					page.WriteString(entry)
+-					last = total
++					last = line
+ 					full = limit > 0 && last-offset+1 >= limit
+ 				}
+ 			}
+@@ -138,12 +141,11 @@ func readPage(ctx context.Context, r io.Reader, offset, limit, pageBytes int) (s
+ 		}
+ 	}
+ 
+-	if offset > 1 && offset > total {
+-		return "", fmt.Errorf("offset %d is past the end of the file (%d lines)", offset, total)
+-	}
+-	if last < total {
+-		fmt.Fprintf(&page, "\n[Lines %d-%d of %d. To continue, call read_file with offset=%d]",
+-			offset, last, total, last+1)
++	if more {
++		fmt.Fprintf(&page, "\n[Lines %d-%d. The file has more lines. To continue, call read_file with offset=%d]",
++			offset, last, last+1)
++	} else if offset > 1 && offset > line {
++		return "", fmt.Errorf("offset %d is past the end of the file (%d lines)", offset, line)
+ 	}
+ 	return page.String(), nil
+ }
+diff --git a/internal/readfile/readfile_test.go b/internal/readfile/readfile_test.go
+index fa02425..4f03b45 100644
+--- a/internal/readfile/readfile_test.go
++++ b/internal/readfile/readfile_test.go
+@@ -2,7 +2,9 @@ package readfile
+ 
+ import (
+ 	"context"
++	"errors"
+ 	"fmt"
++	"io"
+ 	"os"
+ 	"path/filepath"
+ 	"regexp"
+@@ -61,7 +63,7 @@ func TestReadFilePagesCoverWholeFile(t *testing.T) {
+ 	}
+ 	dir, path := writeTemp(t, strings.Join(want, "\n")+"\n")
+ 
+-	for _, maxBytes := range []int{0, 4096, 32768} {
++	for _, maxBytes := range []int{0, MinResultBytes, 4096, 32768} {
+ 		got, pages := readAll(t, dir, path, maxBytes)
+ 		if strings.Join(got, "\n") != strings.Join(want, "\n") {
+ 			t.Errorf("maxBytes=%d: content differs after paging", maxBytes)
+@@ -76,12 +78,50 @@ func TestReadFileOffsetAndLimit(t *testing.T) {
+ 	dir, path := writeTemp(t, "a\nb\nc\nd\n")
+ 	res := NewReadFileTool(dir, 32768).Execute(context.Background(),
+ 		map[string]any{"path": path, "offset": float64(2), "limit": float64(2)})
+-	want := "   2\tb\n   3\tc\n\n[Lines 2-3 of 4. To continue, call read_file with offset=4]"
++	want := "   2\tb\n   3\tc\n\n[Lines 2-3. The file has more lines. To continue, call read_file with offset=4]"
+ 	if res.Error || res.Output != want {
+ 		t.Errorf("got %q, want %q", res.Output, want)
+ 	}
+ }
+ 
++// failAfter returns an error once more than n bytes are read.
++type failAfter struct {
++	r io.Reader
++	n int
++}
++
++func (f *failAfter) Read(p []byte) (int, error) {
++	if f.n <= 0 {
++		return 0, errors.New("read too far")
++	}
++	n, err := f.r.Read(p)
++	f.n -= n
++	return n, err
++}
++
++func TestReadPageStopsAfterThePage(t *testing.T) {
++	big := strings.Repeat("a line of text\n", 1<<20)
++	for name, tc := range map[string]struct{ limit, pageBytes int }{
++		"lines": {limit: 10},
++		"bytes": {pageBytes: 1000},
++	} {
++		r := &failAfter{r: strings.NewReader(big), n: 8 << 10}
++		page, err := readPage(context.Background(), r, 1, tc.limit, tc.pageBytes)
++		if err != nil || !nextOffset.MatchString(page) {
++			t.Errorf("%s: page ends %q, error %v", name, page[max(0, len(page)-80):], err)
++		}
++	}
++}
++
++func TestReadFileLimitAtEndHasNoFooter(t *testing.T) {
++	dir, path := writeTemp(t, "a\nb\n")
++	res := NewReadFileTool(dir, 32768).Execute(context.Background(),
++		map[string]any{"path": path, "limit": float64(2)})
++	if want := "   1\ta\n   2\tb\n"; res.Error || res.Output != want {
++		t.Errorf("got %q, want %q", res.Output, want)
++	}
++}
++
+ func TestReadFileShortensOversizedLine(t *testing.T) {
+ 	dir, path := writeTemp(t, strings.Repeat("é", 10000)+"\nnext\n")
+ 	got, pages := readAll(t, dir, path, 4096)

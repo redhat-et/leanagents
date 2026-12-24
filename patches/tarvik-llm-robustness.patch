@@ -1,0 +1,909 @@
+diff --git a/internal/anthropic/anthropic.go b/internal/anthropic/anthropic.go
+index 4210fc5..5a10ae6 100644
+--- a/internal/anthropic/anthropic.go
++++ b/internal/anthropic/anthropic.go
+@@ -262,6 +262,8 @@ func (p *AnthropicProvider) StreamWithTools(ctx context.Context,
+ 	switch accumulated.StopReason {
+ 	case "tool_use":
+ 		resp.StopReason = llm.StopReasonToolUse
++	case "max_tokens":
++		resp.StopReason = llm.StopReasonMaxTokens
+ 	default:
+ 		resp.StopReason = llm.StopReasonEndTurn
+ 	}
+@@ -273,23 +275,26 @@ func (p *AnthropicProvider) StreamWithTools(ctx context.Context,
+ 		telemetry.AttrLLMStopReason.String(string(resp.StopReason)),
+ 	)
+ 
+-	for _, block := range accumulated.Content {
++	for i, block := range accumulated.Content {
+ 		switch block.Type {
+ 		case "text":
+ 			resp.Content += block.Text
+ 		case "tool_use":
+ 			// Parse the JSON RawMessage input into a map
+-			var args map[string]any
++			call := llm.ToolCall{ID: block.ID, Name: block.Name}
+ 			if len(block.Input) > 0 {
+-				if err := json.Unmarshal(block.Input, &args); err != nil {
+-					return nil, fmt.Errorf("failed to parse tool input: %w", err)
++				if err := json.Unmarshal(block.Input, &call.Args); err != nil {
++					call.Args = map[string]any{}
++					call.ArgsError = err.Error()
+ 				}
+ 			}
+-			resp.ToolCalls = append(resp.ToolCalls, llm.ToolCall{
+-				ID:   block.ID,
+-				Name: block.Name,
+-				Args: args,
+-			})
++			// The SDK replaces an incomplete input with an empty one, so a last
++			// call without arguments in a cut-off response is not trustworthy.
++			if resp.StopReason == llm.StopReasonMaxTokens && call.ArgsError == "" &&
++				len(call.Args) == 0 && i == len(accumulated.Content)-1 {
++				call.ArgsError = "unexpected end of JSON input"
++			}
++			resp.ToolCalls = append(resp.ToolCalls, call)
+ 		}
+ 	}
+ 
+diff --git a/internal/anthropic/cutoff_test.go b/internal/anthropic/cutoff_test.go
+new file mode 100644
+index 0000000..c5621a4
+--- /dev/null
++++ b/internal/anthropic/cutoff_test.go
+@@ -0,0 +1,47 @@
++package anthropic
++
++import (
++	"context"
++	"fmt"
++	"net/http"
++	"net/http/httptest"
++	"testing"
++
++	"github.com/redhat-et/tarvik/pkg/llm"
++)
++
++// A tool call cut off at max_tokens must reach the loop marked as invalid,
++// not fail the whole task.
++func TestCutOffToolCallIsMarked(t *testing.T) {
++	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
++		w.Header().Set("Content-Type", "text/event-stream")
++		for _, e := range [][2]string{
++			{"message_start", `{"type":"message_start","message":{"id":"m","type":"message","role":"assistant","model":"x","content":[],"stop_reason":null,"usage":{"input_tokens":3,"output_tokens":1}}}`},
++			{"content_block_start", `{"type":"content_block_start","index":0,"content_block":{"type":"tool_use","id":"t1","name":"write_file","input":{}}}`},
++			{"content_block_delta", `{"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"{\"content\":\"ab"}}`},
++			{"content_block_stop", `{"type":"content_block_stop","index":0}`},
++			{"message_delta", `{"type":"message_delta","delta":{"stop_reason":"max_tokens","stop_sequence":null},"usage":{"output_tokens":100}}`},
++			{"message_stop", `{"type":"message_stop"}`},
++		} {
++			_, _ = fmt.Fprintf(w, "event: %s\ndata: %s\n\n", e[0], e[1])
++		}
++	}))
++	defer server.Close()
++	t.Setenv("ANTHROPIC_BASE_URL", server.URL)
++
++	p, err := NewAnthropicProvider(llm.Config{APIKey: "test", Model: "x"})
++	if err != nil {
++		t.Fatal(err)
++	}
++	resp, err := p.CompleteWithTools(context.Background(),
++		[]llm.Message{{Role: "user", Content: "go"}}, nil)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if resp.StopReason != llm.StopReasonMaxTokens {
++		t.Errorf("stop reason = %q", resp.StopReason)
++	}
++	if len(resp.ToolCalls) != 1 || resp.ToolCalls[0].ArgsError == "" {
++		t.Errorf("tool calls = %+v", resp.ToolCalls)
++	}
++}
+diff --git a/internal/cmd/serve.go b/internal/cmd/serve.go
+index ab65911..553bc47 100644
+--- a/internal/cmd/serve.go
++++ b/internal/cmd/serve.go
+@@ -145,7 +145,9 @@ func addAgentFlags(cmd *cobra.Command) {
+ 	cmd.Flags().String("llm-base-url", "", "Base URL for OpenAI-compatible APIs")
+ 	cmd.Flags().String("llm-model", "", "LLM model to use")
+ 	cmd.Flags().Int("llm-max-tokens", 4096, "Max tokens for LLM response")
+-	cmd.Flags().Int("llm-timeout", 45, "LLM request timeout in seconds")
++	cmd.Flags().Int("llm-timeout", 45, "Timeout of one LLM request attempt in seconds")
++	cmd.Flags().Int("llm-max-retries", llm.DefaultMaxRetries,
++		"Retries after a temporary LLM failure such as 429 or 503 (OpenAI-compatible providers; 0 = none)")
+ 	cmd.Flags().String("workspace", "",
+ 		"Workspace directory path (default: /workspace)")
+ 	cmd.Flags().String("workspace-profile", "tarvik",
+@@ -168,6 +170,7 @@ func bindAgentFlags(cmd *cobra.Command) {
+ 	_ = v.BindPFlag("llm.model", cmd.Flags().Lookup("llm-model"))
+ 	_ = v.BindPFlag("llm.max_tokens", cmd.Flags().Lookup("llm-max-tokens"))
+ 	_ = v.BindPFlag("llm.timeout_seconds", cmd.Flags().Lookup("llm-timeout"))
++	_ = v.BindPFlag("llm.max_retries", cmd.Flags().Lookup("llm-max-retries"))
+ 	_ = v.BindPFlag("session_db", cmd.Flags().Lookup("session-db"))
+ }
+ 
+diff --git a/internal/openai/openai.go b/internal/openai/openai.go
+index 15a7c60..cef9d75 100644
+--- a/internal/openai/openai.go
++++ b/internal/openai/openai.go
+@@ -2,7 +2,6 @@ package openai
+ 
+ import (
+ 	"bufio"
+-	"bytes"
+ 	"context"
+ 	"encoding/json"
+ 	"fmt"
+@@ -35,6 +34,8 @@ type OpenAICompatProvider struct {
+ 	model        string
+ 	maxTokens    int
+ 	timeout      time.Duration
++	maxRetries   int
++	retryDelay   time.Duration
+ 	client       *http.Client
+ 	providerName string
+ }
+@@ -135,6 +136,14 @@ type openAIStreamRequest struct {
+ 	Tools     []openAIToolDef   `json:"tools,omitempty"`
+ 	MaxTokens int               `json:"max_tokens,omitempty"`
+ 	Stream    bool              `json:"stream"`
++	// StreamOptions asks for a final usage chunk; without it most servers,
++	// including OpenAI and vLLM, report no token counts for a stream.
++	StreamOptions openAIStreamOptions `json:"stream_options"`
++}
++
++// openAIStreamOptions configures a streaming response.
++type openAIStreamOptions struct {
++	IncludeUsage bool `json:"include_usage"`
+ }
+ 
+ // NewOpenAICompatProvider creates a new OpenAI-compatible LLM provider
+@@ -179,6 +188,8 @@ func NewOpenAICompatProvider(cfg llm.Config) (*OpenAICompatProvider, error) {
+ 		model:        cfg.Model,
+ 		maxTokens:    cfg.MaxTokens,
+ 		timeout:      time.Duration(cfg.Timeout) * time.Second,
++		maxRetries:   cfg.MaxRetries,
++		retryDelay:   baseRetryDelay,
+ 		client:       egress.NewClient(0),
+ 		providerName: providerName,
+ 	}, nil
+@@ -193,9 +204,6 @@ func (p *OpenAICompatProvider) Complete(ctx context.Context, systemPrompt, userP
+ 		))
+ 	defer span.End()
+ 
+-	ctx, cancel := context.WithTimeout(ctx, p.timeout)
+-	defer cancel()
+-
+ 	reqBody := openAIChatRequest{
+ 		Model: p.model,
+ 		Messages: []openAIMessage{
+@@ -210,20 +218,12 @@ func (p *OpenAICompatProvider) Complete(ctx context.Context, systemPrompt, userP
+ 		return "", fmt.Errorf("failed to marshal request: %w", err)
+ 	}
+ 
+-	req, err := http.NewRequestWithContext(ctx, http.MethodPost,
+-		p.baseURL+"/chat/completions", bytes.NewReader(jsonBody))
+-	if err != nil {
+-		return "", fmt.Errorf("failed to create request: %w", err)
+-	}
+-
+-	req.Header.Set("Content-Type", "application/json")
+-	req.Header.Set("Authorization", "Bearer "+p.apiKey)
+-
+-	resp, err := p.client.Do(req)
++	resp, cancel, err := p.send(ctx, jsonBody)
+ 	if err != nil {
+ 		span.SetStatus(codes.Error, err.Error())
+ 		return "", fmt.Errorf("API request failed: %w", err)
+ 	}
++	defer cancel()
+ 	defer func() { _ = resp.Body.Close() }()
+ 
+ 	body, err := io.ReadAll(resp.Body)
+@@ -287,9 +287,6 @@ func (p *OpenAICompatProvider) StreamWithTools(ctx context.Context,
+ 		))
+ 	defer span.End()
+ 
+-	ctx, cancel := context.WithTimeout(ctx, p.timeout)
+-	defer cancel()
+-
+ 	// Convert messages to OpenAI format
+ 	var openaiMsgs []json.RawMessage
+ 	for _, msg := range messages {
+@@ -363,11 +360,12 @@ func (p *OpenAICompatProvider) StreamWithTools(ctx context.Context,
+ 	}
+ 
+ 	reqBody := openAIStreamRequest{
+-		Model:     p.model,
+-		Messages:  openaiMsgs,
+-		Tools:     openaiTools,
+-		MaxTokens: p.maxTokens,
+-		Stream:    true,
++		Model:         p.model,
++		Messages:      openaiMsgs,
++		Tools:         openaiTools,
++		MaxTokens:     p.maxTokens,
++		Stream:        true,
++		StreamOptions: openAIStreamOptions{IncludeUsage: true},
+ 	}
+ 
+ 	jsonBody, err := json.Marshal(reqBody)
+@@ -375,16 +373,7 @@ func (p *OpenAICompatProvider) StreamWithTools(ctx context.Context,
+ 		return nil, fmt.Errorf("failed to marshal request: %w", err)
+ 	}
+ 
+-	req, err := http.NewRequestWithContext(ctx, http.MethodPost,
+-		p.baseURL+"/chat/completions", bytes.NewReader(jsonBody))
+-	if err != nil {
+-		return nil, fmt.Errorf("failed to create request: %w", err)
+-	}
+-
+-	req.Header.Set("Content-Type", "application/json")
+-	req.Header.Set("Authorization", "Bearer "+p.apiKey)
+-
+-	httpResp, err := p.client.Do(req)
++	httpResp, cancel, err := p.send(ctx, jsonBody)
+ 	if err != nil {
+ 		if onEvent != nil {
+ 			onEvent(llm.StreamEvent{
+@@ -395,6 +384,7 @@ func (p *OpenAICompatProvider) StreamWithTools(ctx context.Context,
+ 		span.SetStatus(codes.Error, err.Error())
+ 		return nil, fmt.Errorf("API request failed: %w", err)
+ 	}
++	defer cancel()
+ 	defer func() { _ = httpResp.Body.Close() }()
+ 
+ 	if httpResp.StatusCode != http.StatusOK {
+@@ -424,6 +414,9 @@ func (p *OpenAICompatProvider) StreamWithTools(ctx context.Context,
+ 	toolCalls := make(map[int]*pendingToolCall)
+ 
+ 	scanner := bufio.NewScanner(httpResp.Body)
++	// Some servers send all arguments of a tool call in one chunk, which can
++	// exceed the scanner's default 64 KiB line limit.
++	scanner.Buffer(nil, maxStreamLine)
+ 	for scanner.Scan() {
+ 		if ctx.Err() != nil {
+ 			return nil, ctx.Err()
+@@ -519,9 +512,12 @@ func (p *OpenAICompatProvider) StreamWithTools(ctx context.Context,
+ 		Content: contentBuf.String(),
+ 	}
+ 
+-	if finishReason == "tool_calls" {
++	switch finishReason {
++	case "tool_calls":
+ 		resp.StopReason = llm.StopReasonToolUse
+-	} else {
++	case "length":
++		resp.StopReason = llm.StopReasonMaxTokens
++	default:
+ 		resp.StopReason = llm.StopReasonEndTurn
+ 	}
+ 
+@@ -546,16 +542,17 @@ func (p *OpenAICompatProvider) StreamWithTools(ctx context.Context,
+ 		if !ok {
+ 			continue
+ 		}
+-		var args map[string]any
++		call := llm.ToolCall{ID: tc.ID, Name: tc.Name}
+ 		rawArgs := tc.ArgsJSON.String()
+-		if err := json.Unmarshal([]byte(rawArgs), &args); err != nil {
+-			args = map[string]any{"_raw": rawArgs}
++		// Servers may send no arguments at all for a tool without parameters.
++		if strings.TrimSpace(rawArgs) == "" && finishReason != "length" {
++			rawArgs = "{}"
+ 		}
+-		resp.ToolCalls = append(resp.ToolCalls, llm.ToolCall{
+-			ID:   tc.ID,
+-			Name: tc.Name,
+-			Args: args,
+-		})
++		if err := json.Unmarshal([]byte(rawArgs), &call.Args); err != nil {
++			call.Args = map[string]any{}
++			call.ArgsError = err.Error()
++		}
++		resp.ToolCalls = append(resp.ToolCalls, call)
+ 	}
+ 
+ 	// Emit done event with usage info
+diff --git a/internal/openai/retry.go b/internal/openai/retry.go
+new file mode 100644
+index 0000000..ed50d4c
+--- /dev/null
++++ b/internal/openai/retry.go
+@@ -0,0 +1,127 @@
++package openai
++
++import (
++	"bytes"
++	"context"
++	"errors"
++	"fmt"
++	"io"
++	"log/slog"
++	"math/rand/v2"
++	"net"
++	"net/http"
++	"strconv"
++	"time"
++)
++
++const (
++	baseRetryDelay = time.Second
++	maxRetryDelay  = 30 * time.Second
++	// maxRetryAfter bounds how long a server can make the agent wait.
++	maxRetryAfter = 2 * time.Minute
++	maxStreamLine = 8 << 20
++)
++
++// send posts a chat completion request and retries temporary failures: a
++// connection that fails, or status 408, 429, 500, 502, 503, or 504. Every attempt
++// has its own timeout, which also covers reading the body, so the caller must
++// call cancel after closing it. The last response is returned whatever its
++// status. An attempt that times out is not retried, because repeating slow
++// requests makes an overloaded server slower.
++func (p *OpenAICompatProvider) send(ctx context.Context, body []byte) (
++	*http.Response, context.CancelFunc, error) {
++
++	for attempt := 0; ; attempt++ {
++		attemptCtx, cancel := context.WithTimeout(ctx, p.timeout)
++
++		req, err := http.NewRequestWithContext(attemptCtx, http.MethodPost,
++			p.baseURL+"/chat/completions", bytes.NewReader(body))
++		if err != nil {
++			cancel()
++			return nil, nil, fmt.Errorf("failed to create request: %w", err)
++		}
++		req.Header.Set("Content-Type", "application/json")
++		req.Header.Set("Authorization", "Bearer "+p.apiKey)
++
++		resp, err := p.client.Do(req)
++		var retry bool
++		if err != nil {
++			retry = ctx.Err() == nil && !isTimeout(err)
++		} else {
++			retry = isTemporaryStatus(resp.StatusCode)
++		}
++		if !retry || attempt >= p.maxRetries {
++			if err != nil {
++				cancel()
++				return nil, nil, err
++			}
++			return resp, cancel, nil
++		}
++
++		wait := backoff(p.retryDelay, attempt)
++		attrs := []any{"retry", attempt + 1, "max_retries", p.maxRetries}
++		if err != nil {
++			attrs = append(attrs, "error", err)
++		} else {
++			attrs = append(attrs, "status", resp.StatusCode)
++			if after, ok := retryAfter(resp.Header.Get("Retry-After"), time.Now()); ok {
++				// Keep the jitter, so that agents told the same time spread out.
++				wait += after
++			}
++			_, _ = io.CopyN(io.Discard, resp.Body, 64<<10)
++			_ = resp.Body.Close()
++		}
++		cancel()
++		slog.Warn("LLM request failed, retrying", append(attrs, "wait", wait)...)
++
++		timer := time.NewTimer(wait)
++		select {
++		case <-ctx.Done():
++			timer.Stop()
++			return nil, nil, ctx.Err()
++		case <-timer.C:
++		}
++	}
++}
++
++func isTemporaryStatus(code int) bool {
++	switch code {
++	case http.StatusRequestTimeout, http.StatusTooManyRequests,
++		http.StatusInternalServerError, http.StatusBadGateway,
++		http.StatusServiceUnavailable, http.StatusGatewayTimeout:
++		return true
++	}
++	return false
++}
++
++func isTimeout(err error) bool {
++	var ne net.Error
++	return errors.As(err, &ne) && ne.Timeout()
++}
++
++// backoff doubles the delay with each attempt and picks a random point in its
++// upper half, so that many agents don't retry at the same moment.
++func backoff(base time.Duration, attempt int) time.Duration {
++	delay := maxRetryDelay
++	if attempt < 10 {
++		delay = min(base<<attempt, maxRetryDelay)
++	}
++	half := delay / 2
++	return half + rand.N(half+1)
++}
++
++// retryAfter parses a Retry-After header: seconds or an HTTP date.
++func retryAfter(value string, now time.Time) (time.Duration, bool) {
++	if value == "" {
++		return 0, false
++	}
++	var d time.Duration
++	if secs, err := strconv.Atoi(value); err == nil {
++		d = time.Duration(min(secs, int(maxRetryAfter/time.Second))) * time.Second
++	} else if at, err := http.ParseTime(value); err == nil {
++		d = at.Sub(now)
++	} else {
++		return 0, false
++	}
++	return min(max(d, 0), maxRetryAfter), true
++}
+diff --git a/internal/openai/retry_test.go b/internal/openai/retry_test.go
+new file mode 100644
+index 0000000..28a18c4
+--- /dev/null
++++ b/internal/openai/retry_test.go
+@@ -0,0 +1,209 @@
++package openai
++
++import (
++	"context"
++	"encoding/json"
++	"errors"
++	"fmt"
++	"net/http"
++	"net/http/httptest"
++	"strings"
++	"sync/atomic"
++	"testing"
++	"time"
++
++	"github.com/redhat-et/tarvik/pkg/llm"
++)
++
++const okStream = `data: {"choices":[{"index":0,"delta":{"content":"ok"},"finish_reason":"stop"}]}
++
++data: {"choices":[],"usage":{"prompt_tokens":7,"completion_tokens":2,"total_tokens":9}}
++
++data: [DONE]
++`
++
++// serve starts a server that answers call n (from 1) with handler, and returns
++// a provider with short retry delays and the call counter.
++func serve(t *testing.T, retries int,
++	handler func(n int32, w http.ResponseWriter, r *http.Request)) (*OpenAICompatProvider, *atomic.Int32) {
++	t.Helper()
++	var calls atomic.Int32
++	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		handler(calls.Add(1), w, r)
++	}))
++	t.Cleanup(server.Close)
++	p := newTestProvider(server.URL, server.Client())
++	p.maxRetries = retries
++	p.retryDelay = time.Millisecond
++	return p, &calls
++}
++
++func ask(ctx context.Context, p *OpenAICompatProvider) (*llm.Response, error) {
++	return p.CompleteWithTools(ctx, []llm.Message{{Role: "user", Content: "hi"}}, nil)
++}
++
++func TestRetriesTemporaryFailures(t *testing.T) {
++	p, calls := serve(t, 5, func(n int32, w http.ResponseWriter, _ *http.Request) {
++		switch n {
++		case 1:
++			http.Error(w, "busy", http.StatusTooManyRequests)
++		case 2:
++			http.Error(w, "down", http.StatusServiceUnavailable)
++		case 3: // drop the connection
++			panic(http.ErrAbortHandler)
++		default:
++			_, _ = fmt.Fprint(w, okStream)
++		}
++	})
++	resp, err := ask(context.Background(), p)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if resp.Content != "ok" || calls.Load() != 4 {
++		t.Errorf("content=%q calls=%d", resp.Content, calls.Load())
++	}
++}
++
++func TestRetryLimits(t *testing.T) {
++	for _, tc := range []struct {
++		status, retries int
++		calls           int32
++	}{
++		{http.StatusServiceUnavailable, 2, 3},
++		{http.StatusServiceUnavailable, 0, 1},
++		{http.StatusBadRequest, 5, 1},
++		{http.StatusUnauthorized, 5, 1},
++	} {
++		p, calls := serve(t, tc.retries, func(_ int32, w http.ResponseWriter, _ *http.Request) {
++			http.Error(w, "nope", tc.status)
++		})
++		_, err := ask(context.Background(), p)
++		if err == nil || !strings.Contains(err.Error(), fmt.Sprint(tc.status)) {
++			t.Errorf("status %d: error = %v", tc.status, err)
++		}
++		if calls.Load() != tc.calls {
++			t.Errorf("status %d, retries %d: %d calls, want %d",
++				tc.status, tc.retries, calls.Load(), tc.calls)
++		}
++	}
++}
++
++func TestTimeoutIsNotRetried(t *testing.T) {
++	p, calls := serve(t, 5, func(_ int32, _ http.ResponseWriter, r *http.Request) {
++		select {
++		case <-r.Context().Done():
++		case <-time.After(2 * time.Second):
++		}
++	})
++	p.timeout = 50 * time.Millisecond
++	if _, err := ask(context.Background(), p); !errors.Is(err, context.DeadlineExceeded) {
++		t.Errorf("error = %v, want deadline exceeded", err)
++	}
++	if calls.Load() != 1 {
++		t.Errorf("%d calls, want 1", calls.Load())
++	}
++}
++
++func TestCancelStopsWaiting(t *testing.T) {
++	p, _ := serve(t, 5, func(_ int32, w http.ResponseWriter, _ *http.Request) {
++		w.Header().Set("Retry-After", "60")
++		http.Error(w, "busy", http.StatusTooManyRequests)
++	})
++	ctx, cancel := context.WithTimeout(context.Background(), 100*time.Millisecond)
++	defer cancel()
++	start := time.Now()
++	if _, err := ask(ctx, p); !errors.Is(err, context.DeadlineExceeded) {
++		t.Errorf("error = %v, want deadline exceeded", err)
++	}
++	if d := time.Since(start); d > 5*time.Second {
++		t.Errorf("returned after %s", d)
++	}
++}
++
++func TestBackoff(t *testing.T) {
++	for attempt, full := range []time.Duration{time.Second, 2 * time.Second, 4 * time.Second} {
++		for range 100 {
++			if d := backoff(time.Second, attempt); d < full/2 || d > full {
++				t.Fatalf("attempt %d: %s", attempt, d)
++			}
++		}
++	}
++	if d := backoff(time.Second, 1000); d > maxRetryDelay {
++		t.Errorf("not capped: %s", d)
++	}
++}
++
++func TestRetryAfter(t *testing.T) {
++	now := time.Date(2026, 12, 23, 10, 0, 0, 0, time.UTC)
++	for value, want := range map[string]time.Duration{
++		"3":                             3 * time.Second,
++		"99999999999":                   maxRetryAfter,
++		"-5":                            0,
++		"Wed, 23 Dec 2026 10:00:10 GMT": 10 * time.Second,
++	} {
++		if got, ok := retryAfter(value, now); !ok || got != want {
++			t.Errorf("%q: %s, %v; want %s", value, got, ok, want)
++		}
++	}
++	for _, value := range []string{"", "soon"} {
++		if _, ok := retryAfter(value, now); ok {
++			t.Errorf("%q: accepted", value)
++		}
++	}
++}
++
++func TestStreamRequestsUsage(t *testing.T) {
++	p, _ := serve(t, 0, func(_ int32, w http.ResponseWriter, r *http.Request) {
++		var body struct {
++			StreamOptions struct {
++				IncludeUsage bool `json:"include_usage"`
++			} `json:"stream_options"`
++		}
++		_ = json.NewDecoder(r.Body).Decode(&body)
++		if !body.StreamOptions.IncludeUsage {
++			t.Error("stream_options.include_usage not set")
++		}
++		_, _ = fmt.Fprint(w, okStream)
++	})
++	resp, err := ask(context.Background(), p)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if want := (llm.Usage{InputTokens: 7, OutputTokens: 2, TotalTokens: 9}); resp.Usage != want {
++		t.Errorf("usage = %+v, want %+v", resp.Usage, want)
++	}
++}
++
++func TestToolCallArguments(t *testing.T) {
++	big := strings.Repeat("x", 200<<10) // longer than the scanner's default line
++	for name, tc := range map[string]struct {
++		args, finish string
++		wantErr      bool
++		wantLen      int
++		wantStop     llm.StopReason
++	}{
++		"complete":            {`{"content":"abc"}`, "tool_calls", false, 3, llm.StopReasonToolUse},
++		"large":               {`{"content":"` + big + `"}`, "tool_calls", false, len(big), llm.StopReasonToolUse},
++		"none":                {``, "tool_calls", false, 0, llm.StopReasonToolUse},
++		"cut off":             {`{"content":"ab`, "length", true, 0, llm.StopReasonMaxTokens},
++		"cut off before args": {``, "length", true, 0, llm.StopReasonMaxTokens},
++		"complete at limit":   {`{"content":"abc"}`, "length", false, 3, llm.StopReasonMaxTokens},
++	} {
++		p, _ := serve(t, 0, func(_ int32, w http.ResponseWriter, _ *http.Request) {
++			args, _ := json.Marshal(tc.args)
++			_, _ = fmt.Fprintf(w, `data: {"choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"id":"c1",`+
++				`"function":{"name":"write_file","arguments":%s}}]},"finish_reason":%q}]}`+
++				"\n\ndata: [DONE]\n", args, tc.finish)
++		})
++		resp, err := ask(context.Background(), p)
++		if err != nil {
++			t.Errorf("%s: %v", name, err)
++			continue
++		}
++		call := resp.ToolCalls[0]
++		content, _ := call.Args["content"].(string)
++		if (call.ArgsError != "") != tc.wantErr || len(content) != tc.wantLen || resp.StopReason != tc.wantStop {
++			t.Errorf("%s: argsError=%q len=%d stop=%s", name, call.ArgsError, len(content), resp.StopReason)
++		}
++	}
++}
+diff --git a/pkg/llm/config.go b/pkg/llm/config.go
+index 58700fc..6ca28d2 100644
+--- a/pkg/llm/config.go
++++ b/pkg/llm/config.go
+@@ -7,7 +7,10 @@ type Config struct {
+ 	BaseURL   string `mapstructure:"base_url"`        // Base URL for OpenAI-compatible APIs
+ 	Model     string `mapstructure:"model"`           // Model name to use
+ 	MaxTokens int    `mapstructure:"max_tokens"`      // Maximum tokens in response
+-	Timeout   int    `mapstructure:"timeout_seconds"` // Request timeout in seconds
++	Timeout   int    `mapstructure:"timeout_seconds"` // Timeout of one request attempt in seconds
++	// MaxRetries is how often an OpenAI-compatible request is retried after a
++	// temporary failure. Zero disables retries.
++	MaxRetries int `mapstructure:"max_retries"`
+ }
+ 
+ // Provider defaults
+@@ -21,17 +24,19 @@ const (
+ 	DefaultLiteLLMModel   = "qwen3-14b"
+ 	DefaultOpenAIBaseURL  = "https://api.openai.com/v1"
+ 
+-	DefaultMaxTokens = 4096
+-	DefaultTimeout   = 45
++	DefaultMaxTokens  = 4096
++	DefaultTimeout    = 45
++	DefaultMaxRetries = 5
+ )
+ 
+ // DefaultConfig returns sensible defaults for the LLM client
+ func DefaultConfig() Config {
+ 	return Config{
+-		Provider:  ProviderAnthropic,
+-		Model:     DefaultAnthropicModel,
+-		MaxTokens: DefaultMaxTokens,
+-		Timeout:   DefaultTimeout,
++		Provider:   ProviderAnthropic,
++		Model:      DefaultAnthropicModel,
++		MaxTokens:  DefaultMaxTokens,
++		Timeout:    DefaultTimeout,
++		MaxRetries: DefaultMaxRetries,
+ 	}
+ }
+ 
+diff --git a/pkg/llm/types.go b/pkg/llm/types.go
+index 774e34d..e3c9551 100644
+--- a/pkg/llm/types.go
++++ b/pkg/llm/types.go
+@@ -6,6 +6,8 @@ type StopReason string
+ const (
+ 	StopReasonEndTurn StopReason = "end_turn"
+ 	StopReasonToolUse StopReason = "tool_use"
++	// StopReasonMaxTokens means the response was cut off at the output limit.
++	StopReasonMaxTokens StopReason = "max_tokens"
+ )
+ 
+ // ToolDefinition describes a tool available to the LLM.
+@@ -20,6 +22,9 @@ type ToolCall struct {
+ 	ID   string         `json:"id"`
+ 	Name string         `json:"name"`
+ 	Args map[string]any `json:"args"`
++	// ArgsError is set when the arguments were not complete, valid JSON,
++	// usually because the response was cut off. Such a call must not run.
++	ArgsError string `json:"args_error,omitempty"`
+ }
+ 
+ // ToolResultContent carries the result of a tool execution
+diff --git a/pkg/tools/loop.go b/pkg/tools/loop.go
+index d97dfc6..9cb30fe 100644
+--- a/pkg/tools/loop.go
++++ b/pkg/tools/loop.go
+@@ -17,6 +17,17 @@ import (
+ 
+ const defaultMaxResultBytes = 32768 // 32KB
+ 
++// maxCutOffResponses is how many responses in a row may hit the output token
++// limit before the loop gives up.
++const maxCutOffResponses = 3
++
++const (
++	continueText = "Your last response was cut off at the output token limit. " +
++		"Continue exactly where it stopped, without repeating anything."
++	answerShorter = "Your last response reached the output token limit before " +
++		"it contained an answer. Think less and answer briefly."
++)
++
+ // LoopConfig controls the agentic loop behavior.
+ type LoopConfig struct {
+ 	MaxIterations  int
+@@ -53,6 +64,9 @@ func RunToolLoop(ctx context.Context, provider llm.Provider,
+ 		telemetry.AddMessageEvent(loopSpan, "llm.input", msg.Role, msg.Content)
+ 	}
+ 
++	var partial strings.Builder // text of responses cut off so far
++	cutOff := 0
++
+ 	for i := 0; i < config.MaxIterations; i++ {
+ 		iterCtx, iterSpan := tracer.Start(ctx,
+ 			fmt.Sprintf("agent.loop.iteration.%d", i+1),
+@@ -101,10 +115,35 @@ func RunToolLoop(ctx context.Context, provider llm.Provider,
+ 		}
+ 		slog.Info("LLM response received", logAttrs...)
+ 
++		if resp.StopReason == llm.StopReasonMaxTokens {
++			cutOff++
++			slog.Warn("LLM response cut off at the output token limit",
++				"iteration", i+1, "in_a_row", cutOff)
++			if cutOff >= maxCutOffResponses {
++				iterSpan.End()
++				loopSpan.SetStatus(codes.Error, "output token limit reached")
++				return "", fmt.Errorf("%d LLM responses in a row were cut off at the "+
++					"output token limit; raise --llm-max-tokens", cutOff)
++			}
++		} else {
++			cutOff = 0
++		}
++
+ 		if !resp.HasToolCalls() {
+ 			iterSpan.End()
+-			return resp.Content, nil
++			if resp.StopReason != llm.StopReasonMaxTokens {
++				return partial.String() + resp.Content, nil
++			}
++			next := answerShorter
++			if strings.TrimSpace(resp.Content) != "" {
++				partial.WriteString(resp.Content)
++				messages = append(messages, llm.Message{Role: "assistant", Content: resp.Content})
++				next = continueText
++			}
++			messages = append(messages, llm.Message{Role: "user", Content: next})
++			continue
+ 		}
++		partial.Reset()
+ 
+ 		messages = append(messages, llm.Message{
+ 			Role:      "assistant",
+@@ -156,6 +195,15 @@ func executeTool(ctx context.Context, registry *Registry,
+ 
+ 	telemetry.AddToolArgsEvent(span, tc.Name, tc.Args)
+ 
++	if tc.ArgsError != "" {
++		span.SetStatus(codes.Error, "invalid tool arguments")
++		slog.Warn("tool call not run: invalid arguments",
++			"tool", tc.Name, "error", tc.ArgsError)
++		return Errorf("The %s call was not run: its arguments were incomplete or "+
++			"invalid JSON (%s). If the call was long, it was probably cut off at the "+
++			"output token limit, so send a shorter one.", tc.Name, tc.ArgsError)
++	}
++
+ 	if hook != nil {
+ 		allow, reason := hook.BeforeToolCall(ctx, tc.Name, tc.Args)
+ 		if !allow {
+diff --git a/pkg/tools/loop_cutoff_test.go b/pkg/tools/loop_cutoff_test.go
+new file mode 100644
+index 0000000..88d6d47
+--- /dev/null
++++ b/pkg/tools/loop_cutoff_test.go
+@@ -0,0 +1,97 @@
++package tools
++
++import (
++	"context"
++	"strings"
++	"testing"
++
++	"github.com/redhat-et/tarvik/pkg/llm"
++)
++
++// recordingProvider keeps the messages of the last call.
++type recordingProvider struct {
++	mockProvider
++	last []llm.Message
++}
++
++func (p *recordingProvider) CompleteWithTools(ctx context.Context,
++	msgs []llm.Message, defs []llm.ToolDefinition) (*llm.Response, error) {
++	p.last = msgs
++	return p.mockProvider.CompleteWithTools(ctx, msgs, defs)
++}
++
++type countingTool struct{ runs int }
++
++func (c *countingTool) Name() string               { return "write_file" }
++func (c *countingTool) Description() string        { return "" }
++func (c *countingTool) Parameters() map[string]any { return map[string]any{} }
++func (c *countingTool) Execute(context.Context, map[string]any) *ToolResult {
++	c.runs++
++	return OK("written")
++}
++
++func cut(text string) *llm.Response {
++	return &llm.Response{StopReason: llm.StopReasonMaxTokens, Content: text}
++}
++
++func runLoop(p llm.Provider, r *Registry) (string, error) {
++	return RunToolLoop(context.Background(), p,
++		[]llm.Message{{Role: "user", Content: "go"}}, r, DefaultLoopConfig())
++}
++
++func TestCutOffTextIsContinued(t *testing.T) {
++	p := &recordingProvider{mockProvider: mockProvider{responses: []*llm.Response{
++		cut("one, "), cut("two, "),
++		{StopReason: llm.StopReasonEndTurn, Content: "three"},
++	}}}
++	got, err := runLoop(p, NewRegistry(nil))
++	if err != nil || got != "one, two, three" {
++		t.Fatalf("got %q, %v", got, err)
++	}
++	if last := p.last[len(p.last)-1]; last.Role != "user" || last.Content != continueText {
++		t.Errorf("last message = %+v", last)
++	}
++}
++
++func TestRepeatedCutOffFails(t *testing.T) {
++	p := &recordingProvider{mockProvider: mockProvider{responses: []*llm.Response{
++		cut(""), cut(""), cut(""), cut(""),
++	}}}
++	_, err := runLoop(p, NewRegistry(nil))
++	if err == nil || !strings.Contains(err.Error(), "--llm-max-tokens") {
++		t.Fatalf("error = %v", err)
++	}
++	if p.callIdx != maxCutOffResponses {
++		t.Errorf("%d calls, want %d", p.callIdx, maxCutOffResponses)
++	}
++	for _, m := range p.last {
++		if m.Role == "assistant" {
++			t.Error("an empty assistant message was sent; some APIs reject it")
++		}
++	}
++}
++
++func TestToolCallWithInvalidArgsIsNotRun(t *testing.T) {
++	tool := &countingTool{}
++	r := NewRegistry([]string{"write_file"})
++	r.Register(tool)
++	p := &recordingProvider{mockProvider: mockProvider{responses: []*llm.Response{
++		{StopReason: llm.StopReasonMaxTokens, ToolCalls: []llm.ToolCall{
++			{ID: "good", Name: "write_file", Args: map[string]any{}},
++			{ID: "bad", Name: "write_file", Args: map[string]any{}, ArgsError: "unexpected end of JSON input"},
++		}},
++		{StopReason: llm.StopReasonEndTurn, Content: "done"},
++	}}}
++	got, err := runLoop(p, r)
++	if err != nil || got != "done" {
++		t.Fatalf("got %q, %v", got, err)
++	}
++	if tool.runs != 1 {
++		t.Errorf("tool ran %d times, want 1", tool.runs)
++	}
++	res := p.last[len(p.last)-1].ToolResults
++	if len(res) != 2 || res[0].IsError || !res[1].IsError ||
++		!strings.Contains(res[1].Output, "was not run") {
++		t.Errorf("tool results = %+v", res)
++	}
++}
