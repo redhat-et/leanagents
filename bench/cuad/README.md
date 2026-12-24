@@ -16,6 +16,7 @@ CPU and memory use. The plan and the reasons behind it are in
 | `scripts/setup.sh`, `scripts/run.sh` | OpenShift: prepare a cluster, run N agents |
 | `scripts/capacity.py` | Computes how many agents fit on the current cluster |
 | `scripts/report.py` | Checks completeness and prints the summary table |
+| `scripts/node_usage.py` | Records the memory and CPU of each node during a run |
 | `scripts/mock_llm.py` | A fake model server for testing and scale runs |
 | `scripts/prepare.py` | Rebuilds the contract set from `CUADv1.json` |
 

@@ -20,9 +20,11 @@ spec:
       containers:
         - name: mock-llm
           image: registry.access.redhat.com/ubi10/python-312-minimal:latest
-          # Seconds before each answer, and output tokens per second. With these
-          # values, a contract takes about 34 s, like Tarvik with GLM-5.3.
-          command: ["python3", "/app/mock_llm.py", "--delay", "8", "--rate", "50"]
+          # Seconds before each answer, and output tokens per second. The rate is
+          # that of Inkling-2-Small. The mock needs fewer calls per contract than
+          # a real model, so the delay is longer: a contract should take about as
+          # long as with the real model (21 to 27 s).
+          command: ["python3", "/app/mock_llm.py", "--delay", "6.5", "--rate", "350"]
           ports:
             - containerPort: 8080
               name: http

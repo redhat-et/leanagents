@@ -57,9 +57,9 @@ echo "Most agents running at the same time: $most" | tee "$out/most-running.txt"
 
 # Pod details show the node, restarts, and out-of-memory kills.
 oc get pods -n "$ns" -l "job-name=$run" -o json >"$out/pods.json"
-for pod in $(oc get pods -n "$ns" -l "job-name=$run" -o name); do
-  oc logs -n "$ns" "$pod" >"$out/${pod##*/}.log" || true
-done
+# Ten at a time, because a run can have hundreds of Pods.
+oc get pods -n "$ns" -l "job-name=$run" -o name |
+  xargs -P 10 -n 1 bash -c 'oc logs -n "$0" "$2" >"$1/${2##*/}.log" || true' "$ns" "$out"
 if command -v uv >/dev/null; then
   uv run scripts/report.py "$out"
 else
