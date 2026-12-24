@@ -23,7 +23,7 @@ node is the smallest of three values:
 - free Pod slots (OpenShift allows 250 Pods per node by default, including its
   own)
 
-Requests follow one rule for every agent, so that nobody can say we chose them:
+Requests follow one rule for every agent, so that the comparison is fair:
 
 - **Memory request = memory limit** = highest peak of any Pod + 20%, rounded up
   to 16 MiB, at least 32 MiB. Agents cannot take memory from each other.

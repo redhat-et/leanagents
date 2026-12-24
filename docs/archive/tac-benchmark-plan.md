@@ -4,9 +4,9 @@ Status: draft, 2026-12-21
 
 ## Goal
 
-Run Tarvik and traditional agents (OpenCode, OpenClaw) on the same business
-tasks from TheAgentCompany (TAC), with the same model. Show that task success
-is about equal and that Tarvik uses far fewer cluster resources.
+Run Tarvik and OpenCode on the same business tasks from TheAgentCompany (TAC),
+with the same model. Compare the task success and the cluster resources that
+each agent uses.
 
 We don't run the full TAC suite or its default scripts. We run only the
 ownCloud container, the task prompts, and the task graders.
