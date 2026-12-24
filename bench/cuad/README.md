@@ -16,6 +16,7 @@ CPU and memory use. The plan and the reasons behind it are in
 | `scripts/setup.sh`, `scripts/run.sh` | OpenShift: prepare a cluster, run N agents |
 | `scripts/capacity.py` | Computes how many agents fit on the current cluster |
 | `scripts/report.py` | Checks completeness and prints the summary table |
+| `scripts/node_usage.py` | Records the memory and CPU of each node during a run |
 | `scripts/mock_llm.py` | A fake model server for testing and scale runs |
 | `scripts/prepare.py` | Rebuilds the contract set from `CUADv1.json` |
 
@@ -90,6 +91,7 @@ scripts/run.sh opencode 60
 | `MEMORY_REQUEST` | Tarvik `32Mi`, OpenCode `480Mi` | Memory request, OpenShift only |
 | `CPU_REQUEST` | Tarvik `10m`, OpenCode `60m` | CPU request, OpenShift only |
 | `MEMORY_LIMIT` | the request; `2g` with Podman | Memory limit |
+| `CONFIG` | the agent's name | Directory in `agents/`, for example `tarvik-files-only`; OpenShift only |
 | `NAMESPACE` | `lean-bench` | Namespace on OpenShift |
 
 ## Reading the report

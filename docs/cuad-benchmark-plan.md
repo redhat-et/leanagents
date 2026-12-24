@@ -23,7 +23,7 @@ node is the smallest of three values:
 - free Pod slots (OpenShift allows 250 Pods per node by default, including its
   own)
 
-Requests follow one rule for every agent, so that nobody can say we chose them:
+Requests follow one rule for every agent, so that the comparison is fair:
 
 - **Memory request = memory limit** = highest peak of any Pod + 20%, rounded up
   to 16 MiB, at least 32 MiB. Agents cannot take memory from each other.
@@ -58,18 +58,18 @@ file.
 
 1. Same model, prompt, contracts, output limit (16,384 tokens) and rule for
    requests.
-1. Same page size for reading files, 50 KiB. OpenCode uses it by default; Tarvik
+2. Same page size for reading files, 50 KiB. OpenCode uses it by default; Tarvik
    needs `main` after pull request 152.
-1. Contract lines are at most 500 characters long, because OpenCode shortens
+3. Contract lines are at most 500 characters long, because OpenCode shortens
    lines over 2,000 characters and would lose text.
-1. OpenCode runs with `--standalone`, so that all its work happens inside the
+4. OpenCode runs with `--standalone`, so that all its work happens inside the
    measured process and not in a background service.
-1. OpenCode gets a fixed session title. Otherwise it makes one more model call
+5. OpenCode gets a fixed session title. Otherwise it makes one more model call
    per contract to create one.
-1. Both agents keep their own system prompt and tools, because these are part of
+6. Both agents keep their own system prompt and tools, because these are part of
    the product. The report must say so: OpenCode's first request is about ten
    times larger than Tarvik's.
-1. Compare only complete runs.
+7. Compare only complete runs.
 
 ## Metrics
 
@@ -91,8 +91,8 @@ to every agent.
 ### Phase 1: homelab (done)
 
 1. Run both agents with the mock server.
-1. Run one contract with GLM-5.3 and note the time.
-1. Run all 20 contracts, three times per agent.
+2. Run one contract with GLM-5.3 and note the time.
+3. Run all 20 contracts, three times per agent.
 
 Memory agrees between the runs. Two of the three OpenCode runs were incomplete,
 so phase 2 uses a higher output limit. We don't repeat phase 1, because memory
@@ -101,22 +101,22 @@ was the same in the complete and the incomplete runs.
 ### Phase 2: OpenShift, real model
 
 1. `setup.sh` on a fresh ClusterBot cluster.
-1. 1, 5 and 10 agents of each kind.
-1. Find the number of agents at which the model server slows down or returns
+2. 1, 5 and 10 agents of each kind.
+3. Find the number of agents at which the model server slows down or returns
    errors. Real-model runs above that number say nothing about the runtimes.
 
 ### Phase 3: OpenShift, scale
 
 1. `setup.sh --mock`, with `--delay` and `--rate` set to the values measured in
    phase 2.
-1. Set the requests from the phase 2 reports, and compute K and M with
+2. Set the requests from the phase 2 reports, and compute K and M with
    `scripts/capacity.py`.
-1. Start about 20% more agents than computed. `run.sh` prints how many ran at
+3. Start about 20% more agents than computed. `run.sh` prints how many ran at
    the same time. Killed Pods mean that the request was too small.
-1. Compare the memory of the whole node with the sum of the agents. Each Pod
+4. Compare the memory of the whole node with the sum of the agents. Each Pod
    also costs the node some memory outside its container, and for a 14 MiB agent
    this can be a large part.
-1. Repeat with the weaker rule for requests.
+5. Repeat with the weaker rule for requests.
 
 Copy `results/` away before the cluster expires. `run.sh` already saves it on
 the machine where it runs.
@@ -133,4 +133,4 @@ the machine where it runs.
 ## Open questions
 
 1. How many parallel requests can the GLM-5.3 server handle?
-1. When do we add OpenClaw?
+2. When do we add OpenClaw?

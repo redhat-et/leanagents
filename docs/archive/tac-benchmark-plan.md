@@ -4,9 +4,9 @@ Status: draft, 2026-12-21
 
 ## Goal
 
-Run Tarvik and traditional agents (OpenCode, OpenClaw) on the same business
-tasks from TheAgentCompany (TAC), with the same model. Show that task success
-is about equal and that Tarvik uses far fewer cluster resources.
+Run Tarvik and OpenCode on the same business tasks from TheAgentCompany (TAC),
+with the same model. Compare the task success and the cluster resources that
+each agent uses.
 
 We don't run the full TAC suite or its default scripts. We run only the
 ownCloud container, the task prompts, and the task graders.
@@ -46,13 +46,13 @@ needs a manual check.
 Deterministic graders, output only to `/workspace`:
 
 1. `hr-resume-categorization`
-1. `hr-salary-analysis`
-1. `finance-budget-variance`
-1. `finance-expense-validation`
-1. `admin-make-spreadsheet`
-1. `ds-fix-table-values-and-missing-answers`
-1. `ds-predictive-modeling`
-1. `finance-invoice-matching` (writes to ownCloud, run one at a time)
+2. `hr-salary-analysis`
+3. `finance-budget-variance`
+4. `finance-expense-validation`
+5. `admin-make-spreadsheet`
+6. `ds-fix-table-values-and-missing-answers`
+7. `ds-predictive-modeling`
+8. `finance-invoice-matching` (writes to ownCloud, run one at a time)
 
 ### Full ownCloud-only list
 
@@ -90,12 +90,12 @@ Deterministic graders, output only to `/workspace`:
 
 1. Every agent gets the same harness prompt (below) as its system or workspace
    context, and the unchanged `task.md` as the user message.
-1. Every agent gets the same tool access to ownCloud: `curl` through its shell
+2. Every agent gets the same tool access to ownCloud: `curl` through its shell
    tool. Every agent image must include `curl`.
-1. Every agent calls the model through one LiteLLM proxy, so token counts and
+3. Every agent calls the model through one LiteLLM proxy, so token counts and
    cost come from one place.
-1. Same model, same step limit, same timeout for every agent.
-1. Each task runs at least three times per agent. Report the mean and spread.
+4. Same model, same step limit, same timeout for every agent.
+5. Each task runs at least three times per agent. Report the mean and spread.
 
 ### Harness prompt (draft)
 
@@ -123,26 +123,26 @@ Goal: learn the setup and get one task working end to end for each agent.
      ghcr.io/theagentcompany/servers-owncloud:1.0.0
    ```
 
-1. Add `the-agent-company.com` to `/etc/hosts` on the server, and pass it to
+2. Add `the-agent-company.com` to `/etc/hosts` on the server, and pass it to
    agent containers with `--add-host`.
-1. Check WebDAV:
+3. Check WebDAV:
 
    ```bash
    curl -u theagentcompany:theagentcompany -X PROPFIND \
      http://the-agent-company.com:8092/remote.php/webdav/Documents/
    ```
 
-1. Build a grader image from `workspaces/base_image` with all `evaluator.py`
+4. Build a grader image from `workspaces/base_image` with all `evaluator.py`
    files copied in.
-1. Write `run-task.sh <agent> <task> <run-id>`:
+5. Write `run-task.sh <agent> <task> <run-id>`:
    1. Reset ownCloud (`podman rm -f` and `podman run`).
-   1. Create an empty `/workspace` directory for the run.
-   1. Start the agent container with the harness prompt, `task.md`, and the
+   2. Create an empty `/workspace` directory for the run.
+   3. Start the agent container with the harness prompt, `task.md`, and the
       workspace mounted.
-   1. Record `podman stats` every second (peak memory, CPU), wall time, and
+   4. Record `podman stats` every second (peak memory, CPU), wall time, and
       the trajectory log.
-   1. Run the grader with the same workspace and trajectory; save `result.json`.
-1. Run the pilot set with Tarvik, then with OpenCode v2. Add OpenClaw later.
+   5. Run the grader with the same workspace and trajectory; save `result.json`.
+6. Run the pilot set with Tarvik, then with OpenCode v2. Add OpenClaw later.
 
 Exit criteria: all pilot tasks run for Tarvik and OpenCode, three runs each,
 and results are repeatable.
@@ -153,25 +153,25 @@ Everything is installed by one idempotent `setup.sh` on a fresh cluster.
 
 1. `setup.sh` creates:
    1. Namespace `tac-bench`.
-   1. ownCloud Deployment and Service. The image runs Apache as root on port 80,
+   2. ownCloud Deployment and Service. The image runs Apache as root on port 80,
       so it likely needs the `anyuid` SCC. Check this first.
-   1. LiteLLM proxy Deployment, with the model API key from a Secret.
-   1. ConfigMaps: harness prompt, one per pilot task (`task.md`), and each
+   3. LiteLLM proxy Deployment, with the model API key from a Secret.
+   4. ConfigMaps: harness prompt, one per pilot task (`task.md`), and each
       agent's config (Tarvik config directory, OpenCode and OpenClaw configs).
-   1. Grader image (pushed to quay.io ahead of time).
-1. Agent Pods resolve `the-agent-company.com` through `hostAliases` set to the
+   5. Grader image (pushed to quay.io ahead of time).
+2. Agent Pods resolve `the-agent-company.com` through `hostAliases` set to the
    ownCloud Service ClusterIP. `setup.sh` reads the IP after creating the
    Service.
-1. Each run is a Kubernetes Job: an agent container writes to an `emptyDir`
+3. Each run is a Kubernetes Job: an agent container writes to an `emptyDir`
    workspace, then a grader container (second step or sidecar) grades it and
    writes `result.json`.
-1. Scale tests: run N copies of the same task at once (for example 10, 50, 100).
+4. Scale tests: run N copies of the same task at once (for example 10, 50, 100).
    Use only tasks that write to `/workspace`, because parallel runs share one
    ownCloud. Tasks that write to ownCloud run one at a time, or each gets its
    own ownCloud Pod.
-1. Metrics: from OpenShift monitoring (`container_memory_working_set_bytes`,
+5. Metrics: from OpenShift monitoring (`container_memory_working_set_bytes`,
    CPU usage) per Pod, plus tokens and latency from LiteLLM.
-1. Before the cluster expires, `collect.sh` copies results, Prometheus queries,
+6. Before the cluster expires, `collect.sh` copies results, Prometheus queries,
    and LiteLLM logs to the laptop or object storage.
 
 ### Suggested 8-hour session
@@ -197,9 +197,9 @@ Everything is installed by one idempotent `setup.sh` on a fresh cluster.
 
 1. ownCloud access: `curl` through each agent's shell tool. A WebDAV MCP
    server may come later.
-1. Model: GLM-5.3, hosted in our datacenter, for all agents. Judge model for
+2. Model: GLM-5.3, hosted in our datacenter, for all agents. Judge model for
    LLM-judged checks: still open (the pilot set avoids them).
-1. Agents: Tarvik and OpenCode v2 first. OpenClaw comes later.
+3. Agents: Tarvik and OpenCode v2 first. OpenClaw comes later.
 
 ## Proposed folder layout
 

@@ -20,31 +20,25 @@ and request that. We compare runtimes, not models.
 | `bench/cuad/results/` | Raw output, not in Git |
 | `patches/` | Tarvik patches, already merged as PRs 151, 152 and 153 |
 
-## Status on 2026-12-23
+## Status on 2026-12-24
 
-- Phase 1 (homelab, `ssh rhel01`, kit in `~/cuad`) is done, with the mock model
-  and with GLM-5.3.
-- Peak memory: Tarvik 17 MiB, OpenCode 396 MiB. Requests by our rule: 32Mi and
-  10m for Tarvik, 480Mi and 60m for OpenCode.
-- The OpenShift scripts (`setup.sh`, `run.sh`, `capacity.py`) were tested only
-  with a fake `oc`. Expect small problems on the first real cluster.
+- The homelab runs and the OpenShift runs are done. Results are in
+  `docs/results/`.
+- Density with Inkling's requests: 24 OpenCode and 423 Tarvik agents on two
+  workers. Computed and measured counts match.
+- The number of agents depends on the model. Four models are compared in
+  `docs/results/2026-12-24-openshift-models.md`.
+- Tarvik's runs used its Alpine development image. The release image is hardened.
+  Use an image that is built like the release in new runs.
 
 ## Next steps
 
-The cluster is a temporary ClusterBot cluster on AWS that lives up to 8 hours.
-Run everything from `bench/cuad`.
+1. Repeat the density test with the hardened image of Tarvik.
+2. Measure what OpenShell adds per agent and per node, for both agents.
+3. Add a second use case that needs a shell or an API.
 
-1. Check that `oc whoami --show-server` shows the temporary cluster.
-1. Test whether the cluster can reach the GLM-5.3 server. If it can't, skip
-   phase 2; the mock model is enough to find K and M.
-1. Run `scripts/setup.sh --mock`.
-1. Run `CONTRACT_LIMIT=1 scripts/run.sh tarvik 1`, then the same for `opencode`.
-1. Run `uv run scripts/capacity.py tarvik=32Mi,10m opencode=480Mi,60m`.
-1. Start about 20% more agents than computed, one kind of agent at a time.
-   Compare the count that `run.sh` prints with the computed one.
-1. Look for killed Pods (`OOMKilled`) and compare the node's memory use with the
-   sum of the agents. Each Pod also costs memory outside its container.
-1. Write the findings to `docs/results/` before the cluster expires.
+Don't edit `scripts/` while a run is using them: bash reads a script while it
+runs. Traces are lost when a Pod ends, so save them during the run.
 
 ## Rules
 
@@ -60,4 +54,4 @@ Run everything from `bench/cuad`.
   built-ins and coreutils there.
 - Scripts must also work with bash 3.2 on macOS. Use `uv` for Python.
 - Markdown: sentence case headings, blank lines around lists and code blocks,
-  `1.` for every item of a numbered list.
+  numbered lists as `1.`, `2.`, `3.`.
