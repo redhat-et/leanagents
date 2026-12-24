@@ -7,11 +7,12 @@ Usage: python3 node_usage.py OUTPUT.csv
 """
 
 import json
+import os
 import subprocess
 import sys
 import time
 
-NAMESPACE = "lean-bench"
+NAMESPACE = os.environ.get("NAMESPACE") or "lean-bench"
 MIB = 1024 * 1024
 
 

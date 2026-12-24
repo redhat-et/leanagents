@@ -35,7 +35,7 @@ sed -e "s|@RUN@|$run|g" -e "s|@AGENT@|$agent|g" -e "s|@IMAGE@|$image|g" \
   openshift/job.yaml | tee "$out/job.yaml" | oc create -n "$ns" -f -
 
 # Pods that run at the same time show how many agents fit on the cluster.
-most=0
+most=0 lost=0
 echo "time,running,pending" >"$out/timeline.csv"
 while :; do
   running=0 pending=0
@@ -50,9 +50,15 @@ while :; do
   status=$(oc get job "$run" -n "$ns" \
     -o jsonpath='{.status.succeeded},{.status.failed},{.status.conditions[?(@.status=="True")].type}') || {
     # The API server can be away for a moment. The agents continue to work.
+    lost=$((lost + 1))
+    if ((lost >= ${MAX_LOST:-60})); then
+      echo "Job $run can't be read after $lost attempts. If it still exists, save its logs with oc logs." >&2
+      exit 1
+    fi
     sleep 5
     continue
   }
+  lost=0
   IFS=, read -r succeeded failed conditions <<<"$status"
   printf '%s  running %s, pending %s, finished %s, failed %s of %s\n' \
     "$(date +%T)" "$running" "$pending" "${succeeded:-0}" "${failed:-0}" "$pods"

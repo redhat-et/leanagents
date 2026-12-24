@@ -7,19 +7,24 @@ by side, 20 contracts per agent.
 
 ## How many agents fit
 
-The requests follow the rule in the [plan](../cuad-benchmark-plan.md). The numbers
-are computed for the cluster without the mock server. We measured the count only
-with the requests for Inkling, and it matched.
+The requests follow the rule in the [plan](../cuad-benchmark-plan.md). All numbers
+in this table are computed, not measured, for the cluster without the mock server.
+We tested the calculation once, with the requests for Inkling and with the mock
+server on the cluster: it gave 24 and 423 agents, and so did the measurement.
+
+Rows marked with * come from an incomplete run. They are estimates, so don't
+compare them with the other rows.
 
 | Model | OpenCode request | OpenCode agents | Limit | Tarvik request | Tarvik agents | Limit |
 | --- | --- | --- | --- | --- | --- | --- |
 | Inkling-2-Small | 448 MiB, 200m | 26 | CPU | 32 MiB, 10m | 424 | Pods per node |
-| Ergo | 432 MiB, 170m | 30 | CPU | 32 MiB, 10m | 424 | Pods per node |
+| Ergo * | 432 MiB, 170m | 30 | CPU | 32 MiB, 10m | 424 | Pods per node |
 | Muse Spark | 448 MiB, 70m | 36 | Memory | 64 MiB, 10m | 258 | Memory |
-| GLM-5.3 | 432 MiB, 80m | 37 | Memory | 32 MiB, 10m | 424 | Pods per node |
+| GLM-5.3 (OpenCode *) | 432 MiB, 80m | 37 | Memory | 32 MiB, 10m | 424 | Pods per node |
 
-- **A slower model lets more OpenCode agents fit.** The agents wait longer, so
-  their average CPU is lower.
+- **A slower model lets more OpenCode agents fit.** With Muse Spark, the agents
+  waited longer than with Inkling, so their average CPU was lower: 36 agents fit
+  instead of 26. Both runs are complete.
 - **A model can also change the memory.** Muse Spark started a package manager in
   Tarvik's container, see below.
 

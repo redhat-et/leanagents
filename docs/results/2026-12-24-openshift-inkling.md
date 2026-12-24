@@ -2,6 +2,8 @@
 
 **On this cluster, you can run 24 agents with OpenCode and 423 agents with
 Tarvik.** Both numbers were computed from the requests first and then measured.
+They count the agents that ran at the same time. One Tarvik agent was stopped by
+OpenShift later, so that run is not complete.
 
 | Agent | Request per agent | Computed | Measured | Started | What limits it |
 | --- | --- | --- | --- | --- | --- |
