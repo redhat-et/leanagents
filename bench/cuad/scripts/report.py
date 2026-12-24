@@ -70,10 +70,23 @@ def suggest(peaks: list[float], loads: list[float]) -> str:
     return f"{memory}Mi, {cpu}m"
 
 
+def expected_contracts(run: Path) -> int:
+    """Contracts that all Pods together should process, or 0 if unknown."""
+    job = run / "job.yaml"
+    if not job.exists():
+        return 0
+    text = job.read_text()
+    pods = re.search(r"completions: (\d+)", text)
+    limit = re.search(r'CONTRACT_LIMIT\s+value: "(\d+)"', text)
+    if not (pods and limit):
+        return 0
+    return int(pods[1]) * min(int(limit[1]) or len(LABELS), len(LABELS))
+
+
 def summarize(run: Path) -> tuple[dict, list[str]]:
     problems = []
     rows = {k: [] for k in ("peak", "mean", "anon", "cpu", "wall", "agree", "load")}
-    contracts = complete = retries = quotes_ok = quotes = 0
+    contracts = complete = errors = retries = quotes_ok = quotes = 0
     agent = version = ""
     logs = sorted(run.glob("*.log"))
     for log in logs:
@@ -85,7 +98,8 @@ def summarize(run: Path) -> tuple[dict, list[str]]:
         if not pod["tasks"]:
             continue
         begin, end = pod["tasks"][0]["start"], pod["tasks"][-1]["end"]
-        busy = [s for s in pod["samples"] if begin <= s[0] <= end]
+        # A killed Pod reaches its peak in the task that never ended.
+        busy = [s for s in pod["samples"] if begin <= s[0] and (s[0] <= end or not pod["done"])]
         if busy:
             rows["peak"].append(max(s[2] for s in busy) / MIB)
             rows["mean"].append(statistics.fmean(s[2] for s in busy) / MIB)
@@ -96,6 +110,7 @@ def summarize(run: Path) -> tuple[dict, list[str]]:
         for task in pod["tasks"]:
             contracts += 1
             retries += int(task["retries"])
+            errors += task["code"] != 0
             rows["cpu"].append(task["cpu_usec"] / 1e6)
             rows["wall"].append(task["end"] - task["start"])
             raw = pod["files"].get(task["id"])
@@ -113,6 +128,10 @@ def summarize(run: Path) -> tuple[dict, list[str]]:
             quotes_ok, quotes = quotes_ok + found, quotes + given
             rows["agree"].append(agree / len(LABELS[task["id"]]))
 
+    expected = expected_contracts(run)
+    if contracts < expected:
+        problems.append(f"{expected - contracts} of {expected} contracts were not finished")
+
     def median(key: str, digits: int) -> str:
         return f"{statistics.median(rows[key]):.{digits}f}" if rows[key] else "-"
 
@@ -120,7 +139,8 @@ def summarize(run: Path) -> tuple[dict, list[str]]:
         "Run": run.name,
         "Agent": version or agent,
         "Pods": str(len(logs)),
-        "Complete": f"{complete}/{contracts}",
+        "Complete": f"{complete}/{max(contracts, expected)}",
+        "Ended with an error": str(errors),
         "Peak MiB": median("peak", 0),
         "Mean MiB": median("mean", 0),
         "Peak anon MiB": median("anon", 0),
