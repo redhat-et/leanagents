@@ -27,6 +27,9 @@ oc create secret generic llm-secret --dry-run=client -o yaml --from-env-file=<(
 configmap contracts --from-file=contracts
 configmap bench --from-file=prompt.md --from-file=scripts/run-agent.sh
 configmap tarvik-config --from-file=agents/tarvik
+configmap tarvik-files-only-config --from-file=agents/tarvik-files-only
+configmap tarvik-jq-config --from-file=agents/tarvik-jq
+configmap tarvik-tool-list-config --from-file=agents/tarvik-tool-list
 configmap opencode-config --from-file=agents/opencode
 
 if [[ ${1:-} == --mock ]]; then

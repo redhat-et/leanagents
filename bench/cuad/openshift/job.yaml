@@ -71,7 +71,7 @@ spec:
             name: contracts
         - name: agent-config
           configMap:
-            name: "@AGENT@-config"
+            name: "@CONFIG@-config"
         - name: bench
           configMap:
             name: bench

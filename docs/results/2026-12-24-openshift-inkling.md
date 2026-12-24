@@ -8,8 +8,9 @@ Tarvik.** Both numbers were computed from the requests first and then measured.
 | Tarvik | 32 MiB, 10m CPU | 423 | 423 | 510 | 250 Pods per node, a setting |
 | OpenCode | 448 MiB, 200m CPU | 24 | 24 | 30 | CPU requests |
 
-The numbers belong to this model. A faster model means less waiting, so an agent
-uses more CPU per second and needs a larger CPU request.
+The numbers belong to this model. With other models, 26 to 37 OpenCode agents and
+258 to 424 Tarvik agents fit, see the
+[comparison of four models](2026-12-24-openshift-models.md).
 
 ## Setup
 
@@ -31,7 +32,7 @@ Each agent worked on 20 contracts. We ran one kind of agent at a time.
 | Most agents at the same time | 423 (207 + 216) | 24 (13 + 11) |
 | Reason the others waited | Too many Pods | Insufficient CPU |
 | Agents that finished | 509 of 510 | 30 of 30 |
-| Contracts with a valid answer | 10,180 of 10,180 | 600 of 600 |
+| Contracts with a valid answer | 10,180 of 10,200 | 600 of 600 |
 | Out-of-memory kills and restarts | 0 | 0 |
 | Peak memory per agent (median) | 11 MiB | 325 MiB |
 | Node memory added per agent | about 15 MiB | about 230 MiB |
@@ -116,5 +117,9 @@ many tokens you pay for.
   the network is the likely cause, but we didn't confirm it.
 - **The Pod limit can be raised**, and larger nodes change the ratio between CPU,
   memory and Pod slots. Don't apply the ratio of 423 to 24 to other clusters.
+- **32 MiB is not enough for every model.** It holds for Inkling. With Muse Spark,
+  the model started other programs in the container, and agents were killed.
+- We tested Tarvik's Alpine development image. The release image is hardened and
+  has other tools.
 - The tested image has both fixes, but not a small follow-up from the review of
   pull request 154. It only changes how leftover child processes are stopped.

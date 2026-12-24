@@ -1,0 +1,13 @@
+tools:
+  allowed:
+    - exec
+    - read_file
+    - write_file
+  exec:
+    timeout: 30
+  workspace: /workspace
+loop:
+  max_iterations: 40
+  # Same page size as OpenCode's read tool (50 KiB). Needs the read_file patch;
+  # older versions ignore it and cut files at 32 KB.
+  max_result_bytes: 51200

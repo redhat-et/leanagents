@@ -91,6 +91,7 @@ scripts/run.sh opencode 60
 | `MEMORY_REQUEST` | Tarvik `32Mi`, OpenCode `480Mi` | Memory request, OpenShift only |
 | `CPU_REQUEST` | Tarvik `10m`, OpenCode `60m` | CPU request, OpenShift only |
 | `MEMORY_LIMIT` | the request; `2g` with Podman | Memory limit |
+| `CONFIG` | the agent's name | Directory in `agents/`, for example `tarvik-files-only`; OpenShift only |
 | `NAMESPACE` | `lean-bench` | Namespace on OpenShift |
 
 ## Reading the report

@@ -3,6 +3,7 @@
 #
 #   scripts/run.sh tarvik 10
 #   CONTRACT_LIMIT=1 scripts/run.sh opencode 1    # quick check
+#   CONFIG=tarvik-files-only scripts/run.sh tarvik 10    # another agent config
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ns=${NAMESPACE:-lean-bench}
@@ -27,6 +28,7 @@ mkdir -p "$out"
 echo "Run $run: $pods x $image, requests $memory and $cpu CPU"
 
 sed -e "s|@RUN@|$run|g" -e "s|@AGENT@|$agent|g" -e "s|@IMAGE@|$image|g" \
+  -e "s|@CONFIG@|${CONFIG:-$agent}|g" \
   -e "s|@PODS@|$pods|g" -e "s|@CONTRACT_LIMIT@|${CONTRACT_LIMIT:-0}|g" \
   -e "s|@CPU_REQUEST@|$cpu|g" -e "s|@MEMORY_REQUEST@|$memory|g" \
   -e "s|@MEMORY_LIMIT@|${MEMORY_LIMIT:-$memory}|g" \
@@ -46,7 +48,11 @@ while :; do
   ((running > most)) && most=$running
   echo "$(date +%T),$running,$pending" >>"$out/timeline.csv"
   status=$(oc get job "$run" -n "$ns" \
-    -o jsonpath='{.status.succeeded},{.status.failed},{.status.conditions[?(@.status=="True")].type}')
+    -o jsonpath='{.status.succeeded},{.status.failed},{.status.conditions[?(@.status=="True")].type}') || {
+    # The API server can be away for a moment. The agents continue to work.
+    sleep 5
+    continue
+  }
   IFS=, read -r succeeded failed conditions <<<"$status"
   printf '%s  running %s, pending %s, finished %s, failed %s of %s\n' \
     "$(date +%T)" "$running" "$pending" "${succeeded:-0}" "${failed:-0}" "$pods"
