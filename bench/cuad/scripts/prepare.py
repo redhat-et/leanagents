@@ -70,8 +70,8 @@ def main() -> None:
             doc_id = f"{n:02}"
             (out / f"{doc_id}.txt").write_text(text)
             writer.writerow([doc_id, size, title])
-            answered = {q["id"].rsplit("__", 1)[-1] for q in qas if q["answers"]}
-            labels[doc_id] = {k: c in answered for k, c in CATEGORIES.items()}
+            marked = {q["id"].rsplit("__", 1)[-1]: q["answers"] for q in qas}
+            labels[doc_id] = {k: [a["text"] for a in marked[c]] for k, c in CATEGORIES.items()}
     (root / "labels.json").write_text(json.dumps(labels, indent=2) + "\n")
     print(f"{COUNT} contracts, {total:,} bytes")
 

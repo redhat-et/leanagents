@@ -16,6 +16,7 @@ CPU and memory use. The plan and the reasons behind it are in
 | `scripts/setup.sh`, `scripts/run.sh` | OpenShift: prepare a cluster, run N agents |
 | `scripts/capacity.py` | Computes how many agents fit on the current cluster |
 | `scripts/report.py` | Checks completeness and prints the summary table |
+| `scripts/quality.py` | Compares the answers with CUAD's labels |
 | `scripts/node_usage.py` | Records the memory and CPU of each node during a run |
 | `scripts/mock_llm.py` | A fake model server for testing and scale runs |
 | `scripts/prepare.py` | Rebuilds the contract set from `CUADv1.json` |
@@ -67,6 +68,12 @@ compare runs:
 uv run scripts/report.py results/tarvik-10-* results/opencode-10-*
 ```
 
+To check the answers against CUAD's labels:
+
+```bash
+uv run scripts/quality.py results/tarvik-10-* results/opencode-10-*
+```
+
 ## Find how many agents fit
 
 Compute the numbers first, with the requests that the report suggests:
@@ -106,5 +113,18 @@ scripts/run.sh opencode 60
   16 MiB, and the average CPU, rounded up to 10m. The same rule for every agent.
 - **Retries**: counted for Tarvik only, from its log. A high number means the
   model server is overloaded, so ignore the wall time of that run.
-- **Quotes found** and **Agrees with CUAD**: a rough check that the agent did
-  read the contracts. This is not a quality score.
+- **Quotes found**: a rough check that the agent did read the contracts. This is
+  not a quality score.
+
+## Reading the quality table
+
+- **Labeled clauses found**: CUAD marks a clause, and the agent gave an answer. An
+  agent that always answers gets 100%, so read it together with the next two.
+- **Quotes that match**: the quote and a marked passage share at least half of
+  their words. Parties and agreement dates are left out, because CUAD marks only
+  the name or the date there.
+- **Answers where CUAD marks nothing**: not always errors. Many of them say that
+  there is no such clause.
+- **Agree whether there is a clause**: two agents both gave an answer, or both
+  gave none. The content of the answers is not compared. Compare the number between
+  two runs with the number inside one run.

@@ -30,20 +30,19 @@ compare them with the other rows.
 
 ## Results
 
-| Model | Agent | Valid answers | Ended with an error | Peak MiB | CPU s per contract | Median s per contract | Agrees with CUAD |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Inkling-2-Small | Tarvik | 200/200 | 0 | 15 | 0.17 | 27 | 80% |
-| Inkling-2-Small | OpenCode | 200/200 | 0 | 350 | 4.48 | 21 | 81% |
-| Ergo | Tarvik | 176/200 | 1 | 15 | 0.17 | 25 | 82% |
-| Ergo | OpenCode | 123/200 | 0 | 343 | 4.30 | 25 | 82% |
-| GLM-5.3 | Tarvik | 200/200 | 1 | 15 | 0.19 | 35 | 84% |
-| GLM-5.3 | OpenCode | 197/200 | 3 | 342 | 5.20 | 61 | 84% |
-| Muse Spark | Tarvik, 32 MiB limit | 142/200 | 4 agents killed | 17 | 0.33 | 91 | 85% |
-| Muse Spark | Tarvik, 256 MiB limit | 200/200 | 0 | 30 | 0.34 | 103 | 84% |
-| Muse Spark | OpenCode | 200/200 | 0 | 342 | 6.05 | 98 | 84% |
+| Model | Agent | Valid answers | Ended with an error | Peak MiB | CPU s per contract | Median s per contract |
+| --- | --- | --- | --- | --- | --- | --- |
+| Inkling-2-Small | Tarvik | 200/200 | 0 | 15 | 0.17 | 27 |
+| Inkling-2-Small | OpenCode | 200/200 | 0 | 350 | 4.48 | 21 |
+| Ergo | Tarvik | 176/200 | 1 | 15 | 0.17 | 25 |
+| Ergo | OpenCode | 123/200 | 0 | 343 | 4.30 | 25 |
+| GLM-5.3 | Tarvik | 200/200 | 1 | 15 | 0.19 | 35 |
+| GLM-5.3 | OpenCode | 197/200 | 3 | 342 | 5.20 | 61 |
+| Muse Spark | Tarvik, 32 MiB limit | 142/200 | 4 agents killed | 17 | 0.33 | 91 |
+| Muse Spark | Tarvik, 256 MiB limit | 200/200 | 0 | 30 | 0.34 | 103 |
+| Muse Spark | OpenCode | 200/200 | 0 | 342 | 6.05 | 98 |
 
 Peak MiB is the median of the 10 agents. The requests use the highest one.
-"Agrees with CUAD" counts only valid answers.
 
 - **Ergo: 101 of 400 answer files are not valid JSON.** The model often doesn't
   escape quotation marks inside an answer. It happens with both runtimes, and the
@@ -56,6 +55,27 @@ Peak MiB is the median of the 10 agents. The requests use the highest one.
   about 10 MiB. The model also ran `apk`, the package manager of the image, to
   install Python, and `apk` needed 17 to 20 MiB. We repeated the run with a limit
   of 256 MiB: the highest peak was 44 MiB, which gives a request of 64 MiB.
+
+## Quality
+
+The columns are explained in the [results with
+Inkling](2026-12-24-openshift-inkling.md#quality). Only valid answers count, so the
+rows marked with * leave out the contracts that failed.
+
+| Model | Agent | Labeled clauses found | Quotes that match | Answers where CUAD marks nothing | Tarvik and OpenCode agree whether there is a clause |
+| --- | --- | --- | --- | --- | --- |
+| Inkling-2-Small | Tarvik | 97.8% | 95.3% | 52.0% | 96.3% |
+| Inkling-2-Small | OpenCode | 97.8% | 94.9% | 51.3% | |
+| Ergo | Tarvik * | 97.8% | 93.3% | 47.5% | 94.9% |
+| Ergo | OpenCode * | 97.6% | 92.8% | 48.1% | |
+| GLM-5.3 | Tarvik | 98.2% | 95.5% | 43.1% | 97.1% |
+| GLM-5.3 | OpenCode * | 98.4% | 95.5% | 42.5% | |
+| Muse Spark | Tarvik, 256 MiB limit | 96.0% | 93.2% | 38.6% | 96.7% |
+| Muse Spark | OpenCode | 95.8% | 92.8% | 37.0% | |
+
+With the same model, both agents have almost the same scores. The differences
+between the models are small too, and we didn't test whether they are more than
+chance.
 
 ## Which tools the agent needs
 
@@ -74,8 +94,8 @@ our old development image. The hardened image is built like the release: it has
 "File tools only" means that Tarvik's config doesn't enable the `exec` tool. The
 image still has a shell.
 
-- **The agent did the same job without the shell tool**, with 85% agreement
-  instead of 84%, and with a third of the peak memory.
+- **The agent did the same job without the shell tool**: 93% of its quotes match
+  in both runs, with a third of the peak memory.
 - **Without a package manager, the peak was lower, but the shell still adds memory.**
   Two agents reached 26 and 28 MiB, probably because the model searched whole
   contracts with `jq`, as `grep` was missing. The other eight stayed below 22 MiB.

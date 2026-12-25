@@ -20,8 +20,8 @@ Model: GLM-5.3 on a shared server. Output limit: 8,192 tokens.
 - **Requests** by the rule in the [plan](../cuad-benchmark-plan.md): 32 MiB and
   10m for Tarvik, 480 MiB and 60m for OpenCode.
 - **The agents did the work:** 93% of Tarvik's quotes and 91% of OpenCode's
-  appear in the contracts, and both agree with CUAD in 83 to 85% of the
-  questions.
+  appear in the contracts. The [later runs](2026-12-24-openshift-models.md#quality)
+  also check the quotes against CUAD's labels.
 
 ## Caveats
 

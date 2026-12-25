@@ -9,5 +9,6 @@ Source: <https://github.com/TheAtticusProject/cuad>. Paper: Hendrycks et al.,
 <https://arxiv.org/abs/2103.06268>.
 
 Changes: we selected 20 contracts, renamed them (see `manifest.csv`), and broke
-long lines at spaces. No words were changed. `labels.json` only records whether
-the CUAD lawyers found a clause for each of our ten questions.
+long lines at spaces. No words were changed. `labels.json` contains the
+passages that CUAD marks for each of our ten questions. An empty list means that
+nothing is marked.

@@ -2,8 +2,9 @@
 
 **On this cluster, you can run 24 agents with OpenCode and 423 agents with
 Tarvik.** Both numbers were computed from the requests first and then measured.
-They count the agents that ran at the same time. One Tarvik agent was stopped by
-OpenShift later, so that run is not complete.
+The cluster has two workers with 4 vCPU and 16 GiB each. The numbers count the
+agents that ran at the same time. One Tarvik agent was stopped by OpenShift later,
+so that run is not complete.
 
 | Agent | Request per agent | Computed | Measured | Started | What limits it |
 | --- | --- | --- | --- | --- | --- |
@@ -16,8 +17,9 @@ The numbers belong to this model. With other models, 26 to 37 OpenCode agents an
 
 ## Setup
 
-- **Cluster:** temporary OpenShift 4.22 on AWS with two m7i.xlarge workers. Each
-  one has 3.5 CPU, 14.2 GiB and 250 Pod slots for Pods. OpenShift's own Pods
+- **Cluster:** temporary OpenShift 4.22 on AWS with two m7i.xlarge workers
+  (4 vCPU and 16 GiB each). On each one, Pods can use 3.5 CPU, 14.2 GiB and 250
+  Pod slots. OpenShift's own Pods
   leave about 8 GiB, 2.6 CPU and 207 to 217 slots free.
 - **Requests** come from runs with the real model, by the rule in the
   [plan](../cuad-benchmark-plan.md).
@@ -57,23 +59,51 @@ Both agents used the same model, prompt and contracts. "Ended with an error"
 counts contracts where the agent stopped with an error, also if it had already
 written a valid answer. All answer files were valid.
 
-| Agent | Agents | Valid answers | Ended with an error | Peak MiB | CPU s per contract | Median s per contract | Agrees with CUAD |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| OpenCode | 1 | 20/20 | 0 | 352 | 4.33 | 19.0 | 81% |
-| OpenCode | 5 | 100/100 | 0 | 332 | 4.48 | 21.3 | 81% |
-| OpenCode | 10 | 200/200 | 0 | 350 | 4.48 | 21.4 | 81% |
-| Tarvik, before the fixes | 1 | 20/20 | 1 | 15 | 0.32 | 49.4 | 79% |
-| Tarvik, before the fixes | 5 | 100/100 | 9 | 15 | 0.38 | 57.7 | 79% |
-| Tarvik, before the fixes | 10 | 200/200 | 16 | 17 | 0.35 | 53.0 | 80% |
-| Tarvik, timeout fix | 10 | 200/200 | 9 | 16 | 0.36 | 41.7 | 81% |
-| Tarvik, both fixes | 1 | 20/20 | 0 | 16 | 0.19 | 21.1 | 78% |
-| Tarvik, both fixes | 5 | 100/100 | 0 | 16 | 0.16 | 22.9 | 80% |
-| Tarvik, both fixes | 10 | 200/200 | 0 | 15 | 0.17 | 27.3 | 80% |
+| Agent | Agents | Valid answers | Ended with an error | Peak MiB | CPU s per contract | Median s per contract |
+| --- | --- | --- | --- | --- | --- | --- |
+| OpenCode | 1 | 20/20 | 0 | 352 | 4.33 | 19.0 |
+| OpenCode | 5 | 100/100 | 0 | 332 | 4.48 | 21.3 |
+| OpenCode | 10 | 200/200 | 0 | 350 | 4.48 | 21.4 |
+| Tarvik, before the fixes | 1 | 20/20 | 1 | 15 | 0.32 | 49.4 |
+| Tarvik, before the fixes | 5 | 100/100 | 9 | 15 | 0.38 | 57.7 |
+| Tarvik, before the fixes | 10 | 200/200 | 16 | 17 | 0.35 | 53.0 |
+| Tarvik, timeout fix | 10 | 200/200 | 9 | 16 | 0.36 | 41.7 |
+| Tarvik, both fixes | 1 | 20/20 | 0 | 16 | 0.19 | 21.1 |
+| Tarvik, both fixes | 5 | 100/100 | 0 | 16 | 0.16 | 22.9 |
+| Tarvik, both fixes | 10 | 200/200 | 0 | 15 | 0.17 | 27.3 |
 
 - **Memory:** OpenCode's peak is about 22 times Tarvik's.
 - **CPU:** OpenCode uses about 26 times more CPU per contract than Tarvik with
   both fixes.
-- **Quality:** both agents agree with CUAD in about 80% of the questions.
+
+## Quality
+
+CUAD contains the passages that people marked in each contract, so we can check
+the answers. Our 20 contracts have a marked passage for 130 of the 200 questions.
+The table compares the two runs with 10 agents (Tarvik with both fixes).
+
+| | Tarvik | OpenCode |
+| --- | --- | --- |
+| Labeled clauses found | 97.8% | 97.8% |
+| Quotes that match the marked passage | 95.3% | 94.9% |
+| Answers where CUAD marks nothing | 52.0% | 51.3% |
+| Two agents of the same run agree whether there is a clause | 96.4% | 96.1% |
+
+- **We saw no difference in quality.** In 96.3% of the questions, Tarvik and
+  OpenCode agree whether there is a clause, as often as two agents of the same
+  kind. This number doesn't compare the content of the answers.
+- **The quotes are the stronger check.** An agent that always answers would find
+  100% of the clauses. A quote counts only if it shares at least half of its words
+  with a marked passage (Jaccard, the threshold of the
+  [CUAD paper](https://arxiv.org/abs/2103.06268)). We leave out parties and
+  agreement dates, because CUAD marks only the name or the date there.
+- **Many answers without a label are correct.** In about 80% of them, the agent
+  says that there is no such clause, for example "No, there is no liability cap".
+- **This is not a proof that the agents are equal in general.** We tested 20
+  contracts and one kind of task, and nobody checked the wording of the answers.
+
+An earlier version of this page said that both agents agree with CUAD in about 80%
+of the questions. That score counted every "there is no such clause" as an error.
 
 ## What we fixed in Tarvik
 
