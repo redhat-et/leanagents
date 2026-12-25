@@ -62,7 +62,7 @@ The columns are explained in the [results with
 Inkling](2026-12-24-openshift-inkling.md#quality). Only valid answers count, so the
 rows marked with * leave out the contracts that failed.
 
-| Model | Agent | Labeled clauses found | Quotes that match | Answers where CUAD marks nothing | Tarvik and OpenCode agree |
+| Model | Agent | Labeled clauses found | Quotes that match | Answers where CUAD marks nothing | Tarvik and OpenCode agree whether there is a clause |
 | --- | --- | --- | --- | --- | --- |
 | Inkling-2-Small | Tarvik | 97.8% | 95.3% | 52.0% | 96.3% |
 | Inkling-2-Small | OpenCode | 97.8% | 94.9% | 51.3% | |

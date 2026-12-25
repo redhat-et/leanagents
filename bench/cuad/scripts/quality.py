@@ -96,7 +96,7 @@ def main() -> None:
         sys.exit(__doc__)
     runs = {Path(arg).name: load(Path(arg)) for arg in sys.argv[1:]}
     print("| Run | Valid answers | Labeled clauses found | Quotes that match | "
-          "Answers where CUAD marks nothing | Agents of this run agree |\n"
+          "Answers where CUAD marks nothing | Agents of this run agree whether there is a clause |\n"
           "| --- | --- | --- | --- | --- | --- |")
     for name, answers in runs.items():
         got = score([(report.LABELS[i], a) for i, given in answers.items() for a in given])
@@ -107,7 +107,7 @@ def main() -> None:
               f"({got.unlabeled_answers}/{got.unlabeled}) "
               f"| {percent(agreement(answers))} |")
     if len(runs) > 1:
-        print("\n| Run | Other run | Agree |\n| --- | --- | --- |")
+        print("\n| Run | Other run | Agree whether there is a clause |\n| --- | --- | --- |")
         for (a, mine), (b, other) in itertools.combinations(runs.items(), 2):
             print(f"| {a} | {b} | {percent(agreement(mine, other))} |")
 

@@ -87,10 +87,11 @@ The table compares the two runs with 10 agents (Tarvik with both fixes).
 | Labeled clauses found | 97.8% | 97.8% |
 | Quotes that match the marked passage | 95.3% | 94.9% |
 | Answers where CUAD marks nothing | 52.0% | 51.3% |
-| Agents of the same run agree with each other | 96.4% | 96.1% |
+| Two agents of the same run agree whether there is a clause | 96.4% | 96.1% |
 
-- **We saw no difference in quality.** Tarvik and OpenCode agree in 96.3% of the
-  answers, as often as two agents of the same kind.
+- **We saw no difference in quality.** In 96.3% of the questions, Tarvik and
+  OpenCode agree whether there is a clause, as often as two agents of the same
+  kind. This number doesn't compare the content of the answers.
 - **The quotes are the stronger check.** An agent that always answers would find
   100% of the clauses. A quote counts only if it shares at least half of its words
   with a marked passage (Jaccard, the threshold of the

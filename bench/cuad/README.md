@@ -125,5 +125,6 @@ scripts/run.sh opencode 60
   the name or the date there.
 - **Answers where CUAD marks nothing**: not always errors. Many of them say that
   there is no such clause.
-- **Agree**: two agents both found something, or both found nothing. Compare the
-  number between two runs with the number inside one run.
+- **Agree whether there is a clause**: two agents both gave an answer, or both
+  gave none. The content of the answers is not compared. Compare the number between
+  two runs with the number inside one run.
