@@ -23,22 +23,21 @@ def squash(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip().lower()
 
 
-def check_answer(doc_id: str, raw: bytes) -> tuple[str | None, int, int, int]:
-    """Return (problem, quotes found, quotes given, answers agreeing with CUAD)."""
+def check_answer(doc_id: str, raw: bytes) -> tuple[str | None, int, int]:
+    """Return (problem, quotes found, quotes given)."""
     try:
         data = json.loads(raw)
     except ValueError as err:
-        return f"invalid JSON: {err}", 0, 0, 0
+        return f"invalid JSON: {err}", 0, 0
     labels = LABELS[doc_id]
     if not isinstance(data, dict) or set(data) != set(labels):
-        return "wrong keys", 0, 0, 0
+        return "wrong keys", 0, 0
     if not all(isinstance(v, dict) and {"answer", "quote"} <= set(v) for v in data.values()):
-        return "a value is not an answer/quote object", 0, 0, 0
+        return "a value is not an answer/quote object", 0, 0
     contract = squash((ROOT / "contracts" / f"{doc_id}.txt").read_text())
     quotes = [str(v["quote"]) for v in data.values() if v["quote"]]
     found = sum(squash(q).strip(' ."\'') in contract for q in quotes)
-    agree = sum((data[k]["answer"] is not None) == present for k, present in labels.items())
-    return None, found, len(quotes), agree
+    return None, found, len(quotes)
 
 
 def read_pod(log: Path) -> dict:
@@ -85,7 +84,7 @@ def expected_contracts(run: Path) -> int:
 
 def summarize(run: Path) -> tuple[dict, list[str]]:
     problems = []
-    rows = {k: [] for k in ("peak", "mean", "anon", "cpu", "wall", "agree", "load")}
+    rows = {k: [] for k in ("peak", "mean", "anon", "cpu", "wall", "load")}
     contracts = complete = errors = retries = quotes_ok = quotes = 0
     agent = version = ""
     logs = sorted(run.glob("*.log"))
@@ -120,13 +119,12 @@ def summarize(run: Path) -> tuple[dict, list[str]]:
                 continue
             out.mkdir(exist_ok=True)
             (out / f"{task['id']}.json").write_bytes(raw)
-            problem, found, given, agree = check_answer(task["id"], raw)
+            problem, found, given = check_answer(task["id"], raw)
             if problem:
                 problems.append(f"{log.name}: contract {task['id']}: {problem}")
                 continue
             complete += 1
             quotes_ok, quotes = quotes_ok + found, quotes + given
-            rows["agree"].append(agree / len(LABELS[task["id"]]))
 
     expected = expected_contracts(run)
     if contracts < expected:
@@ -149,7 +147,6 @@ def summarize(run: Path) -> tuple[dict, list[str]]:
         "Suggested request": suggest(rows["peak"], rows["load"]),
         "Retries": str(retries),
         "Quotes found": f"{quotes_ok}/{quotes}",
-        "Agrees with CUAD": f"{statistics.fmean(rows['agree']):.0%}" if quotes else "-",
     }, problems
 
 

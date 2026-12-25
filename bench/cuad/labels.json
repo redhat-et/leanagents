@@ -1,242 +1,616 @@
 {
   "01": {
-    "parties": true,
-    "agreement_date": true,
-    "expiration_date": true,
-    "renewal_term": false,
-    "renewal_notice": false,
-    "governing_law": true,
-    "termination_for_convenience": false,
-    "assignment": true,
-    "liability_cap": false,
-    "audit_rights": false
+    "parties": [
+      "Cano Petroleum, Inc.",
+      "R. C. Boyd Enterprises, LLC",
+      "Company",
+      "Sponsor",
+      "\"Cano",
+      "Boyd"
+    ],
+    "agreement_date": [
+      "5th day of December, 2007"
+    ],
+    "expiration_date": [
+      "The term of this Agreement shall be one (1) year, commencing January 1, 2008 and ending on December 31, 2008."
+    ],
+    "renewal_term": [],
+    "renewal_notice": [],
+    "governing_law": [
+      "This Agreement shall be governed by and construed in accordance with the laws of the State of Texas and venue for  any legal action brought in State Court shall lie exclusively in Tarrant County, Texas and venue for any action brought in federal court shall  lie exclusively in the Northern District of Texas, Fort Worth Division."
+    ],
+    "termination_for_convenience": [],
+    "assignment": [
+      "This Agreement may not be assigned by either party without the prior written consent of the other party."
+    ],
+    "liability_cap": [],
+    "audit_rights": []
   },
   "02": {
-    "parties": true,
-    "agreement_date": true,
-    "expiration_date": true,
-    "renewal_term": true,
-    "renewal_notice": true,
-    "governing_law": true,
-    "termination_for_convenience": false,
-    "assignment": true,
-    "liability_cap": false,
-    "audit_rights": true
+    "parties": [
+      "Payment Data  Systems,  Inc.",
+      "AFFILIATE",
+      "NETWORK  1 FINANCIAL, INC.",
+      "NETWORK 1"
+    ],
+    "agreement_date": [
+      "________ day of ______________________, in the year ____________"
+    ],
+    "expiration_date": [
+      "The  term  (\"Term\")  of  this Agreement shall be for one hundred eighty  days  (180)  from  the  date set forth below unless Network 1 or Visa or MasterCard  or Harris Bank doesn't approve Affiliate's ISO application, in which case,  the  Term  will  be  3 years."
+    ],
+    "renewal_term": [
+      "This Agreement will automatically renew for successive  one-year  terms  unless  terminated by either party by providing the other  with  30  days  written notice that this Agreement will not be renewed or Affiliate  enters  into  a  Processing  agreement  with  Network  1  and  an ISO Sponsorship  agreement  with  Harris  Bank  in  which  case  this Agreement will automatically  terminate  concurrent  with  the  execution  of  such agreements."
+    ],
+    "renewal_notice": [
+      "This Agreement will automatically renew for successive  one-year  terms  unless  terminated by either party by providing the other  with  30  days  written notice that this Agreement will not be renewed or Affiliate  enters  into  a  Processing  agreement  with  Network  1  and  an ISO Sponsorship  agreement  with  Harris  Bank  in  which  case  this Agreement will automatically  terminate  concurrent  with  the  execution  of  such agreements."
+    ],
+    "governing_law": [
+      "All  disputes  or  claims  by  Payment  Data  Systems hereunder  shall be resolved by arbitration in McLean, Virginia, pursuant to the rules of the American Arbitration Association.",
+      "All disputes or claims by NETWORK 1  hereunder shall be resolved by arbitration in San Antonio, Texas, pursuant to the  rules  of  the  American  Arbitration  Association."
+    ],
+    "termination_for_convenience": [],
+    "assignment": [
+      "This  agreement  may  not  be assigned or delegated by Affiliate without  prior  written  consent  from  Network  1."
+    ],
+    "liability_cap": [],
+    "audit_rights": [
+      "Network  1  shall  have  the right to inspect the Local Offices  during  normal business hours to insure compliance by Affiliate with is obligations  pursuant  to  Section  1.02  [LOCAL OFFICE (AFFILIATE OFFICE)]."
+    ]
   },
   "03": {
-    "parties": true,
-    "agreement_date": true,
-    "expiration_date": true,
-    "renewal_term": true,
-    "renewal_notice": false,
-    "governing_law": true,
-    "termination_for_convenience": false,
-    "assignment": true,
-    "liability_cap": true,
-    "audit_rights": true
+    "parties": [
+      "LeadersOnline",
+      "VerticalNet, Inc.",
+      "VerticalNet",
+      "(each a \"Party\" and together the \"Parties\").",
+      "LeadersOnline, Inc."
+    ],
+    "agreement_date": [
+      "March 15, 2000"
+    ],
+    "expiration_date": [
+      "Term shall mean the Effective Date through June 15, 2001 and any Renewal Term (as defined in paragraph 7.4 herein.)"
+    ],
+    "renewal_term": [
+      "LeadersOnline shall have the option, subject to VerticalNet's approval exercised in its sole  and absolute discretion, to extend the Term of this Agreement for an additional 12 months (a \"Renewal Term\") on such terms and conditions as may be mutually agreed upon by the Parties."
+    ],
+    "renewal_notice": [],
+    "governing_law": [
+      "This Agreement shall be governed by and interpreted under the laws of the Commonwealth of Pennsylvania without regard to its conflicts of law provisions."
+    ],
+    "termination_for_convenience": [],
+    "assignment": [
+      "Except as otherwise set forth herein, neither Party shall transfer, assign or cede any rights or delegate any obligations hereunder, in whole or in part, whether voluntarily or by operation of law, without the prior written consent of the other Party,",
+      "which consent may be withheld at the other Party's reasonable business discretion; provided, however, that VerticalNet may transfer this Agreement without the prior written consent of LeadersOnline to an Affiliate of VerticalNet, or to the surviving Party in a merger or consolidation, or to a purchaser of all or substantially all of its assets."
+    ],
+    "liability_cap": [
+      "EXCEPT IN CONNECTION WITH A BREACH BY EITHER PARTY OF ARTICLE 9 OR SECTION 10.1.4  [Representations and Warranties] (v) AND THE INDEMNIFICATION OBLIGATIONS OF LEADERSONLINE UNDER SECTION 11.4(i)(c)  [Indemnification by LeadersOnline] AND THE INDEMNIFICATION OBLIGATIONS OF VERTICALNET UNDER SECTION 11.5(i)(c)  [Indemnification by VerticalNet], NEITHER PARTY WILL BE LIABLE FOR ANY SPECIAL, INDIRECT, CONSEQUENTIAL, EXEMPLARY OR INCIDENTAL DAMAGES ARISING OUT OF OR RELATED TO THIS AGREEMENT, HOWEVER CAUSED AND UNDER ANY THEORY",
+      "this Agreement, including any claim of fraud or misrepresentation, more than two years after the cause of action accrues or becomes known, whichever is later.",
+      "Except for claims under Sections 11.4  [Indemnification by LeadersOnline] and 11.5  [Indemnification by VerticalNet] hereof, neither Party may bring a claim or action regardless of form, arising out of or related to",
+      "OF LIABILITY (INCLUDING NEGLIGENCE), EVEN IF SUCH PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES."
+    ],
+    "audit_rights": [
+      "During the 12 month period following the payment of any amount due under this Article 6, VerticalNet or its representative shall have the right to audit LeadersOnline's financial and other pertinent records relating to such payment in order to verify the amount of the payments owed and/or paid.",
+      "VerticalNet shall give reasonable advance notice to LeadersOnline of such audit and each audit shall be conducted in a manner that does not cause unreasonable disruption to the conduct of business by LeadersOnline."
+    ]
   },
   "04": {
-    "parties": true,
-    "agreement_date": true,
-    "expiration_date": true,
-    "renewal_term": true,
-    "renewal_notice": true,
-    "governing_law": true,
-    "termination_for_convenience": false,
-    "assignment": false,
-    "liability_cap": false,
-    "audit_rights": false
+    "parties": [
+      "GROUPE PARAMEUS CORP",
+      "Consultant",
+      "Company",
+      "Sphere 3D Corp."
+    ],
+    "agreement_date": [
+      "June 1st, 2020"
+    ],
+    "expiration_date": [
+      "This Agreement is for a term (the \"Term\") of 12 months from the Effective Date on June 1s t 2020 and expiring May 31st 2021."
+    ],
+    "renewal_term": [
+      "Without notification the contract will automatically extend for an additional month of service."
+    ],
+    "renewal_notice": [
+      "In the case that the company would not like to extend the terms of agreement for an additional month. The company must notify the consultant within 5 days of the conclusion of the 12 month term."
+    ],
+    "governing_law": [
+      "This Consulting Agreement shall be governed by, and construed pursuant to the laws of the State of New York, applicable to agreements made and performed wholly within such State."
+    ],
+    "termination_for_convenience": [],
+    "assignment": [],
+    "liability_cap": [],
+    "audit_rights": []
   },
   "05": {
-    "parties": true,
-    "agreement_date": true,
-    "expiration_date": true,
-    "renewal_term": false,
-    "renewal_notice": false,
-    "governing_law": true,
-    "termination_for_convenience": true,
-    "assignment": false,
-    "liability_cap": true,
-    "audit_rights": false
+    "parties": [
+      "you as an \"Affiliate\"",
+      "Chase Bank USA, N.A. (?Chase?)"
+    ],
+    "agreement_date": [
+      "April 6, 2007"
+    ],
+    "expiration_date": [
+      "The term of this Agreement will commence on the date that the Affiliate Registration Form is approved by Chase and will end when terminated by either party."
+    ],
+    "renewal_term": [],
+    "renewal_notice": [],
+    "governing_law": [
+      "This Agreement will be governed in all respects by the laws of the State of Delaware, including its conflict with law provisions."
+    ],
+    "termination_for_convenience": [
+      "Chase may revoke Affiliate's license at any time.",
+      "Either Affiliate or Chase may terminate this Agreement at any time, with or without cause, by giving the other party written or e-mail notice of termination."
+    ],
+    "assignment": [],
+    "liability_cap": [
+      "Further, Chase's aggregate liability arising under or with respect to this Agreement or the Affiliate Program shall in no event exceed the total Commissions paid or payable by Chase to Affiliate under this   Agreement.",
+      "Chase shall have no liability for any indirect, incidental, special or consequential damages or any loss of revenue or profits arising under or with respect to this Agreement or the Affiliate Program, regardless of whether Chase has been advised of the possibility of such damages."
+    ],
+    "audit_rights": []
   },
   "06": {
-    "parties": true,
-    "agreement_date": true,
-    "expiration_date": false,
-    "renewal_term": false,
-    "renewal_notice": false,
-    "governing_law": true,
-    "termination_for_convenience": true,
-    "assignment": true,
-    "liability_cap": true,
-    "audit_rights": false
+    "parties": [
+      "CERENCE INC.",
+      "SpinCo",
+      "Nuance",
+      "NUANCE COMMUNICATIONS, INC."
+    ],
+    "agreement_date": [
+      "September 30, 2019"
+    ],
+    "expiration_date": [],
+    "renewal_term": [],
+    "renewal_notice": [],
+    "governing_law": [
+      "Any disputes relating to, arising out of or resulting from this Agreement, including to its execution, performance, or enforcement, shall be governed by, and construed in accordance with, the Laws of the State of Delaware, regardless of the Laws that might otherwise govern under applicable principles of conflicts of Laws thereof."
+    ],
+    "termination_for_convenience": [
+      "This Agreement may be terminated by Nuance at any time, in its sole discretion, prior to the Distribution; provided, however, that this Agreement shall automatically terminate upon the termination of the Separation Agreement in accordance with its terms."
+    ],
+    "assignment": [
+      "Any purported assignment without such consent shall be void.",
+      "Except as expressly set forth in this Agreement, neither this Agreement nor any of the rights, interests or obligations under this Agreement, including the licenses granted pursuant to this Agreement, shall be assigned, in whole or in part, by operation of Law or otherwise by either Party without the prior written consent of the other Party."
+    ],
+    "liability_cap": [
+      "Without limiting the terms set forth in Section 6.09 of the Separation Agreement, none of Nuance, SpinCo or any other member of either Group shall in any event have any Liability to the other or to any other member of the other's Group under this Agreement for any indirect, special, punitive or consequential damages, whether or not caused by or resulting from negligence or breach of obligations hereunder and whether or not informed of the possibility of the existence of such damages."
+    ],
+    "audit_rights": []
   },
   "07": {
-    "parties": true,
-    "agreement_date": true,
-    "expiration_date": true,
-    "renewal_term": false,
-    "renewal_notice": false,
-    "governing_law": true,
-    "termination_for_convenience": false,
-    "assignment": false,
-    "liability_cap": false,
-    "audit_rights": false
+    "parties": [
+      "VISUALANT INCORPORATED",
+      "KENNETH TURPIN",
+      "Turpin",
+      "Company"
+    ],
+    "agreement_date": [
+      "June 16, 2004"
+    ],
+    "expiration_date": [
+      "This Agreement  shall continue until  terminated as      provided herein."
+    ],
+    "renewal_term": [],
+    "renewal_notice": [],
+    "governing_law": [
+      "This  Agreement  shall be  governed  by and  construed  in      accordance  with the laws of the  Province  of  British  Columbia  (without      regard to its conflict of laws provisions)  which shall be deemed to be the      proper law thereof."
+    ],
+    "termination_for_convenience": [],
+    "assignment": [],
+    "liability_cap": [],
+    "audit_rights": []
   },
   "08": {
-    "parties": true,
-    "agreement_date": true,
-    "expiration_date": true,
-    "renewal_term": true,
-    "renewal_notice": false,
-    "governing_law": true,
-    "termination_for_convenience": false,
-    "assignment": true,
-    "liability_cap": false,
-    "audit_rights": false
+    "parties": [
+      "the \"Company\"",
+      "SQUARE TWO GOLF INC.",
+      "KATHY WHITWORTH",
+      "the \"Professional\""
+    ],
+    "agreement_date": [
+      "13th day of October, 1999"
+    ],
+    "expiration_date": [
+      "The term of this Agreement shall begin on January 1, 2000 and continue for an initial period of five (5) years unless earlier terminated in accordance with Section 7 hereof, and may be renewed under Section 8 hereof (the initial period plus any renewal period, the \"Term\")."
+    ],
+    "renewal_term": [
+      "The Company may renew this Agreement on the same terms and conditions for one (1) additional five year period that shall begin on January 1, 2005 and end on December 31, 2009, by providing a written notice of its intent to effect such renewal to the Professional by November 30, 2004."
+    ],
+    "renewal_notice": [],
+    "governing_law": [
+      "The validity, interpretation,          construction and performance of this Agreement shall be governed in          accordance with the laws of the State of New Jersey without giving          effect to the principles of conflicts of laws of such state."
+    ],
+    "termination_for_convenience": [],
+    "assignment": [
+      "The sum of the Quarterly Grant Numbers in each calendar year of the Term shall not exceed fifteen thousand (15,000). The options will expire five (5) years after each grant date.",
+      "Any attempt to assign, transfer or alienate the Options without the prior written consent of the Company shall be void.",
+      "Any attempted assignment by the Professional without the prior written consent of the Company shall be void.",
+      "This Agreement is not assignable by the Professional but is assignable by the Company to any affiliate or successor entity. Any attempted assignment by the Professional without the prior written consent of the Company shall be void.",
+      "The Options shall not be assigned, transferred or alienated by the Professional."
+    ],
+    "liability_cap": [],
+    "audit_rights": []
   },
   "09": {
-    "parties": true,
-    "agreement_date": true,
-    "expiration_date": true,
-    "renewal_term": false,
-    "renewal_notice": false,
-    "governing_law": true,
-    "termination_for_convenience": false,
-    "assignment": true,
-    "liability_cap": true,
-    "audit_rights": true
+    "parties": [
+      "Distributor",
+      "GLS LLC",
+      "Airspan Networks Incorporated",
+      "Airspan"
+    ],
+    "agreement_date": [
+      "31st day of March, 2000"
+    ],
+    "expiration_date": [
+      "This Agreement shall remain in effect for sixty (60) months from the Effective Date (the \"Initial Term\")."
+    ],
+    "renewal_term": [],
+    "renewal_notice": [],
+    "governing_law": [
+      "South Dakota",
+      "This Agreement shall be construed in accordance with and governed by the laws of the State of South Dakota."
+    ],
+    "termination_for_convenience": [],
+    "assignment": [
+      "Neither party may assign this Agreement or subcontract its obligations under this Agreement to another party without the other party's prior, written consent executed by a duly authorized officer."
+    ],
+    "liability_cap": [
+      "Airspan shall not be liable to Distributor for damages of any kind, including incidental or consequential damages, on account of the termination of this agreement in accordance with this section 13.",
+      "WITHOUT PREJUDICE TO SECTION 16.4, NEITHER Airspan, NOR ANY OF ITS OFFICERS, DIRECTORS, EMPLOYEES, AGENTS, REPRESENTATIVES, SHAREHOLDERS, OR AFFILIATES (Airspan AND SUCH OTHER PERSONS, THE \"Airspan PARTIES\"), SHALL HAVE ANY LIABILITY TO DISTRIBUTOR FOR LOSS OF PROFITS, INCOME, REVENUE OR DATA, OR INCIDENTAL, CONSEQUENTIAL, INDIRECT OR PUNITIVE DAMAGES OR LOSSES, ARISING FROM OR IN CONNECTION WITH THIS AGREEMENT, ANY PURCHASE ORDER PLACED PURSUANT TO THIS AGREEMENT OR ANY OTHER COLLATERAL CONTRACT, OR FROM OR IN CONNECTION WITH THE EQUIPMENT OR THE SOFTWARE OR THE USE THEREOF OR THE INABILITY TO USE THEM EITHER SEPARATELY OR IN COMBINATION WITH OTHER EQUIPMENT OR SOFTWARE, OR FROM ANY OTHER CAUSE, WHETHER CAUSED BY NEGLIGENCE, BREACH OF CONTRACT, STRICT LIABILITY, BREACH OF WARRANTY, ON GROUNDS OF FAILURE OF ESSENTIAL PURPOSE OR OTHERWISE.",
+      "the Equipment or Software which gave rise to the loss or damage or in connection with which the loss or damage was incurred.",
+      "Airspan shall not be liable to Distributor on account of termination or expiration of this Agreement for reimbursement or damages for loss of goodwill, prospective profits, or anticipated orders, or on account of any expenditures, investments, leases, or commitments made by either party, or for any other reason whatsoever based upon or growing out of such termination or expiration.",
+      "Airspan's obligation and Distributor's sole remedy under this warranty are limited to the replacement or repair, at Airspan's option, of the defective Equipment or Software within the Initial Warranty Period.",
+      "And Distributor, taken as a whole, shall be liable for physical damage to Airspan's property resulting from Distributor's negligence under or in connection with this Agreement up to a maximum aggregate amount of one million US Dollars (US$1,000,000).",
+      "Airspan Parties, taken as a whole, shall be liable for physical damage to Distributor's property resulting from Airspan's negligence under or in connection with this Agreement up to a maximum aggregate amount of one million US Dollars (US$1,000,000).",
+      "In any event, Airspan shall not be liable      for any direct, indirect, consequential, or special losses or damages      (including, but not limited to, loss of income or profit and loss of data)      that may be suffered by the Distributor or by any other person for failure      to deliver or for any delay or error in delivery of Equipment or Software      for any reason whatsoever.",
+      "Without prejudice to Sections 16.3 and 16.4, the liability of the Airspan Parties, taken as a whole, for each event or series of connected events\n\n\n\n\n\narising out of or in connection with this Agreement, any purchase order placed pursuant to this Agreement, or any other collateral contract, or from or in connection with the Equipment or Software or the use thereof, or the inability to use them either separately or in combination with other equipment or software, or from any other cause, whether caused by negligence, breach of contract, strict liability, breach of warranty, on grounds of failure of essential purpose, or otherwise, shall in no circumstance exceed the total amount payable by Distributor to Airspan under this Agreement for the provision of"
+    ],
+    "audit_rights": [
+      "For at least two (2) years after termination of this Agreement,      Distributor will maintain its records, contracts, and accounts relating to      distribution of Airspan Products, and will permit examination thereof by      authorized representatives of Airspan at all reasonable times."
+    ]
   },
   "10": {
-    "parties": true,
-    "agreement_date": true,
-    "expiration_date": false,
-    "renewal_term": false,
-    "renewal_notice": false,
-    "governing_law": true,
-    "termination_for_convenience": false,
-    "assignment": false,
-    "liability_cap": false,
-    "audit_rights": false
+    "parties": [
+      "GLAMIS GOLD LTD.",
+      "Bach of the parties hereto agree that all of their covenants, agreements and obligations hereunder shall extend to and be binding upon and may be enforced against any and  all of their respective subsidiaries and other Affiliates, as well as against the parties themselves,  as the case may be, and that the names of Glamis and Western Copper will herein be deemed to  refer collectively to Glamis and all of its subsidiaries and other Affiliates and to Western Copper  and all of its subsidiaries and other Affiliates, respectively.",
+      "Glam is",
+      "WESTERN COPPER CORPORATION",
+      "Western Copper"
+    ],
+    "agreement_date": [
+      "May 3,2006"
+    ],
+    "expiration_date": [],
+    "renewal_term": [],
+    "renewal_notice": [],
+    "governing_law": [
+      "4.8 This Agreement will be governed exclusively by and construed in accordance  with the laws of the Province of British Columbia, and the parties attorn to the exclusive  jurisdiction of the Courts of British Columbia."
+    ],
+    "termination_for_convenience": [],
+    "assignment": [],
+    "liability_cap": [],
+    "audit_rights": []
   },
   "11": {
-    "parties": true,
-    "agreement_date": true,
-    "expiration_date": false,
-    "renewal_term": false,
-    "renewal_notice": false,
-    "governing_law": true,
-    "termination_for_convenience": true,
-    "assignment": false,
-    "liability_cap": true,
-    "audit_rights": true
+    "parties": [
+      "American United Life Insurance Company",
+      "Nationwide",
+      "you",
+      "\"Servicing Agent,\" \"",
+      "OneAmerica Securities, Inc.",
+      "your",
+      "Nationwide Fund Management LLC"
+    ],
+    "agreement_date": [
+      "this day of , 20"
+    ],
+    "expiration_date": [],
+    "renewal_term": [],
+    "renewal_notice": [],
+    "governing_law": [
+      "This Agreement will be construed in accordance with the laws of the State of Delaware and is assignable only upon the written consent by all the parties hereto"
+    ],
+    "termination_for_convenience": [
+      "for any reason on at least ninety (90) days written notice to the other party.",
+      "In addition, either you or Nationwide may terminate this Agreement"
+    ],
+    "assignment": [],
+    "liability_cap": [
+      "but specifically excluding any and all consequential punitive or other indirect damages.",
+      "In the event of any error or delay with respect to both the Fund/SERV Processing Procedures and the Manual Processing Procedures outlined in Exhibit B herein:"
+    ],
+    "audit_rights": [
+      "You agree, upon the reasonable request of Nationwide, to provide access during normal business hours to your facilities and records related to the services provided and the compensation payable hereunder, and to permit Nationwide to review the quality of such services provided and to respond to requests of the Trust's Board of Trustees."
+    ]
   },
   "12": {
-    "parties": true,
-    "agreement_date": true,
-    "expiration_date": true,
-    "renewal_term": true,
-    "renewal_notice": true,
-    "governing_law": true,
-    "termination_for_convenience": true,
-    "assignment": true,
-    "liability_cap": true,
-    "audit_rights": true
+    "parties": [
+      "Dialog Semiconductor (UK) Ltd.",
+      "DIALOG",
+      "Energous Corporation",
+      "ENERGOUS"
+    ],
+    "agreement_date": [
+      "November 6, 2016"
+    ],
+    "expiration_date": [
+      "Unless earlier terminated as provided herein, this Agreement continues in effect for an initial term of seven (7) years (\"Initial Term\") and will automatically renew for one or more annual periods after the Initial Term (each a \"Renewal Term\") unless either party gives notice of non-renewal at least one hundred eighty (180) days prior to the beginning of any Renewal Term."
+    ],
+    "renewal_term": [
+      "Unless earlier terminated as provided herein, this Agreement continues in effect for an initial term of seven (7) years (\"Initial Term\") and will automatically renew for one or more annual periods after the Initial Term (each a \"Renewal Term\") unless either party gives notice of non-renewal at least one hundred eighty (180) days prior to the beginning of any Renewal Term."
+    ],
+    "renewal_notice": [
+      "Unless earlier terminated as provided herein, this Agreement continues in effect for an initial term of seven (7) years (\"Initial Term\") and will automatically renew for one or more annual periods after the Initial Term (each a \"Renewal Term\") unless either party gives notice of non-renewal at least one hundred eighty (180) days prior to the beginning of any Renewal Term."
+    ],
+    "governing_law": [
+      "This Letter of Authorization will be governed by and construed in accordance with the laws of California, excluding its conflict of laws provisions, and be subject to the non-exclusive jurisdiction of the California courts.",
+      "This Agreement will be governed by and construed in accordance with the laws of the State of California, exclusive of conflict of laws principles."
+    ],
+    "termination_for_convenience": [
+      "ENERGOUS may, at any time after the third anniversary of the Effective Date, terminate this Agreement with or without cause upon not less than one hundred and eighty (180) days prior written notice to DIALOG."
+    ],
+    "assignment": [
+      "This Agreement may not be assigned by either party without the express written consent of the other party, which approval will not be unreasonably withheld or delayed, except that either party may (without consent but with notice to the other party) assign this Agreement in its entirety to any successor in the event of a Change of Control of such party."
+    ],
+    "liability_cap": [
+      "EXCEPT IN THE CASE OF (a) ANY BREACH OF SECTION 10 (CONFIDENTIALITY), (b) THE PARTIES' OBLIGATIONS UNDER SECTION 12 (INDEMNIFICATION), (c) A PARTY'S GROSS NEGLIGENCE OR WILLFUL MISCONDUCT, OR (d) LIABILITY ARISING FROM EPIDEMIC DEFECTS (WHICH WILL BE SUBJECT TO THE LIMITATION SET FORTH IN SECTION 11.2(d)), IN NO EVENT WILL EITHER PARTY BE LIABLE UNDER THIS AGREEMENT, REGARDLESS OF THE FORM OF ANY CLAIM OR ACTION (WHETHER IN CONTRACT, NEGLIGENCE, STRICT LIABILITY OR OTHERWISE), FOR ANY (i) INDIRECT, PUNITIVE, INCIDENTAL, RELIANCE, SPECIAL, EXEMPLARY OR CONSEQUENTIAL DAMAGES, INCLUDING, BUT NOT LIMITED TO, LOSS OF BUSINESS, REVENUES, PROFITS OR GOODWILL, OR (ii) AGGREGATE DAMAGES IN EXCESS OF [***].",
+      "IN ADDITION, ENERGOUS' LIABILITY WITH RESPECT TO ITS OBLIGATIONS UNDER SECTION 12.1(b) SHALL IN NO EVENT EXCEED [***].",
+      "In the event any warranty claim is due to or arises from an Epidemic Defect, ENERGOUS will be responsible for all costs and expenses directly incurred by DIALOG or its Affiliates or their respective customers as a result of reasonable inspection, servicing, repairs, replacements, recall notices, recalls and responses with respect thereto, provided that ENERGOUS' aggregate liability to DIALOG and its Affiliates and their respective customers under this paragraph (d) will not exceed [***] per occurrence of an Epidemic Defect."
+    ],
+    "audit_rights": [
+      "During the Record Retention Period, ENERGOUS may appoint a mutually agreed independent, internationally recognized third-party certified auditor who will have the right to inspect and copy the Records upon reasonable prior notice, and DIALOG will (and will cause its Affiliates to) allow necessary access including, as applicable, to its premises where such Records are located. ENERGOUS may exercise such right to this independent-third party audit no more than one time per calendar year and each such audit will be conducted during normal business hours.",
+      "Such audit may also not interfere with DIALOG's or its Affliates' quarterly closing of its books."
+    ]
   },
   "13": {
-    "parties": true,
-    "agreement_date": true,
-    "expiration_date": true,
-    "renewal_term": true,
-    "renewal_notice": true,
-    "governing_law": false,
-    "termination_for_convenience": false,
-    "assignment": false,
-    "liability_cap": false,
-    "audit_rights": false
+    "parties": [
+      "Licensee THE HENRY FILM AND ENTERTAINMENT CORPORATION",
+      "Licensor: PACIFICAP ENTERTAINMENT"
+    ],
+    "agreement_date": [
+      "3rd day of November, 2005"
+    ],
+    "expiration_date": [
+      "This Agreement will become effective as of the last date of signature (Effective Date) and shall, unless sooner terminated as provided below or as otherwise agreed, remain effective for an initial term of 10 Years following the first date of public availability of the PACIFICAP ENTERTAINMENT Content within a THE HENRY FILM AND ENTERTAINMENT CORPORATION Property (the \"Initial Term\")."
+    ],
+    "renewal_term": [
+      "After the Initial Term, this Agreement will be automatically renewed for successive additional 3~year periods (\"Extension Terms\"), unless otherwise terminated by either party by giving notice to the other party not less than sixty (60) days prior to the end of a Term."
+    ],
+    "renewal_notice": [
+      "After the Initial Term, this Agreement will be automatically renewed for successive additional 3~year periods (\"Extension Terms\"), unless otherwise terminated by either party by giving notice to the other party not less than sixty (60) days prior to the end of a Term."
+    ],
+    "governing_law": [],
+    "termination_for_convenience": [],
+    "assignment": [],
+    "liability_cap": [],
+    "audit_rights": []
   },
   "14": {
-    "parties": true,
-    "agreement_date": false,
-    "expiration_date": true,
-    "renewal_term": true,
-    "renewal_notice": true,
-    "governing_law": true,
-    "termination_for_convenience": true,
-    "assignment": true,
-    "liability_cap": true,
-    "audit_rights": true
+    "parties": [
+      "FLEXTRONICS ISRAEL LTD.",
+      "INVASIX LTD.",
+      "Customer",
+      "Contractor."
+    ],
+    "agreement_date": [],
+    "expiration_date": [
+      "This Agreement shall commence on the Effective Date and shall continue for an initial term of year as of the Effective Date."
+    ],
+    "renewal_term": [
+      "This Agreement shall automatically be renewed for successive one (1) year increments unless either party request in writing, at least ninety (90) days prior to the anniversary date, that this Agreement not to be renewed."
+    ],
+    "renewal_notice": [
+      "This Agreement shall automatically be renewed for successive one (1) year increments unless either party request in writing, at least ninety (90) days prior to the anniversary date, that this Agreement not to be renewed."
+    ],
+    "governing_law": [
+      "The construction, interpretation and performance of this Agreement and all transactions under it shall be governed by the law of the State of Israel, without giving effect to choice of law rules, and both Parties consent to jurisdiction by the courts of the City of Haifa."
+    ],
+    "termination_for_convenience": [
+      "Notwithstanding anything to the contrary stated in this Agreement, either party may terminate this Agreement at any time without cause by giving to the other party, not less than four (4) months written notice."
+    ],
+    "assignment": [
+      "Neither Party shall have the right to assign or otherwise transfer its rights or obligations under this Agreement except with the prior written consent of the other Party, not to be unreasonably withheld or delayed."
+    ],
+    "liability_cap": [
+      "Upon any failure of a Product to comply with the above warranty, Contractor's sole obligation, and Customer's sole remedy, is for Contractor, at its option, to promptly repair or replace such Product and return it to Customer freight prepaid.",
+      "IN NO EVENT SHALL EITHER PARTY BE LIABLE TO THE OTHER FOR ANY INCIDENTAL, CONSEQUENTIAL, SPECIAL OR PUNITIVE DAMAGES OF ANY KIND OR NATURE ARISING OUT OF THIS AGREEMENT OR THE SALE OF PRODUCTS, WHETHER SUCH LIABILITY IS ASSERTED ON THE BASIS OF CONTRACT, TORT (INCLUDING THE POSSIBILITY OF NEGLIGENCE OR STRICT LIABILITY), OR OTHERWISE, EVEN IF THE PARTY HAS BEEN WARNED OF THE POSSIBILITY OF ANY SUCH LOSS OR DAMAGE.",
+      "IN ADDITION, NOTWITHSTANDING ANYTHING TO THE CONTRARY HEREIN OR OTHERWISE, THE PARTIES ACKNOWLEDGE THAT AS AN ELECTRONIC MANUFACTURING SERVICES PROVIDER WORKING ON A COST PLUS BASIS SUPPLIER MUST LIMIT ITS LIABILITY IN CONNECTION HEREWITH AND THEREFORE, CONTRACTOR'S LIABILITY IS FURTHER LIMITED IN ANY EVENT, UNDER ANY LAW, RULE OR REGULATION, TO ANY AMOUNT IT ACTUALLY RECEIVED IN CONSIDERATION OF THE MANUFACTURING SUBJECT MATTER OF THE RESPECTIVE CLAIM OR DEMAND BY CUSTOMER OR ANY THIRD PARTY."
+    ],
+    "audit_rights": [
+      "Contractor shall permit Customer to audit its quality procedures, upon three (3) business day advance written notice to Contractor and shall provide all assistance which is reasonably necessary for Customer to evaluate the quality of the Products."
+    ]
   },
   "15": {
-    "parties": true,
-    "agreement_date": false,
-    "expiration_date": true,
-    "renewal_term": false,
-    "renewal_notice": false,
-    "governing_law": true,
-    "termination_for_convenience": true,
-    "assignment": true,
-    "liability_cap": true,
-    "audit_rights": true
+    "parties": [
+      "PHOENIX LIFE INSURANCE COMPANY",
+      "PLIC",
+      "PHL VARIABLE INSURANCE COMPANY",
+      "together with PHLVIC, \"PHL Variable\"",
+      "ICC",
+      "INVESTORS CAPITAL CORPORATION",
+      "PHLVIC",
+      "PHOENIX EQUITY PLANNING CORPORATION",
+      "PEPCO",
+      "together with PHLVIC and PLIC,  the \"PHL Parties\""
+    ],
+    "agreement_date": [],
+    "expiration_date": [
+      "This Agreement shall commence on the Effective Date and shall continue until it is terminated in accordance with the  provisions of Section 15 of this Agreement (\"Term\")."
+    ],
+    "renewal_term": [],
+    "renewal_notice": [],
+    "governing_law": [
+      "This Agreement shall be construed and its provisions interpreted under and in accordance with the internal  Laws of the State of Connecticut, without giving effect to principles of conflict or choice of laws of that or any other  jurisdiction."
+    ],
+    "termination_for_convenience": [
+      "This Agreement may be terminated by either the PHL Parties, on the one hand, or ICC, on the other,  with respect to Certificates that have not been issued as of the effective date of termination in the following manner:",
+      "By any of the PHL Parties, on the one hand, or ICC, on the other, providing one hundred and twenty  (120) days prior written notice to the other Parties."
+    ],
+    "assignment": [
+      "No Party shall assign this Agreement or any  rights or obligations hereunder or, except as expressly set forth in the Agreement with respect to the PHL Services  and Investors Capital Services, delegate any of their respective duties and obligations hereunder, without the prior  written consent of the other Parties, which, in view of the unique and specialized nature of each Party's obligations  hereunder, may be declined by any Investors Capital Party on the one hand or any PHL Party, on the other hand, as  the case may be, for any reason. Any attempted assignment or delegation in violation of this Section shall be void."
+    ],
+    "liability_cap": [
+      "IN NO EVENT SHALL ANY PARTY BE LIABLE FOR ANY SPECIAL, INDIRECT, INCIDENTAL,  PUNITIVE, CONSEQUENTIAL, OR ANY SIMILAR DAMAGES WHETHER OR NOT CAUSED BY OR RESULTING FROM THE  NEGLIGENCE OF SUCH PARTY EVEN IF SUCH PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES, IN RELATION  TO, ARISING OUT OF OR IN CONNECTION WITH THIS EXHIBIT OR THE TRADEMARKS.",
+      "Each Investors Capital  Party acknowledges that none of the PHL Parties or their Affiliates shall be deemed to have guaranteed the  profitability of the GIE or any volume of sales, and no indemnification shall arise based on an assertion of such a  guarantee of profitability of the GIE or volume of sales.",
+      "Each PHL Party acknowledges that neither ICAS nor any of its Affiliates shall be  deemed to have guaranteed the profitability of the GIE or any volume of sales, and no indemnification shall arise in  connection with profitability of the GIE or volume of sales."
+    ],
+    "audit_rights": [
+      "To monitor for Licensee's adherence to such obligations, Licensor shall have the right to inspect such  materials from time to time through duly authorized representatives."
+    ]
   },
   "16": {
-    "parties": true,
-    "agreement_date": true,
-    "expiration_date": true,
-    "renewal_term": false,
-    "renewal_notice": false,
-    "governing_law": true,
-    "termination_for_convenience": true,
-    "assignment": true,
-    "liability_cap": false,
-    "audit_rights": false
+    "parties": [
+      "EMERALD HEALTH NATURALS, INC.",
+      "Contractor",
+      "Company",
+      "Emerald",
+      "DR. GAETANO MORELLO N.D. INC."
+    ],
+    "agreement_date": [
+      "10 day of January 2019"
+    ],
+    "expiration_date": [
+      "The term of this Agreement shall commence on January 10th, 2019 and shall expire on the day that is twenty-four (24) months from that date (the \"Term of Engagement\") unless terminated earlier in accordance with this Agreement."
+    ],
+    "renewal_term": [],
+    "renewal_notice": [],
+    "governing_law": [
+      "This Agreement will be governed by and construed inaccordance with the laws of British Columbia and the federal laws of Canada applicable in British Columbia, and the parties irrevocably submit to and accept generally and unconditionally the exclusive jurisdiction of the courts and appellate courts of British Columbia in that regard."
+    ],
+    "termination_for_convenience": [
+      "The Contractor may terminate this Agreement and his or her engagement for any reason at any time upon providing 30 days advance notice in writing to Emerald. Termination will be effective, at Emeralds' election, on a date which is no earlier than the date such notice is received and no later than the date which is 30 days following that date.",
+      "The Company may terminate this Agreement and the engagement of the Contractor without Cause at any time on 30 days prior written notice."
+    ],
+    "assignment": [
+      "This Agreement is not assignable by any party to the Agreement without the prior written consent of the other parties."
+    ],
+    "liability_cap": [],
+    "audit_rights": []
   },
   "17": {
-    "parties": true,
-    "agreement_date": true,
-    "expiration_date": true,
-    "renewal_term": false,
-    "renewal_notice": false,
-    "governing_law": true,
-    "termination_for_convenience": false,
-    "assignment": true,
-    "liability_cap": true,
-    "audit_rights": true
+    "parties": [
+      "MLX",
+      "HEALTHCENTRAL.COM INC.",
+      "MEDIALINX INTERACTIVE, L.P.",
+      "HCI"
+    ],
+    "agreement_date": [
+      "30th day of June 1999"
+    ],
+    "expiration_date": [
+      "The term of this Agreement shall be for a period of two (2) years (the \"Term\")."
+    ],
+    "renewal_term": [],
+    "renewal_notice": [],
+    "governing_law": [
+      "This Agreement shall be governed by and interpreted and enforced in accordance with the laws of the Province of Ontario and the Parties agree to abide by the jurisdiction of the Courts of Ontario."
+    ],
+    "termination_for_convenience": [],
+    "assignment": [
+      "Notwithstanding the foregoing, either party shall be permitted to assign this Agreement and any of its rights and obligations hereunder to an affiliate or related company or to a purchaser of all or substantially all of its Internet business, without obtaining the prior written consent of the other party.",
+      "Except as provided in this Section, neither Party may assign its rights or obligations under this Agreement without the prior written consent of the other Party, which shall not be unreasonably withheld."
+    ],
+    "liability_cap": [
+      "EXCEPT WITH RESPECT TO THE INDEMNITY OBLIGATIONS IN SECTION 14, THE CONFIDENTIALITY OBLIGATIONS UNDER SECTION 16, AND THE YEAR 2000 COMPLIANCE OBLIGATIONS UNDER SECTION 20, NOTWITHSTANDING ANYTHING TO THE CONTRARY CONTAINED IN THIS AGREEMENT, UNDER NO CIRCUMSTANCES SHALL EITHER PARTY BE LIABLE TO THE OTHER PARTY WITH RESPECT TO THE SUBJECT MATTER OF THIS AGREEMENT UNDER ANY CONTRACT, NEGLIGENCE,\n\n                                                                              10\n\nSTRICT LIABILITY, TORT OR OTHER LEGAL OR EQUITABLE THEORY FOR ANY INDIRECT, INCIDENTAL, CONSEQUENTIAL, SPECIAL OR EXEMPLARY DAMAGES (INCLUDING, WITHOUT LIMITATION, LOSS OF REVENUE OR GOODWILL OR ANTICIPATED PROFITS OR LOST BUSINESS), EVEN IF SUCH PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES."
+    ],
+    "audit_rights": [
+      "Either Party shall have the      right from time to time to audit and make extracts of the books and records      of the other, insofar as said books or records pertain to the terms of this      Agreement."
+    ]
   },
   "18": {
-    "parties": true,
-    "agreement_date": false,
-    "expiration_date": true,
-    "renewal_term": false,
-    "renewal_notice": false,
-    "governing_law": true,
-    "termination_for_convenience": false,
-    "assignment": true,
-    "liability_cap": true,
-    "audit_rights": true
+    "parties": [
+      "Schoolpop",
+      "American Express Incentive Services, L.L.C.",
+      "Schoolpop, Inc.",
+      "AEIS"
+    ],
+    "agreement_date": [],
+    "expiration_date": [
+      "This Agreement is effective as of August 1, 2004, (the \"Effective Date\") and shall terminate on July 31, 2009, (the \"Termination Date\") unless earlier terminated or extended as provided for herein."
+    ],
+    "renewal_term": [],
+    "renewal_notice": [],
+    "governing_law": [
+      "This Agreement shall be subject to and governed by the laws of the          State of Missouri, USA.",
+      "This Agreement shall be deemed to have been made and executed                   in the State of Missouri and any dispute arising thereunder                   shall be resolved in accordance with the laws of the State of                   Missouri, without reference to its rules governing conflicts                   of law."
+    ],
+    "termination_for_convenience": [],
+    "assignment": [
+      "No right or interest in this Agreement shall be assigned by                   Schoolpop without prior written permission of AEIS, which                   shall not be unreasonably withheld.",
+      "This Agreement (a) may not be assigned by Seller without the written          consent of AEIS, except to an entity controlling, controlled by or          under common control with Seller, provided, however, Schoolpop shall          remain liable for the obligations contained herein including the          attachments and Exhibits thereto, and (b) may be modified only by an          agreement in writing signed on behalf of AEIS by an executive officer."
+    ],
+    "liability_cap": [
+      "Notwithstanding anything contained herein to the contrary, the                   cumulative liability of the parties to one another for any                   claims, liabilities, losses, damages or expenses, direct or                   indirect, arising out of or related to this Agreement shall                   not exceed the lesser of $50,000 or (not including other                   funding amounts such as the Point value of Cards) or the                   amount paid by Schoolpop to AEIS for the immediately preceding                   twelve (12) months provided, however, that in no event shall                   this limitation of liability apply to any claims, liabilities,                   losses, damages, or expenses, direct or indirect, arising out                   of or related to this Agreement brought by the actions of                   Schoolpop pursuant to paragraphs 4(e), 4(i), 4(k), 4(p), 5(a),                   5(b), 6(b), 7(a), 7(d), 14(d.iii), 9(f) and Sections 2, 3 11,                   12, and 13, and Exhibit 1 of this Agreement. In no event shall\n\n\n\n\n\neither party be liable to the other, under any theory, for                   lost profits, exemplary, punitive, special incidental,                   indirect, or consequential damages."
+    ],
+    "audit_rights": [
+      "AEIS and/or their appointed representatives of AEIS or                   American Express Travel Related Services Inc. as solely                   determined by AEIS, shall be entitled to inspect and approve                   Seller's safekeeping facilities at any time during normal                   business hours."
+    ]
   },
   "19": {
-    "parties": true,
-    "agreement_date": true,
-    "expiration_date": true,
-    "renewal_term": false,
-    "renewal_notice": false,
-    "governing_law": true,
-    "termination_for_convenience": false,
-    "assignment": true,
-    "liability_cap": true,
-    "audit_rights": false
+    "parties": [
+      "Sponsor",
+      "FOOTBALL NORTHWEST LLC",
+      "MERCATA, Inc.",
+      "FNW"
+    ],
+    "agreement_date": [
+      "July 12, 1999"
+    ],
+    "expiration_date": [
+      "The term of this Agreement shall commence on July 19, 1999 and shall    ----    thereafter continue until all above described Sponsor benefits are completed,    but in no event beyond the end of the 1999 season (the \"Term\")."
+    ],
+    "renewal_term": [],
+    "renewal_notice": [],
+    "governing_law": [
+      "This Agreement shall be deemed to have been made in the     --------------     state of Washington and shall be construed in accordance with the laws of     the state of Washington."
+    ],
+    "termination_for_convenience": [],
+    "assignment": [
+      "Notwithstanding the     foregoing, no assignment or attempted assignment by Sponsor shall be valid     except to a party which intends to continue the business of Sponsor as     presently conducted.",
+      "Neither this Agreement nor any of the rights or     -------------------     obligations of either FNW or Sponsor hereunder may be assigned, transferred     or conveyed by operation of law or otherwise by either party, nor shall such     agreements or rights inure to the benefit of any trustee in bankruptcy,     receiver, creditor, or trustee of either party's business or its properties     whether by operation of law or otherwise, except with the prior written\n\n\n\n\n\n    consent of the other party, which consent shall not be unreasonably     withheld, and the delivery of a written document in which the assignee     assumes all of the obligations of the assigning party and the assigning     party acknowledges that it will continue to be bound to such obligations if     not performed by the assignee."
+    ],
+    "liability_cap": [
+      "In no event shall either party be liable for           ---------------------      any special, incidental or consequential damages arising out of or in      connection with this Agreement or the performance thereof.  FNW's liability      for any breach of this Agreement shall be strictly limited to refunding to      Sponsor that portion of any consideration paid by Sponsor for which Sponsor      has not received the rights granted to it herein."
+    ],
+    "audit_rights": []
   },
   "20": {
-    "parties": true,
-    "agreement_date": true,
-    "expiration_date": true,
-    "renewal_term": true,
-    "renewal_notice": true,
-    "governing_law": true,
-    "termination_for_convenience": false,
-    "assignment": true,
-    "liability_cap": true,
-    "audit_rights": true
+    "parties": [
+      "Establishment Labs, S.A",
+      "ESTABLISHMENT",
+      "APOLLO",
+      "APOLLO and ESTABLISHMENT shall hereinafter be individually referred to as a \"Party\" and collectively as the \"Parties.\"",
+      "Apollo Endosurgery"
+    ],
+    "agreement_date": [
+      "Effective Date\" shall mean December 5, 2014.",
+      "this Agreement as of the Effective Date."
+    ],
+    "expiration_date": [
+      "by either party with one (1) year written notice prior to the expiration of the initial period or any extension period thereof.",
+      "This Agreement shall commence on the Effective Date and shall be valid for a period of five (5) years with automatic renewal of one year thereafter until terminated"
+    ],
+    "renewal_term": [
+      "by either party with one (1) year written notice prior to the expiration of the initial period or any extension period thereof.",
+      "This Agreement shall commence on the Effective Date and shall be valid for a period of five (5) years with automatic renewal of one year thereafter until terminated"
+    ],
+    "renewal_notice": [
+      "by either party with one (1) year written notice prior to the expiration of the initial period or any extension period thereof.",
+      "This Agreement shall commence on the Effective Date and shall be valid for a period of five (5) years with automatic renewal of one year thereafter until terminated"
+    ],
+    "governing_law": [
+      "Notwithstanding its place of execution or performance, this Agreement shall be governed by and construed in accordance with the laws of the State of Texas, irrespective of its laws regarding choice or conflict of laws."
+    ],
+    "termination_for_convenience": [],
+    "assignment": [
+      "Neither Party shall have the right to assign this Agreement or any of its rights or obligations hereunder without the prior written consent of the other Party; provided, however, APOLLO may assign the Agreement to and may, without the",
+      "prior consent of ESTABLISHMENT, assign all of its rights under this Agreement to (i) a parent or subsidiary of Apollo, (ii) a purchaser of all or substantially all the Apollo assets related to this Agreement, or (iii) a third party acquiring control of Apollo through a merger, acquisition, sale of assets or other corporate reorganization."
+    ],
+    "liability_cap": [
+      "EXCEPT FOR BREACHES OR VIOLATIONS OF ARTICLE 9, OR INDEMNITY LIABILITIES ARISING UNDER THIS ARTICLE 8, OR CASES OF GROSS NEGLIGENCE OR WILLFUL MISCONDUCT, IN NO EVENT SHALL EITHER PARTY BE LIABLE TO THE OTHER FOR ANY CONSEQUENTIAL, INDIRECT, SPECIAL, INCIDENTAL OR PUNITIVE DAMAGES INCLUDING LOSS OF USE, REVENUES OR PROFITS, INTERRUPTION OF BUSINESS OR CLAIMS AGAINST EITHER PARTY OR ITS CUSTOMERS BY ANY THIRD PARTY, WHETHER SUCH CLAIM IS BASED IN CONTRACT, TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY OR OTHERWISE, EVEN IF THE PARTY IS ADVISED OF THE POSSIBILITY OF SUCH DAMAGES."
+    ],
+    "audit_rights": [
+      "ESTABLISHMENT shall permit APOLLO and its agents, during business hours and upon notice to ESTABLISHMENT, to inspect the Facilities where the Product is manufactured, handled, stored or tested, as well as all processes relating to the manufacture, handling, storage, or testing of the Product, as well as all test records regarding the Product."
+    ]
   }
 }
