@@ -23,8 +23,8 @@ JSON. See the [benchmark plan](cuad-benchmark-plan.md) and the
 2. **Start a new session for every item.** The context stays small, and one bad
    item doesn't affect the next one. *(Idea; all our runs work this way)*
 3. **Collect examples with known answers before you build.** You need them to
-   compare models, prompts and runtimes. We use 20 contracts with labels from
-   lawyers. *(Observed)*
+   compare models, prompts and runtimes. We use 20 contracts from CUAD, with
+   passages marked by trained law students and checked by others. *(Observed)*
 
 ## Choose the tools
 
@@ -86,8 +86,9 @@ JSON. See the [benchmark plan](cuad-benchmark-plan.md) and the
 4. **Name the model together with the numbers.** With a slower model, an agent
    waits longer and needs less CPU, so more agents fit. *(Measured)*
 5. **Find out which limit you reach first:** memory, CPU or Pods per node. Small
-   agents often reach the default of 250 Pods per node first, which is a setting.
-   *(Measured)*
+   agents often reach the number of Pods per node first, which is a setting. The
+   default is 250 on OpenShift and 110 on plain Kubernetes. *(Measured on
+   OpenShift)*
 6. **Keep some Pod slots free.** On a full node, OpenShift stopped an agent to
    start one of its own Pods. *(Observed)*
 7. **Test the runtime and the model server separately.** Use a mock model to find
