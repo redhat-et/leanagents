@@ -22,7 +22,7 @@ CPU and memory use. The plan and the reasons behind it are in
 | `scripts/run-openshell.sh` | Like `run.sh`, with each agent in an OpenShell sandbox |
 | `scripts/levels.sh`, `scripts/probe_llm.py` | Compare what an agent can do without a shell, with one, and in OpenShell |
 | `openshell/` | Image, policy and other templates for these two scripts |
-| `scripts/test_*.py` | Tests for the Python scripts |
+| `scripts/test_*.py` | Tests for the scripts |
 | `scripts/prepare.py` | Rebuilds the contract set from `CUADv1.json` |
 
 ## Build a Tarvik image
@@ -121,9 +121,13 @@ podman build -f openshell/Containerfile -t $REGISTRY/clerk-tarvik \
   --build-arg BASE=ghcr.io/redhat-et/tarvik:0.23.0-openshell .
 podman build -f openshell/Containerfile -t $REGISTRY/clerk-opencode \
   --build-arg BASE=ghcr.io/anomalyco/opencode:2.6.7 .
+podman push $REGISTRY/clerk-tarvik
+podman push $REGISTRY/clerk-opencode
 ```
 
-Then run agents, and compare the three levels of control:
+Build for the cluster's architecture, for example with `--platform linux/amd64`, and use
+a registry that the cluster can pull from. Then run agents, and compare the three levels
+of control:
 
 ```bash
 IMAGE=$REGISTRY/clerk-tarvik scripts/run-openshell.sh tarvik 10
@@ -138,6 +142,8 @@ IMAGE=$REGISTRY/clerk-tarvik ALLOWED_IPS=172.30.0.0/16 scripts/levels.sh
   deletes at the end. The agent sees only a placeholder.
 - OpenShell deletes the Pod of a killed agent together with its log. So the script saves
   the logs all the time, and lists such agents in `stopped.txt`.
+- After `MAX_SECONDS` (two hours by default), the script stops creating sandboxes and
+  lists those that still exist in `remaining.txt`. Delete them yourself.
 - If an agent needs two Pods, tell `capacity.py`: `tarvik=64Mi,20m,2`.
 
 ## Settings

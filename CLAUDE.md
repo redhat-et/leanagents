@@ -36,8 +36,9 @@ and request that. We compare runtimes, not models.
 
 ## Next steps
 
-1. Push images for amd64 from `bench/cuad/openshell/Containerfile` before the cluster
-   starts. The rehearsal of `docs/openshell-plan.md` on `kind` is done.
+1. Check that a cluster can pull the amd64 images `quay.io/panni/clerk-tarvik:0.23.0` and
+   `quay.io/panni/clerk-opencode:2.6.7`. Build them again when the prompt, the contracts
+   or `run-agent.sh` change. The rehearsal of `docs/openshell-plan.md` on `kind` is done.
 2. Measure what OpenShell adds per agent and per node, for both agents.
 3. Add a second use case that needs a shell or an API.
 

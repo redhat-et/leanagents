@@ -28,7 +28,8 @@ state=$out/state
 mkdir -p "$state"
 echo "Run $run: $count x $IMAGE, requests $memory and $cpu CPU, limit $limit"
 create_provider "$agent" "$out"
-trap 'delete_provider "$agent"' EXIT
+launcher=
+trap 'stop_launcher; delete_provider "$agent"' EXIT
 # The settings, in the form that report.py reads.
 cat >"$out/job.yaml" <<YAML
 completions: $count
@@ -70,9 +71,18 @@ check_errors() {
     touch "$state/finished-${name##*-}"
   done
 }
+# Stop the launcher and the creations that it started: they share a process group.
+stop_launcher() {
+  [[ -n $launcher ]] || return 0
+  kill -- "-$launcher" 2>/dev/null || true
+  wait "$launcher" 2>/dev/null || true
+  launcher=
+}
 finished() { find "$state" -name 'finished-*' | wc -l | tr -d ' '; }
 
-# Start ten at a time, while the loop below already collects results.
+# Start ten at a time, while the loop below already collects results. With "set -m",
+# the launcher gets its own process group.
+set -m
 (
   for ((i = 0; i < count; i++)); do
     start_one "$i" &
@@ -81,6 +91,8 @@ finished() { find "$state" -name 'finished-*' | wc -l | tr -d ' '; }
   wait
   touch "$state/started"
 ) &
+launcher=$!
+set +m
 
 most=0 last_check=0
 echo "time,running,pending" >"$out/timeline.csv"
@@ -115,12 +127,16 @@ while :; do
     "$(date +%T)" "$running" "$pending" "$done_count" "$failed" "$count"
   [[ -f $state/started ]] && ((done_count + failed >= count)) && break
   if ((SECONDS > ${MAX_SECONDS:-7200})); then
-    echo "Stopped after $SECONDS seconds. Delete the remaining sandboxes yourself." >&2
+    stop_launcher
+    openshell sandbox list --page-size 1000 2>/dev/null |
+      awk -v p="$prefix-" 'index($1, p) == 1 {print $1}' >"$out/remaining.txt" || true
+    echo "Stopped after $SECONDS seconds. Delete the sandboxes in $out/remaining.txt yourself." >&2
     break
   fi
   sleep 3
 done
-wait
+[[ -n $launcher ]] && wait "$launcher"
+launcher=
 [[ -f $out/stopped.txt ]] && echo "Stopped by an error: $(wc -l <"$out/stopped.txt" | tr -d ' ')"
 echo "Most agents running at the same time: $most" | tee "$out/most-running.txt"
 uv run scripts/report.py "$out"
