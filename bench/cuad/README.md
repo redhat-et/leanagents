@@ -19,13 +19,21 @@ CPU and memory use. The plan and the reasons behind it are in
 | `scripts/quality.py` | Compares the answers with CUAD's labels |
 | `scripts/node_usage.py` | Records the memory and CPU of each node during a run |
 | `scripts/mock_llm.py` | A fake model server for testing and scale runs |
+| `scripts/test_mock_llm.py` | Tests for the fake model server |
 | `scripts/prepare.py` | Rebuilds the contract set from `CUADv1.json` |
 
 ## Build a Tarvik image
 
-The benchmark needs Tarvik from `main` after pull requests 151, 152 and 153.
-Release 0.22.0 cuts files at 32 KB. The scripts use `quay.io/panni/tarvik:bench`
-by default. To build it again:
+The benchmark needs Tarvik 0.23.0 or later. Release 0.22.0 cuts files at 32 KB. For
+new runs, use the release image, because it is hardened and has other tools than
+the development image:
+
+```bash
+IMAGE=ghcr.io/redhat-et/tarvik:0.23.0 scripts/run.sh tarvik 10
+```
+
+The scripts use `quay.io/panni/tarvik:bench` by default, a development image. To
+build it again:
 
 ```bash
 cd ~/work/tarvik
@@ -89,6 +97,16 @@ of agents that ran at the same time:
 scripts/run.sh opencode 60
 ```
 
+The mock model only reads and writes files. A real model also writes commands that
+need a lot of memory for a short time. To add such spikes of about 76 MiB to one of
+eight contracts, set `SPIKE_RATE` and a memory limit above the request:
+
+```bash
+SPIKE_RATE=0.125 scripts/setup.sh --mock
+export IMAGE=ghcr.io/redhat-et/tarvik:0.23.0
+MEMORY_REQUEST=32Mi MEMORY_LIMIT=128Mi scripts/run.sh tarvik 400
+```
+
 ## Settings
 
 | Variable | Default | Meaning |
@@ -98,6 +116,7 @@ scripts/run.sh opencode 60
 | `MEMORY_REQUEST` | Tarvik `32Mi`, OpenCode `480Mi` | Memory request, OpenShift only |
 | `CPU_REQUEST` | Tarvik `10m`, OpenCode `60m` | CPU request, OpenShift only |
 | `MEMORY_LIMIT` | the request; `2g` with Podman | Memory limit |
+| `SPIKE_RATE` | `0` | Share of contracts with a memory spike; `setup.sh --mock` only |
 | `CONFIG` | the agent's name | Directory in `agents/`, for example `tarvik-files-only`; OpenShift only |
 | `NAMESPACE` | `lean-bench` | Namespace on OpenShift |
 
@@ -110,7 +129,8 @@ scripts/run.sh opencode 60
 - **Peak anon MiB**: memory that cannot be shared or reclaimed.
 - **CPU s/contract**: CPU time, without the time spent waiting for the model.
 - **Suggested request**: the highest peak of any Pod plus 20%, rounded up to
-  16 MiB, and the average CPU, rounded up to 10m. The same rule for every agent.
+  16 MiB, and the average CPU, rounded up to 10m. This is the strict rule in the
+  plan. The main rule uses the mean as the request and a higher limit.
 - **Retries**: counted for Tarvik only, from its log. A high number means the
   model server is overloaded, so ignore the wall time of that run.
 - **Quotes found**: a rough check that the agent did read the contracts. This is

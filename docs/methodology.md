@@ -76,24 +76,58 @@ JSON. See the [benchmark plan](cuad-benchmark-plan.md) and the
 ## Size the agent
 
 1. **Measure before you set requests.** Run about 10 agents with the real model.
-   Use the highest peak plus 20% as the memory request and limit, and the average
-   CPU as the CPU request. *(Measured: two predictions matched the count on the
-   cluster exactly)*
-2. **Measure without a tight memory limit.** If the limit is too low, you measure
+   Use the average memory and CPU as the requests. *(Measured: the number of agents
+   that we computed from the requests matched the count on the cluster)*
+   The average reserves nothing for peaks. If many agents peak at the same moment, a node
+   can run out of memory and stop some of them. So test with forced spikes, and stay below
+   the highest number that fits. *(Measured with at most six spikes at once on a node)*
+2. **Set the memory limit higher than the request.** Use the highest peak plus 20%,
+   including the commands that the model starts. An agent needs its peak only for a
+   short time. If you set both to the same value, you either reserve memory that is
+   rarely used, or a single command can kill the agent. *(Measured)*
+3. **Measure without a tight memory limit.** If the limit is too low, you measure
    the limit and not the need. *(Observed)*
-3. **Include what the model starts.** The runtime is only a part of the memory. A
-   command in the shell can need more than the agent. *(Observed)*
-4. **Name the model together with the numbers.** With a slower model, an agent
+4. **Include what the model starts.** The runtime is only a part of the memory. A
+   command in the shell can need more than the agent, see the
+   [example below](#example-a-search-that-needs-more-memory-than-the-agent).
+   *(Measured)*
+5. **Name the model together with the numbers.** With a slower model, an agent
    waits longer and needs less CPU, so more agents fit. *(Measured)*
-5. **Find out which limit you reach first:** memory, CPU or Pods per node. Small
+6. **Find out which limit you reach first:** memory, CPU or Pods per node. Small
    agents often reach the number of Pods per node first, which is a setting. The
    default is 250 on OpenShift and 110 on plain Kubernetes. *(Measured on
    OpenShift)*
-6. **Keep some Pod slots free.** On a full node, OpenShift stopped an agent to
+7. **Keep some Pod slots free.** On a full node, OpenShift stopped an agent to
    start one of its own Pods. *(Observed)*
-7. **Test the runtime and the model server separately.** Use a mock model to find
+8. **Test the runtime and the model server separately.** Use a mock model to find
    out how many agents fit, and the real model to find out how many the server can
    handle. *(Measured)*
+
+### Example: a search that needs more memory than the agent
+
+Models like to search with a lot of text around the match, because it shows the
+context in one step:
+
+```bash
+grep -oiE '.{0,500}(terminat|assign|audit|liabil).{0,500}' contract.txt
+```
+
+It looks harmless, but `grep` has to keep track of many possible matches at the same
+time. On a contract of 70 KB, it needed about 80 MiB, and the agent itself about
+14 MiB. With a memory limit of 32 MiB, OpenShift killed the whole container and not
+only the command. *(Measured)*
+
+- **Ask for lines and not for characters.** `grep -n -i -C 2` prints two lines
+  before and after each match. In the same test, the container stayed at 6 MiB.
+  *(Measured)*
+- **A hint in the prompt helps, but the model can ignore it.** Set the memory limit
+  so that the agent survives such a command. *(Idea)*
+- **The same command can behave differently in another image.** The `grep` in Alpine
+  allows at most 255 repetitions and returns an error for this pattern. GNU `grep`
+  accepts it. Test with the image that you deploy. *(Measured)*
+- **The memory comes back when the command ends.** This is different from a server
+  written in Java, which is one long-running process and often keeps the memory it
+  once used. *(Measured for the command)*
 
 ## Secure the agent
 

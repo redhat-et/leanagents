@@ -25,18 +25,32 @@ node is the smallest of three values:
 
 Requests follow one rule for every agent, so that the comparison is fair:
 
-- **Memory request = memory limit** = highest peak of any Pod + 20%, rounded up
-  to 16 MiB, at least 32 MiB. Agents cannot take memory from each other.
+- **Memory request** = mean use with the real model, rounded up to 16 MiB, at
+  least 32 MiB.
+- **Memory limit** = highest peak of any Pod, including the commands that the
+  model starts, + 20%, rounded up to 128 MiB.
 - **CPU request** = average CPU during the run, rounded up to 10m. No CPU limit.
 
-With the [homelab numbers](results/2026-12-23-homelab-glm.md), this gives 32 MiB
+An agent needs its peak only for a short time, for example while the model runs a
+large search. The memory comes back when the command ends. So we reserve the mean
+and let single agents go higher.
+
+**The risk:** if many agents peak at the same time, the node can run out of memory.
+That is why we test this rule with forced memory spikes, and leave some room below
+the measured maximum.
+
+### The strict rule
+
+Until 2026-12-24, our main rule was stricter: memory request = memory limit =
+highest peak + 20%, rounded up to 16 MiB, at least 32 MiB. The rule above was the
+second one to test. We changed the order on 2026-12-25, after a command written by
+the model needed far more memory than the agent. We still report the numbers for
+the strict rule, because it reserves the peak for every agent.
+
+With the strict rule and the [homelab numbers](results/2026-12-23-homelab-glm.md), this gives 32 MiB
 and 10m for Tarvik, and 480 MiB and 60m for OpenCode. For every 10 GiB of free
 memory, that is room for 320 or 21 agents. Tarvik would reach the Pod limit first, so its real limit may be the Pod
 slots and not the memory.
-
-We also test one weaker rule, because administrators often use it: memory
-request = mean use, limit = peak + 20%. More agents fit, but the node can run
-out of memory.
 
 ## Workload
 
@@ -116,7 +130,8 @@ was the same in the complete and the incomplete runs.
 4. Compare the memory of the whole node with the sum of the agents. Each Pod
    also costs the node some memory outside its container, and for a 14 MiB agent
    this can be a large part.
-5. Repeat with the weaker rule for requests.
+5. Repeat with forced memory spikes: `SPIKE_RATE=0.125 scripts/setup.sh --mock`.
+   The mock model never writes a large search by itself.
 
 Copy `results/` away before the cluster expires. `run.sh` already saves it on
 the machine where it runs.

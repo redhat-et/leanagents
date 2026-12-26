@@ -4,11 +4,15 @@ It reads the contract with the agent's own tools, writes an answer file, and
 says DONE. Use it to test the setup without a model, and to run many agents
 without the model server becoming the bottleneck.
 
-Usage: python3 mock_llm.py [--port 8080] [--delay 2.0] [--rate 50]
+With --spike-rate, it also makes some agents run a command that needs a lot of
+memory for a moment, as real models do now and then.
+
+Usage: python3 mock_llm.py [--port 8080] [--delay 2.0] [--rate 50] [--spike-rate 0.1]
 """
 
 import argparse
 import json
+import random
 import re
 import signal
 import sys
@@ -25,6 +29,11 @@ ANSWER = json.dumps(
     {k: {"answer": "Example answer from the mock model. " * 3, "quote": None} for k in KEYS},
     indent=2,
 )
+# Needs 76 MiB for about a second, like the largest spike seen with a real model.
+# It uses only head and tail, and sizes in bytes, so that it needs the same
+# memory in every image. A wide grep does not: some versions reject the pattern.
+SPIKE_BYTES = 76 * 1024 * 1024
+SPIKE = f"(head -c {SPIKE_BYTES} /dev/zero; sleep 1) | tail -c {SPIKE_BYTES} >/dev/null"
 NEXT_OFFSET = re.compile(r"offset\W{1,3}(\d+)")
 
 
@@ -46,8 +55,23 @@ def find_tool(tools: list, *names: str) -> tuple[str, str] | None:
     return None
 
 
-def decide(request: dict) -> tuple[str | None, tuple[str, dict] | None]:
-    """Choose the next step from the conversation so far: a text or a tool call."""
+def spike_call(tools: list) -> tuple[str, dict] | None:
+    """Return the call that causes a memory spike, or None without a shell tool."""
+    for tool in tools:
+        fn = tool["function"]
+        if fn["name"] in ("exec", "bash", "shell"):
+            args = {"command": SPIKE}
+            if "description" in fn["parameters"].get("properties", {}):
+                args["description"] = "Use memory for a moment"
+            return fn["name"], args
+    return None
+
+
+def decide(request: dict, spike: bool = False) -> tuple[str | None, tuple[str, dict] | None]:
+    """Choose the next step from the conversation so far: a text or a tool call.
+
+    With spike, the agent runs the memory spike once, after it read the contract.
+    """
     messages, tools = request["messages"], request.get("tools") or []
     read = find_tool(tools, "read_file", "read")
     write = find_tool(tools, "write_file", "write")
@@ -66,12 +90,15 @@ def decide(request: dict) -> tuple[str | None, tuple[str, dict] | None]:
     more = NEXT_OFFSET.search(results[-1][-300:])
     if more:
         return None, (read[0], {read[1]: paths[0], "offset": int(more[1])})
+    shell = spike_call(tools) if spike else None
+    if shell and shell[0] not in calls:
+        return None, shell
     return None, (write[0], {write[1]: paths[1], "content": ANSWER})
 
 
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
-    delay, rate = 0.0, 0.0
+    delay, rate, spike_rate = 0.0, 0.0, 0.0
 
     def do_GET(self) -> None:
         self.reply(200, "application/json", b'{"object":"list","data":[]}')
@@ -79,7 +106,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self) -> None:
         raw = self.rfile.read(int(self.headers["Content-Length"]))
         request = json.loads(raw)
-        text, call = decide(request)
+        text, call = decide(request, random.random() < self.spike_rate)
         output = text or json.dumps(call[1])
         tokens = max(1, len(output) // 4)
         usage = {"prompt_tokens": len(raw) // 4, "completion_tokens": tokens,
@@ -137,8 +164,10 @@ def main() -> None:
     parser.add_argument("--port", type=int, default=8080)
     parser.add_argument("--delay", type=float, default=2.0, help="seconds before each answer")
     parser.add_argument("--rate", type=float, default=50.0, help="output tokens per second")
+    parser.add_argument("--spike-rate", type=float, default=0.0,
+                        help="share of contracts with a memory spike, from 0 to 1")
     args = parser.parse_args()
-    Handler.delay, Handler.rate = args.delay, args.rate
+    Handler.delay, Handler.rate, Handler.spike_rate = args.delay, args.rate, args.spike_rate
     # As process 1 in a container, Python ignores SIGTERM without a handler.
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     Server(("", args.port), Handler).serve_forever()
