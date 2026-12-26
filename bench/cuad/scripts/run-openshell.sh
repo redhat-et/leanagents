@@ -41,10 +41,19 @@ env:
     value: "${CONTRACT_LIMIT:-0}"
 YAML
 
+# The connection to the gateway can be lost for a moment. Then the sandbox may exist
+# although the command failed.
 start_one() { # INDEX
-  create_sandbox "$prefix-$1" "$agent" "${CONFIG:-$agent}" "$IMAGE" "$LLM_MODEL" \
-    "JOB_COMPLETION_INDEX=$1" /bin/sh /config/bench/run-agent.sh \
-    >"$state/create-$1.txt" 2>&1 || echo "$1" >>"$out/create-failed.txt"
+  local try
+  for try in 1 2 3 4 5; do
+    create_sandbox "$prefix-$1" "$agent" "${CONFIG:-$agent}" "$IMAGE" "$LLM_MODEL" \
+      "JOB_COMPLETION_INDEX=$1" /bin/sh /config/bench/run-agent.sh \
+      >"$state/create-$1.txt" 2>&1 && return
+    sleep "${RETRY_SECONDS:-5}"
+    openshell sandbox get "$prefix-$1" >/dev/null 2>&1 && return
+    echo "Sandbox $1: attempt $try failed" >>"$out/create-retries.txt"
+  done
+  echo "$1" >>"$out/create-failed.txt"
 }
 
 # Save the log in every round: when an agent is killed, OpenShell deletes the Pod
@@ -69,7 +78,7 @@ check_errors() {
     openshell sandbox delete "$name" >/dev/null 2>&1 || continue
     echo "$name" >>"$out/stopped.txt"
     touch "$state/finished-${name##*-}"
-  done
+  done || true # the next round tries again
 }
 # Stop the launcher and the creations that it started: they share a process group.
 stop_launcher() {
