@@ -135,7 +135,11 @@ only the command. *(Measured)*
    blocked words in the runtime can be bypassed with shell syntax. *(Idea; we
    didn't test it)*
 2. **Control which programs may start and where they may connect**, for example
-   with OpenShell. *(Idea)*
+   with OpenShell. *(Measured, see
+   [what each level stops](openshell-plan.md#step-5-what-each-level-of-control-can-stop))*
+   **It has a fixed cost per agent,** so it costs lean agents the most: 156 of them fit on our
+   cluster, and not 400. *(Measured, see
+   [the results](results/2026-12-26-openshift-openshell.md))*
 3. **Run as a non-root user without extra privileges.** All our agents ran under
    the `restricted` rules of OpenShift. *(Observed)*
 
@@ -151,7 +155,6 @@ only the command. *(Measured)*
 ## Open questions
 
 - Does this hold for tasks other than reading documents?
-- How much memory and CPU does OpenShell add per agent and per node?
 - How do agents that wait for work compare with agents that run once?
 - Which of these recommendations can a tool check automatically?
 - When is an image without a shell, or built from scratch, worth the effort? For

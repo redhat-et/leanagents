@@ -1,9 +1,8 @@
 # Plan: what OpenShell adds per agent and per node
 
-**Status:** draft of 2026-12-25. No cost or density is measured yet. Statements about
-OpenShell come from the documentation and the source of release 0.1.14, except the
-control of programs in step 5 and the answers in step 1, which we tested in a local `kind`
-cluster.
+**Status:** done on 2026-12-26. The [results](results/2026-12-26-openshift-openshell.md) have
+the measured numbers. This page keeps the expectations and predictions as we wrote them
+before the runs. It is based on OpenShell 0.1.14.
 
 ## The question
 
@@ -36,6 +35,10 @@ This leads to three expectations that the test can prove wrong:
    250m CPU for 128 sandboxes, which is about 1.2 GiB and 400m for 200 sandboxes on
    a node.
 3. **OpenCode changes less**, because CPU limits it and not the number of Pods.
+
+**What happened:** expectation 3 was right, and expectation 2 was wrong: only 156 Tarvik agents
+fit with a shared supervisor. With dedicated supervisors, it was 157, below the 210 of
+expectation 1. In both setups, the limit is the requested CPU and not the Pod slots.
 
 ## Rules for a fair comparison
 
@@ -94,9 +97,10 @@ Other things that we saw, each from a single small test and not a result:
   agents and 25 MiB with two.
 - A sandbox Pod keeps running after the agent ends, and holds its Pod slot and its
   requests until somebody deletes the sandbox.
-- After the first installation, the gateway's certificate didn't match its CA. A clean
-  second installation worked. We don't know the cause, so check it on the real cluster.
-
+- After the first installation, the gateway's certificate didn't match its CA. The cause:
+  `openshell gateway add --local` replaces the certificates in the configuration directory
+  with those of an OpenShell installation on the same computer. Copy the certificates of the
+  cluster after this command.
 - The name of a sandbox can have at most 19 characters.
 - When an agent is killed for lack of memory, OpenShell deletes its Pod and its log at once.
 - A sandbox that waits longer than 30 minutes for a place becomes an error by default,
@@ -121,6 +125,18 @@ use, because the laptop has another processor architecture.
    reach a host that the policy doesn't allow.
 5. Pull all images on both workers before the first run. Otherwise the start of
    hundreds of Pods can hit the pull limit.
+
+**What we learned on the cluster:**
+
+- **A shared supervisor can look ready too early.** After an upgrade, Kubernetes showed it as
+  ready about 90 seconds before the gateway accepted it. Wait for `gateway accepted the
+  supervisor host` in its log.
+- **Waiting sandboxes are deleted after five minutes by default.** For density tests, raise
+  `runtime_bootstrap_grace_seconds`, `sandbox_attach_request_timeout_seconds` and
+  `image_preparation_timeout_seconds` of the gateway, and
+  `OPENSHELL_ATTACH_REQUEST_TIMEOUT_SECONDS` of the shared supervisors.
+- **`oc port-forward` to the gateway can end at any time.** One plain HTTP request from another
+  program was enough. Run it in a loop, on a port that nothing else uses.
 
 **Stop after 45 minutes** if no agent finishes a contract. Save the logs and return to
 step 1.
@@ -194,8 +210,9 @@ We compare three levels, all with Tarvik:
    settings and network rules of OpenShift.
 3. **Shell in OpenShell:** the same image with an OpenShell policy.
 
-The test ran on `kind` on 2026-12-25, with the same result three times in a row. At level 2,
-a network rule allows only the model and DNS. The test has to be repeated on OpenShift:
+The test ran on `kind` on 2026-12-25, with the same result three times in a row, and on
+OpenShift on 2026-12-26, with the same result again. At level 2, a network rule allows only the
+model and DNS:
 
 | The agent tries to | 1. No shell | 2. Shell and platform | 3. Shell and OpenShell |
 | --- | --- | --- | --- |

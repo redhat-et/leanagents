@@ -15,13 +15,13 @@ and request that. We compare runtimes, not models.
 | Path | Content |
 | --- | --- |
 | `docs/cuad-benchmark-plan.md` | The plan, fairness rules and phases. Read it first. |
-| `docs/openshell-plan.md` | The plan for the OpenShell measurement |
+| `docs/openshell-plan.md` | The plan for the OpenShell measurement, done |
 | `docs/results/` | One file per finished set of runs |
 | `bench/cuad/` | The benchmark kit; its `README.md` has all commands |
 | `bench/cuad/results/` | Raw output, not in Git |
 | `patches/` | Tarvik patches, already merged as PRs 151, 152 and 153 |
 
-## Status on 2026-12-25
+## Status on 2026-12-26
 
 - The homelab runs and the OpenShift runs are done. Results are in
   `docs/results/`.
@@ -29,6 +29,8 @@ and request that. We compare runtimes, not models.
   spikes. 423 Tarvik agents is the measured maximum, and 144 the number if the peak
   is reserved for every agent. For OpenCode, the full spike test ran 23 agents; 24 is
   from a short repeat without a spike count.
+- With each agent in an OpenShell sandbox: 18 OpenCode or 156 Tarvik agents. CPU requests are
+  the limit. See `docs/results/2026-12-26-openshift-openshell.md`.
 - Requests are the average use, and limits are higher. The rule is in the plan.
 - The number of agents depends on the model. Four models are compared in
   `docs/results/2026-12-24-openshift-models.md`.
@@ -36,11 +38,12 @@ and request that. We compare runtimes, not models.
 
 ## Next steps
 
-1. Check that a cluster can pull the amd64 images `quay.io/panni/clerk-tarvik:0.23.0` and
-   `quay.io/panni/clerk-opencode:2.6.7`. Build them again when the prompt, the contracts
-   or `run-agent.sh` change. The rehearsal of `docs/openshell-plan.md` on `kind` is done.
-2. Measure what OpenShell adds per agent and per node, for both agents.
-3. Add a second use case that needs a shell or an API.
+1. Add a second use case that needs a shell or an API.
+2. Repeat the density test on a single server with Podman.
+
+For OpenShell runs, use the public images `quay.io/panni/clerk-tarvik:0.23.0` and
+`quay.io/panni/clerk-opencode:2.6.7`. Build them again when the prompt, the contracts or
+`run-agent.sh` change.
 
 Don't edit `scripts/` while a run is using them: bash reads a script while it
 runs. Traces are lost when a Pod ends, so save them during the run.
