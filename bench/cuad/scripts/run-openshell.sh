@@ -41,10 +41,20 @@ env:
     value: "${CONTRACT_LIMIT:-0}"
 YAML
 
+# The connection to the gateway can be lost for a moment. Then the sandbox may exist
+# although the command failed.
 start_one() { # INDEX
-  create_sandbox "$prefix-$1" "$agent" "${CONFIG:-$agent}" "$IMAGE" "$LLM_MODEL" \
-    "JOB_COMPLETION_INDEX=$1" /bin/sh /config/bench/run-agent.sh \
-    >"$state/create-$1.txt" 2>&1 || echo "$1" >>"$out/create-failed.txt"
+  local try phase
+  for try in 1 2 3 4 5; do
+    create_sandbox "$prefix-$1" "$agent" "${CONFIG:-$agent}" "$IMAGE" "$LLM_MODEL" \
+      "JOB_COMPLETION_INDEX=$1" /bin/sh /config/bench/run-agent.sh \
+      >"$state/create-$1.txt" 2>&1 && return
+    sleep "${RETRY_SECONDS:-5}"
+    phase=$(openshell sandbox get "$prefix-$1" 2>/dev/null | awk '$1 == "Phase:" {print $2; exit}') || true
+    [[ -n $phase && $phase != Deleting ]] && return
+    echo "Sandbox $1: attempt $try failed" >>"$out/create-retries.txt"
+  done
+  echo "$1" >>"$out/create-failed.txt"
 }
 
 # Save the log in every round: when an agent is killed, OpenShell deletes the Pod
@@ -61,15 +71,23 @@ check_one() { # INDEX
   touch "$state/finished-$1"
 }
 # Sandboxes that OpenShell gave up, for example because the agent was killed.
-check_errors() {
+# Also sandboxes that never start: if the Pod fails too early, OpenShell shows
+# Provisioning for ever. Delete those, so that start_one tries again.
+check_errors() { # FAILED_PODS
   local name phase
   openshell sandbox list --page-size 1000 2>/dev/null | while read -r name _ _ phase; do
-    [[ $name == "$prefix-"* && $phase == Error ]] || continue
+    [[ $name == "$prefix-"* ]] || continue
+    if [[ $phase == Provisioning && " $1 " == *" ${name##*-} "* ]]; then
+      oc logs -n "$ns" "default--$name" -c agent >"$state/stuck-${name##*-}.txt" 2>&1 || true
+      openshell sandbox delete "$name" >/dev/null 2>&1 && echo "$name" >>"$out/stuck.txt"
+      continue
+    fi
+    [[ $phase == Error ]] || continue
     openshell sandbox get "$name" >"$state/error-${name##*-}.txt" 2>&1 || true
     openshell sandbox delete "$name" >/dev/null 2>&1 || continue
     echo "$name" >>"$out/stopped.txt"
     touch "$state/finished-${name##*-}"
-  done
+  done || true # the next round tries again
 }
 # Stop the launcher and the creations that it started: they share a process group.
 stop_launcher() {
@@ -97,7 +115,7 @@ set +m
 most=0 last_check=0
 echo "time,running,pending" >"$out/timeline.csv"
 while :; do
-  running=0 pending=0 names=
+  running=0 pending=0 names='' failed_pods=''
   # During an outage of the API server, the agents continue to work.
   pods=$(oc get pods -n "$ns" --no-headers \
     -o custom-columns=NAME:.metadata.name,PHASE:.status.phase,DELETED:.metadata.deletionTimestamp) || pods=
@@ -106,6 +124,7 @@ while :; do
     case $phase in
     Running) running=$((running + 1)) names="$names ${name##*-}" ;;
     Pending) pending=$((pending + 1)) ;;
+    Failed) failed_pods="$failed_pods ${name##*-}" ;;
     esac
   done <<<"$pods"
   ((running > most)) && most=$running
@@ -118,7 +137,7 @@ while :; do
       ((${#pids[@]} == 10)) && wait "${pids[@]}" && pids=()
     done
     ((${#pids[@]})) && wait "${pids[@]}"
-    check_errors
+    check_errors "$failed_pods"
   fi
   failed=0
   [[ -f $out/create-failed.txt ]] && failed=$(wc -l <"$out/create-failed.txt" | tr -d ' ')
@@ -137,6 +156,7 @@ while :; do
 done
 [[ -n $launcher ]] && wait "$launcher"
 launcher=
+[[ -f $out/stuck.txt ]] && echo "Never started, tried again: $(wc -l <"$out/stuck.txt" | tr -d ' ')"
 [[ -f $out/stopped.txt ]] && echo "Stopped by an error: $(wc -l <"$out/stopped.txt" | tr -d ' ')"
 echo "Most agents running at the same time: $most" | tee "$out/most-running.txt"
 uv run scripts/report.py "$out"

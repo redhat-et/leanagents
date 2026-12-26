@@ -18,6 +18,7 @@ CPU and memory use. The plan and the reasons behind it are in
 | `scripts/report.py` | Checks completeness and prints the summary table |
 | `scripts/quality.py` | Compares the answers with CUAD's labels |
 | `scripts/node_usage.py` | Records the memory and CPU of each node during a run |
+| `scripts/pod_usage.py` | Records the memory and CPU of each Pod during a run, including OpenShell's own Pods |
 | `scripts/mock_llm.py` | A fake model server for testing and scale runs |
 | `scripts/run-openshell.sh` | Like `run.sh`, with each agent in an OpenShell sandbox |
 | `scripts/levels.sh`, `scripts/probe_llm.py` | Compare what an agent can do without a shell, with one, and in OpenShell |
@@ -142,6 +143,12 @@ IMAGE=$REGISTRY/clerk-tarvik ALLOWED_IPS=172.30.0.0/16 scripts/levels.sh
   deletes at the end. The agent sees only a placeholder.
 - OpenShell deletes the Pod of a killed agent together with its log. So the script saves
   the logs all the time, and lists such agents in `stopped.txt`.
+- If a sandbox never starts because its Pod failed, the script deletes it, tries again, and
+  lists it in `stuck.txt`.
+- Copy the cluster's certificates into the configuration directory after `openshell gateway
+  add --local`, because this command replaces them.
+- To see what OpenShell itself needs, run `python3 scripts/pod_usage.py record usage.csv` during
+  the run, and `python3 scripts/pod_usage.py summary usage.csv` after it.
 - After `MAX_SECONDS` (two hours by default), the script stops creating sandboxes and
   lists those that still exist in `remaining.txt`. Delete them yourself.
 - If an agent needs two Pods, tell `capacity.py`: `tarvik=64Mi,20m,2`.

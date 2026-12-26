@@ -1,7 +1,9 @@
 """Tests for mock_llm.py. Usage: uv run scripts/test_mock_llm.py"""
 
 import json
+import re
 import unittest
+from pathlib import Path
 
 import mock_llm
 
@@ -52,6 +54,13 @@ class Spike(unittest.TestCase):
 
     def test_an_agent_without_a_shell_gets_no_spike(self):
         self.assertEqual(play(TARVIK[1:], True)[0], ["read_file", "write_file"])
+
+    def test_the_openshell_policy_allows_the_spike(self):
+        # Without this, the command fails, the agent continues, and no spike happens.
+        policy = (Path(__file__).parent.parent / "openshell/policy.yaml").read_text()
+        allowed = re.findall(r"/dev/\w+", policy)
+        for device in re.findall(r"/dev/\w+", mock_llm.SPIKE):
+            self.assertIn(device, allowed)
 
 
 if __name__ == "__main__":
