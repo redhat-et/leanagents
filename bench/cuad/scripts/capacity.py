@@ -2,7 +2,9 @@
 
 Usage: uv run scripts/capacity.py tarvik=32Mi,10m opencode=480Mi,60m
 
-Give each agent's memory and CPU request. The script reads the nodes and Pods
+Give each agent's memory and CPU request. If an agent needs more than one Pod, for
+example with a dedicated OpenShell supervisor, give the sum of the requests and the
+number of Pods: tarvik=64Mi,20m,2. The script reads the nodes and Pods
 with `oc`, subtracts what other Pods already request, and prints the number of
 agents per node and the resource that limits it. Nodes that do not accept
 normal Pods are left out.
@@ -39,14 +41,20 @@ def pod_request(spec: dict, resource: str) -> float:
     return total + parse(spec.get("overhead", {}).get(resource, "0"))
 
 
+def parse_agent(arg: str) -> tuple[str, dict]:
+    """Read NAME=MEMORY,CPU[,PODS]."""
+    name, _, request = arg.partition("=")
+    memory, cpu, *pods = request.split(",")
+    return name, {"memory": parse(memory), "cpu": parse(cpu), "pods": int(pods[0]) if pods else 1}
+
+
 def main() -> None:
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     agents = {}
     for arg in sys.argv[1:]:
-        name, _, request = arg.partition("=")
-        memory, _, cpu = request.partition(",")
-        agents[name] = {"memory": parse(memory), "cpu": parse(cpu), "pods": 1}
+        name, request = parse_agent(arg)
+        agents[name] = request
 
     free = {}
     for node in get("nodes"):

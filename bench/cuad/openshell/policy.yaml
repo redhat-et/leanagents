@@ -1,0 +1,9 @@
+# What an agent may do. The network rule comes from the provider, see provider.yaml.
+version: 1
+filesystem_policy:
+  include_workdir: true
+  read_only: [/usr, /lib, /bin, /etc, /proc, /config, /sys/fs/cgroup, /dev/urandom]
+  read_write: [/tmp, /dev/null, /workspace]
+landlock:
+  # Stop if the kernel can't enforce the rules.
+  compatibility: hard_requirement

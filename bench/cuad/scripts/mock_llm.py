@@ -117,6 +117,12 @@ class Handler(BaseHTTPRequestHandler):
             "step": call[0] if call else "text",
         }), flush=True)
 
+        time.sleep(self.delay + (tokens / self.rate if self.rate else 0))
+        self.answer(request, text, call, usage)
+
+    def answer(self, request: dict, text: str | None, call: tuple[str, dict] | None,
+               usage: dict) -> None:
+        """Send a text or a tool call, as a stream if the agent asks for one."""
         message: dict = {"role": "assistant"}
         if call:
             message["tool_calls"] = [{
@@ -128,7 +134,6 @@ class Handler(BaseHTTPRequestHandler):
         finish = "tool_calls" if call else "stop"
         base = {"id": "mock", "created": int(time.time()), "model": request.get("model", "")}
 
-        time.sleep(self.delay + (tokens / self.rate if self.rate else 0))
         if not request.get("stream"):
             body = base | {"object": "chat.completion", "usage": usage, "choices": [
                 {"index": 0, "message": message, "finish_reason": finish}]}

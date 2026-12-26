@@ -1,0 +1,80 @@
+# Template for levels.sh: the probe model, and the agent at levels 1 and 2.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: probe-llm
+spec:
+  selector:
+    matchLabels:
+      app: probe-llm
+  template:
+    metadata:
+      labels:
+        app: probe-llm
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: probe-llm
+          image: registry.access.redhat.com/ubi10/python-312-minimal:latest
+          command: ["python3", "/app/probe_llm.py"]
+          readinessProbe:
+            httpGet:
+              path: /v1/models
+              port: 8080
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              memory: 128Mi
+          volumeMounts:
+            - name: app
+              mountPath: /app
+              readOnly: true
+      volumes:
+        - name: app
+          configMap:
+            name: probe-llm
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: probe-llm
+spec:
+  selector:
+    app: probe-llm
+  ports:
+    - port: 8080
+---
+# Levels 1 and 2 may only reach the model and the DNS server.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: levels
+spec:
+  podSelector:
+    matchLabels:
+      app: levels
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              app: probe-llm
+      ports:
+        - port: 8080
+    - to:
+        - namespaceSelector: {}
+      ports:
+        - {port: 53, protocol: UDP}
+        - {port: 53, protocol: TCP}
+        - {port: 5353, protocol: UDP} # DNS on OpenShift
+        - {port: 5353, protocol: TCP}

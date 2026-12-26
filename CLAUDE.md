@@ -36,8 +36,8 @@ and request that. We compare runtimes, not models.
 
 ## Next steps
 
-1. Write `run-openshell.sh` and the script for step 5 of `docs/openshell-plan.md`. The
-   rehearsal on `kind` worked with both agents.
+1. Push images for amd64 from `bench/cuad/openshell/Containerfile` before the cluster
+   starts. The rehearsal of `docs/openshell-plan.md` on `kind` is done.
 2. Measure what OpenShell adds per agent and per node, for both agents.
 3. Add a second use case that needs a shell or an API.
 

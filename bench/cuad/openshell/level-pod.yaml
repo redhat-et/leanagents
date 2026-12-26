@@ -1,0 +1,36 @@
+# Template for levels.sh: one agent without OpenShell.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: "@LEVEL@"
+  labels:
+    app: levels
+spec:
+  restartPolicy: Never
+  automountServiceAccountToken: false
+  securityContext:
+    runAsNonRoot: true
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    - name: agent
+      image: "@IMAGE@"
+      # Wait, because a cluster can need some seconds to apply a network rule to a new Pod.
+      command: ["/bin/sh", "-c",
+                "sleep 15; exec tarvik ask --config-dir /config/agents/@CONFIG@ Start"]
+      env:
+        - {name: LLM_PROVIDER, value: openai}
+        - {name: LLM_BASE_URL, value: "@LLM_BASE_URL@"}
+        - {name: LLM_MODEL, value: "@LEVEL@"}
+        - {name: LLM_API_KEY, value: not-a-real-key}
+        - {name: HOME, value: /tmp}
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop: ["ALL"]
+      resources:
+        requests:
+          cpu: 10m
+          memory: 32Mi
+        limits:
+          memory: 128Mi
