@@ -1,5 +1,8 @@
 # OpenShift results with Inkling-2-Small, 2026-12-24
 
+**Newer results:** the [tests of 2026-12-25](2026-12-25-openshift-memory-spikes.md) use the
+hardened image and leave room for memory spikes. They recommend 400 Tarvik agents and not 423.
+
 **On this cluster, you can run 24 agents with OpenCode and 423 agents with
 Tarvik.** Both numbers were computed from the requests first and then measured.
 The cluster has two workers with 4 vCPU and 16 GiB each. The numbers count the
@@ -149,9 +152,11 @@ many tokens you pay for.
   the network is the likely cause, but we didn't confirm it.
 - **The Pod limit can be raised**, and larger nodes change the ratio between CPU,
   memory and Pod slots. Don't apply the ratio of 423 to 24 to other clusters.
-- **32 MiB is not enough for every model.** It holds for Inkling. With Muse Spark,
+- **32 MiB is not enough for every model.** It held for Inkling in
+  these runs, but not in one contract of 800 on the next day. With Muse Spark,
   the model started other programs in the container, and agents were killed.
 - We tested Tarvik's Alpine development image. The release image is hardened and
-  has other tools.
+  has other tools. The [next tests](2026-12-25-openshift-memory-spikes.md) use the hardened
+  image.
 - The tested image has both fixes, but not a small follow-up from the review of
   pull request 154. It only changes how leftover child processes are stopped.

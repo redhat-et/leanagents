@@ -1,0 +1,205 @@
+# Plan: what OpenShell adds per agent and per node
+
+**Status:** draft of 2026-12-25. Nothing in this plan is measured yet. Statements
+about OpenShell come from the documentation and the source of release 0.1.14.
+
+## The question
+
+Complete this sentence with measured numbers: "On this cluster, you can run K agents
+with OpenCode or M agents with Tarvik, each in an OpenShell sandbox."
+
+Without OpenShell, the numbers are in the [results](results/). A sandbox controls
+which files, programs and hosts an agent can use. We want to know what that control
+costs, and whether lean agents stay lean with it.
+
+## What we expect
+
+OpenShell can place its supervisor, the process that enforces the policy, in two ways
+that matter here:
+
+| Setup | Pods per agent | Extra Pods per node |
+| --- | --- | --- |
+| Dedicated supervisor (default) | 2: workload and supervisor | none |
+| Shared supervisor per node (`supervisor_topology: node`, experimental) | 1 | 1 |
+
+There is also a small runtime process inside the workload container. The gateway and
+the Agent Sandbox controller run once per cluster.
+
+This leads to three expectations that the test can prove wrong:
+
+1. **With dedicated supervisors, Tarvik drops to about half**, to about 210 agents.
+   Pod slots limit Tarvik, and each agent now needs two.
+2. **With a shared supervisor, Tarvik stays close to 400.** Memory or CPU may become
+   the limit instead of Pod slots. The OpenShell documentation suggests 768 MiB and
+   250m CPU for 128 sandboxes, which is about 1.2 GiB and 400m for 200 sandboxes on
+   a node.
+3. **OpenCode changes less**, because CPU limits it and not the number of Pods.
+
+## Rules for a fair comparison
+
+1. Both agents get the same OpenShell setup, policy and tasks. The policies differ
+   only in the path of the agent's program.
+2. Requests and limits follow the [main plan](cuad-benchmark-plan.md). The memory of
+   the runtime process in the workload container counts as part of the agent.
+3. **Supervisors get requests by the same rule.** By default, OpenShell sets none for
+   them, so the scheduler would treat them as free. That would make the result look
+   better than it is.
+4. The runs with and without OpenShell use the same images on the same cluster.
+5. We report failures and settings that we had to change.
+
+## Step 1: rehearsal on a laptop
+
+A local cluster with `kind` is enough to find most configuration errors, and it costs
+nothing. Start with the mock model, so no key is needed.
+
+1. Install Agent Sandbox and the OpenShell chart 0.1.14, with
+   `workspace_volume: empty_dir`, so that no sandbox needs its own disk.
+2. Build one image per agent from the released image, plus the contracts, the prompt,
+   the agent's configuration and `run-agent.sh`. A sandbox can't mount our config
+   maps.
+3. Write the policy and check it with `openshell policy lint`.
+4. Run one contract with each agent, first with a dedicated and then with a shared
+   supervisor.
+5. Write a `run-openshell.sh` that starts N sandboxes and saves the same files as
+   `run.sh`, so that `report.py` works without changes.
+
+The rehearsal must answer these questions:
+
+| Question | Why it matters |
+| --- | --- |
+| Can `run-agent.sh` read `/sys/fs/cgroup` in the sandbox? | It measures memory and CPU there. The policy has to allow it. |
+| Can we set a request of 32 MiB and a limit of 128 MiB? | `--memory` sets both to the same value. The driver configuration has separate fields, but an administrator has to allow it. |
+| Can a `LimitRange` give the dedicated supervisors their requests? | OpenShell 0.1.14 has no setting for them. |
+| Does the runtime process fit into 32 MiB together with Tarvik? | If not, the request grows for both agents by the rule. |
+| Do both agents trust the certificate that OpenShell uses to inspect HTTPS? | Without it, calls to the real model fail. |
+| Where does the output of the agent go? | We need it for the report. |
+
+**Go to step 2 only when both agents finish a contract in both setups.** `kind` can't
+test the OpenShift security rules, the node limit of 250 Pods, or realistic memory
+use, because the laptop has another processor architecture.
+
+## Step 2: installation on OpenShift
+
+1. Use a cluster like the last one: two m7i.xlarge workers, OpenShift 4.22.
+2. Install the Agent Sandbox operator from the Red Hat catalog (channel `stable`,
+   1.0.1 on 2026-12-25). It serves the API version `v1beta1`, which OpenShell
+   supports.
+3. Install the chart with the values from the rehearsal and
+   `ci/values-openshift-scc.yaml` from the chart's source.
+4. Check that sandbox Pods run without extra privileges, and that a sandbox can't
+   reach a host that the policy doesn't allow.
+5. Pull all images on both workers before the first run. Otherwise the start of
+   hundreds of Pods can hit the pull limit.
+
+**Stop after 45 minutes** if no agent finishes a contract. Save the logs and return to
+step 1.
+
+## Step 3: cost per agent
+
+Run 10 agents of each kind with the real model and all 20 contracts, one run at a
+time:
+
+| Run | Tarvik | OpenCode |
+| --- | --- | --- |
+| Without OpenShell | 10 agents | 10 agents |
+| Dedicated supervisor | 10 agents | 10 agents |
+| Shared supervisor per node | 10 agents | 10 agents |
+
+Record for each run:
+
+- memory and CPU of the workload container, the supervisor, the gateway and the
+  Agent Sandbox controller
+- memory of the whole node, with `node_usage.py`
+- valid answers, errors and the quality score, to see whether the policy blocks
+  something that the agent needs
+
+A shared supervisor also needs memory without any agent. Measure it with 0, 10, 50 and
+100 idle sandboxes, to separate the fixed part from the part per agent.
+
+**The key for the model** goes into an OpenShell provider and never into a file, a
+command line or `--env`.
+
+## Step 4: how many agents fit
+
+1. Set the requests from step 3 and compute the numbers with `capacity.py`, extended
+   by the Pods and the requests of the supervisors.
+2. Write the predictions down before the run.
+3. Start about 20% more agents than computed, with the mock model, for both agents and
+   both setups.
+4. Repeat the run with the shared supervisor with forced memory spikes.
+
+The default limit of a shared supervisor is 300 sandboxes per node, above the 250 Pods
+of a node.
+
+## Step 5: what each level of control can stop
+
+OpenShell is not the only way to limit an agent, and it can be more than a task needs.
+We compare three levels, all with Tarvik:
+
+1. **No shell:** the agent gets only `read_file` and `write_file`, and no `exec`.
+2. **Shell, limited by the platform:** `exec`, the hardened image, and the security
+   settings and network rules of OpenShift.
+3. **Shell in OpenShell:** the same image with an OpenShell policy.
+
+This is what we expect from the code and the documentation. The test has to confirm
+each cell:
+
+| The agent tries to | 1. No shell | 2. Shell and platform | 3. Shell and OpenShell |
+| --- | --- | --- | --- |
+| Run a program from the image | Not possible | Possible | Possible |
+| Install a package | Not possible | No package manager in the image | Same |
+| Download a program to `/tmp` and run it | Not possible | Possible, if the network allows the download | Same |
+| Read a file outside its workspace | Blocked by Tarvik | Possible with `exec` | Only paths in the policy |
+| Reach another host | No tool for it | Limited by address and port | Limited by host, program and HTTP request |
+| Read the key for the model | No tool for it | Possible: `exec` gets the agent's environment | The agent never sees the real key |
+| Use too much memory in a command | Not possible | Pod limit, stops the whole agent | Same |
+
+**OpenShell doesn't give us a list of allowed programs.** The `binaries` field in a policy
+says which programs may use the network, and not which programs may run. A policy with a
+network rule, which every agent needs to reach its model, also opens `/usr` for reading and
+running. So the contents of the image decide which programs exist, with and without
+OpenShell.
+
+Tarvik's own list of blocked commands is not a level in this table. It stops common
+mistakes, but shell syntax can work around it.
+
+**The test:** a script runs one command for each row at each level and records whether it
+worked. It calls the tools directly, so the result doesn't depend on a model. It can run in
+the rehearsal, except for the rules that only OpenShift has.
+
+### When OpenShell may be too much
+
+This is a proposal to discuss, not a result:
+
+| Situation | Start with |
+| --- | --- |
+| Fixed task, files in and files out, such as our contract register | Level 1 |
+| The agent needs a few known tools, your own prompts and data, and one or two hosts | Level 2 |
+| Input from people you don't trust, code that the model writes, valuable keys, or many teams on one cluster | Level 3 |
+
+**Choose the lowest level that does the job.** Each level adds something to operate, and
+steps 3 and 4 show what level 3 costs.
+
+## Time on the cluster
+
+The run times come from similar runs without OpenShell.
+
+| Part | Time |
+| --- | --- |
+| Installation and checks | 45 min |
+| Step 3: six runs of about 15 min, and the idle sandboxes | 1 h 45 min |
+| Step 4: six runs of about 10 to 20 min | 1 h 30 min |
+| Step 5: the script at three levels | 15 min |
+| Saving data and reserve | 30 min |
+| **Total** | **about 4 h 45 min** |
+
+If time runs out, keep this order: step 3, then step 4 with the shared supervisor, then
+step 4 with dedicated supervisors.
+
+## Not part of this test
+
+- **A security review of OpenShell.** Step 5 tests a few typical actions and not a
+  skilled attacker.
+- **Starting times and warm pools.** Warm pools don't work with a shared supervisor per
+  node.
+- **OpenShell with Podman on one server.**

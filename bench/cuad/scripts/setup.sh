@@ -4,6 +4,7 @@
 #   export LLM_BASE_URL=https://.../v1 LLM_MODEL=... LLM_API_KEY=...
 #   scripts/setup.sh           # use the real model
 #   scripts/setup.sh --mock    # use the mock model server
+#   SPIKE_RATE=0.125 scripts/setup.sh --mock    # with memory spikes in 1 of 8 contracts
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ns=${NAMESPACE:-lean-bench}
@@ -34,7 +35,7 @@ configmap opencode-config --from-file=agents/opencode
 
 if [[ ${1:-} == --mock ]]; then
   configmap mock-llm --from-file=scripts/mock_llm.py
-  apply <openshift/mock-llm.yaml
+  sed "s|@SPIKE_RATE@|${SPIKE_RATE:-0}|" openshift/mock-llm.yaml | apply
   oc rollout restart -n "$ns" deployment/mock-llm
   oc rollout status -n "$ns" deployment/mock-llm --timeout=5m
 fi
