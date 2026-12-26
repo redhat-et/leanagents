@@ -1,0 +1,13 @@
+# The agent's image plus everything that a Job gets from config maps, because a
+# sandbox can't mount them. Build it in bench/cuad:
+#   podman build -f openshell/Containerfile --build-arg BASE=... -t ... .
+ARG BASE
+FROM $BASE
+USER 0
+COPY prompt.md scripts/run-agent.sh /config/bench/
+COPY agents /config/agents
+COPY contracts /workspace/contracts
+RUN chmod -R a+rX /config /workspace && mkdir -p /sandbox && \
+    chmod 0777 /workspace /sandbox
+USER 1001:1001
+ENTRYPOINT []

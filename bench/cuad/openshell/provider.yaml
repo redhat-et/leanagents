@@ -1,0 +1,24 @@
+# Template: scripts/openshell-common.sh fills in the @...@ values. The agent sees
+# only a placeholder for the key. OpenShell puts the real key into the requests.
+id: "@ID@"
+display_name: "Model for @ID@"
+description: Access to the model of the benchmark
+category: inference
+credentials:
+  - name: api_key
+    description: Key for the model
+    env_vars: [LLM_API_KEY]
+    required: true
+    auth_style: bearer
+    header_name: authorization
+discovery:
+  credentials: [api_key]
+endpoints:
+  - host: "@HOST@"
+    port: @PORT@
+    protocol: rest
+    access: read-write
+    enforcement: enforce
+    allowed_ips: [@ALLOWED_IPS@]
+binaries:
+  - /usr/local/bin/@AGENT@

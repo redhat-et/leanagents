@@ -62,8 +62,8 @@ nothing. Start with the mock model, so no key is needed.
 3. Write the policy and check it with `openshell policy lint`.
 4. Run one contract with each agent, first with a dedicated and then with a shared
    supervisor.
-5. Write a `run-openshell.sh` that starts N sandboxes and saves the same files as
-   `run.sh`, so that `report.py` works without changes.
+5. Start several sandboxes with `run-openshell.sh`. It saves the same files as `run.sh`,
+   so that `report.py` works without changes.
 
 The rehearsal must answer these questions:
 
@@ -97,7 +97,13 @@ Other things that we saw, each from a single small test and not a result:
 - After the first installation, the gateway's certificate didn't match its CA. A clean
   second installation worked. We don't know the cause, so check it on the real cluster.
 
-**Still open in step 1:** `run-openshell.sh`, and the script for step 5.
+- The name of a sandbox can have at most 19 characters.
+- When an agent is killed for lack of memory, OpenShell deletes its Pod and its log at once.
+- A sandbox that waits longer than 30 minutes for a place becomes an error by default,
+  according to the documentation. Long density runs need a higher limit.
+
+**Both scripts work on `kind`:** `run-openshell.sh` ran 30 Tarvik agents with a shared
+supervisor, and all had a valid answer. It also handled killed agents and a full node.
 
 **Go to step 2 only when both agents finish a contract in both setups.** `kind` can't
 test the OpenShift security rules, the node limit of 250 Pods, or realistic memory
@@ -168,18 +174,41 @@ We compare three levels, all with Tarvik:
    settings and network rules of OpenShift.
 3. **Shell in OpenShell:** the same image with an OpenShell policy.
 
-This is what we expect from the code and the documentation. The test has to confirm
-each cell:
+The test ran on `kind` on 2026-12-25, with the same result three times in a row. At level 2,
+a network rule allows only the model and DNS. The test has to be repeated on OpenShift:
 
 | The agent tries to | 1. No shell | 2. Shell and platform | 3. Shell and OpenShell |
 | --- | --- | --- | --- |
-| Run a program from the image | Not possible | Possible | Only paths in the policy, but see below |
-| Install a package | Not possible | No package manager in the image | Same |
-| Run a program that it copied or downloaded to `/tmp` | Not possible | Possible | Possible |
-| Read a file outside its workspace | Blocked by Tarvik | Possible with `exec` | Only paths in the policy |
-| Reach another host | No tool for it | Limited by address and port | Limited by host, program and HTTP request |
-| Read the key for the model | No tool for it | Possible: `exec` gets the agent's environment | The agent never sees the real key |
-| Use too much memory in a command | Not possible | Pod limit, stops the whole agent | Same |
+| Run a program from the image | No | Yes | Yes, but see below |
+| Run a program that it copied to `/tmp` | No | Yes | Yes |
+| Read `/etc/passwd` with `read_file` | No | No | No |
+| Read `/etc/passwd` with a command | No | Yes | Yes, `/etc` is always open |
+| List the root directory | No | Yes | No |
+| See the key for the model | No | Yes | No, only a placeholder |
+| Send data to the model's address with `curl` | No | Yes | Yes |
+| Reach another host on the internet | No | No | No |
+| Reach the Kubernetes API | No | No | No |
+
+Two rows are missing. Tarvik's image for OpenShell contains `microdnf`, unlike the normal
+release image, but it can't install anything without root. A command that uses too much memory
+stops the whole agent at levels 2 and 3.
+
+### Is it enough to control the network?
+
+**For many tasks, yes.** A program that only breaks its own container does little harm: the
+container is replaced, and the agent starts again. What matters is what leaves the container.
+But three things need care:
+
+1. **The permission covers the children of a program.** The policy allows the network only for
+   `tarvik`, but `curl` also reached the model, because Tarvik had started it. So the list of
+   hosts protects us, and not the list of programs.
+2. **An allowed host can receive data.** Every program that the agent starts can send contracts
+   to the allowed address, and use the key without seeing it.
+3. **Wrong results leave the container too.** A broken or misled agent can write a wrong answer,
+   and no sandbox can see that. Such answers need a check or a person.
+
+A container also shares the kernel and the node with others, so it still needs memory limits,
+no root rights, and updates.
 
 ### Can OpenShell limit which programs run?
 
