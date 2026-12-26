@@ -164,6 +164,26 @@ command line or `--env`.
 The default limit of a shared supervisor is 300 sandboxes per node, above the 250 Pods
 of a node.
 
+**Predictions, written on 2026-12-26 before the first run.** The requests follow the rule and
+come from the runs of step 3:
+
+| | Tarvik | OpenCode |
+| --- | --- | --- |
+| Mean per agent, both setups | 32.5 MiB, 14.1m CPU | 233 MiB, 232m CPU |
+| Request per agent | 48 MiB, 20m CPU | 240 MiB, 240m CPU |
+| Request of a dedicated supervisor | 32 MiB, 10m CPU | 32 MiB, 10m CPU |
+| Request of a shared supervisor | 720 MiB, 800m CPU | 112 MiB, 90m CPU |
+| **Agents with a shared supervisor** | **156** | **18** |
+| **Agents with dedicated supervisors** | **157** | **18** |
+| Without OpenShell, today's requests | 421 | 22 |
+
+- CPU requests limit every number with OpenShell, and not memory or Pod slots.
+- The memory of an agent includes 12 MiB for OpenShell's own program, which it copies into
+  memory in every Pod.
+- The numbers include the mock server (500m CPU) and the gateway (110m CPU, 224 MiB).
+- We start 20% more agents than predicted, and raised OpenShell's time limits for waiting
+  sandboxes to two hours. With the default of 300 seconds, it would delete the waiting ones.
+
 ## Step 5: what each level of control can stop
 
 OpenShell is not the only way to limit an agent, and it can be more than a task needs.
