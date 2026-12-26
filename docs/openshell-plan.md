@@ -1,7 +1,8 @@
 # Plan: what OpenShell adds per agent and per node
 
-**Status:** draft of 2026-12-25. Nothing in this plan is measured yet. Statements
-about OpenShell come from the documentation and the source of release 0.1.14.
+**Status:** draft of 2026-12-25. No cost or density is measured yet. Statements about
+OpenShell come from the documentation and the source of release 0.1.14, except the
+control of programs in step 5, which we tested in a local `kind` cluster.
 
 ## The question
 
@@ -146,19 +147,44 @@ each cell:
 
 | The agent tries to | 1. No shell | 2. Shell and platform | 3. Shell and OpenShell |
 | --- | --- | --- | --- |
-| Run a program from the image | Not possible | Possible | Possible |
+| Run a program from the image | Not possible | Possible | Only paths in the policy, but see below |
 | Install a package | Not possible | No package manager in the image | Same |
-| Download a program to `/tmp` and run it | Not possible | Possible, if the network allows the download | Same |
+| Run a program that it copied or downloaded to `/tmp` | Not possible | Possible | Possible |
 | Read a file outside its workspace | Blocked by Tarvik | Possible with `exec` | Only paths in the policy |
 | Reach another host | No tool for it | Limited by address and port | Limited by host, program and HTTP request |
 | Read the key for the model | No tool for it | Possible: `exec` gets the agent's environment | The agent never sees the real key |
 | Use too much memory in a command | Not possible | Pod limit, stops the whole agent | Same |
 
-**OpenShell doesn't give us a list of allowed programs.** The `binaries` field in a policy
-says which programs may use the network, and not which programs may run. A policy with a
-network rule, which every agent needs to reach its model, also opens `/usr` for reading and
-running. So the contents of the image decide which programs exist, with and without
-OpenShell.
+### Can OpenShell limit which programs run?
+
+**Yes, but not for programs in `/usr` when the agent needs a network.** OpenShell uses
+Landlock, a feature of the Linux kernel that also controls which files a process can
+execute. A policy has no separate setting for it: each path in `read_only` can be read and
+executed. The `binaries` field is something else. It says which programs may use the
+network.
+
+We tested this on 2026-12-25 with the Tarvik image and a policy that lists single
+programs, but not `grep`:
+
+| Policy | Does `grep` run? |
+| --- | --- |
+| No network rule | No, "Permission denied" |
+| With a network rule, `grep` in `/usr/bin` | Yes |
+| Network access through an OpenShell provider, `grep` in `/usr/bin` | Yes |
+| Network rule added while the sandbox runs | No, but yes after a stop and start |
+| With a network rule, `grep` in `/opt/other` | No, "Permission denied" |
+
+The reason is that OpenShell adds some paths to every policy with network access,
+including all of `/usr`, `/lib` and `/etc`. Every agent needs its model, so this always
+applies to us. There are two ways to handle it:
+
+1. **Put only the needed programs into the image.** This works without OpenShell too.
+2. **Put optional programs outside `/usr`,** for example in `/opt/tools`, and list only the
+   allowed ones in the policy. Then one image can serve agents with different rights.
+
+Both have a gap: `/tmp` stays writable, and programs in it can run. A copy of `bash` in
+`/tmp` started in our test. A shell or an interpreter that is allowed can also do much of
+the work of a blocked program.
 
 Tarvik's own list of blocked commands is not a level in this table. It stops common
 mistakes, but shell syntax can work around it.
