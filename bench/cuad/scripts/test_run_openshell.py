@@ -33,21 +33,59 @@ case "$1 $2" in
     exit 1
   fi
   echo "$4 x x Error" >>"$STUB/list" ;;
-"sandbox get") grep -q "^$3 " "$STUB/list" ;;
+"sandbox get") grep -q "^$3 " "$STUB/list" && echo "  Phase: Ready" ;;
 "sandbox list")
   if [[ ! -f $STUB/listed ]]; then touch "$STUB/listed"; exit 1; fi
   cat "$STUB/list" 2>/dev/null ;;
 esac
 """
 
+# The Pod of sandbox 0 fails during its first start. OpenShell still shows the sandbox as
+# Provisioning, and the creation waits until somebody deletes it. Deleting takes a moment.
+STUCK = """#!/bin/bash
+case "$1 $2" in
+"sandbox create")
+  if [[ $4 == *-0 && ! -f $STUB/tried ]]; then
+    touch "$STUB/tried"
+    echo "$4 x x Provisioning" >"$STUB/list"
+    echo "default--$4 Failed <none>" >"$STUB/pods"
+    while [[ ! -f $STUB/deleted ]]; do sleep 0.2; done
+    exit 1
+  fi
+  echo "$4 x x Error" >>"$STUB/list"
+  echo "$4" >>"$STUB/created" ;;
+"sandbox get")
+  [[ -f $STUB/list ]] && grep -q "^$3 " "$STUB/list" || exit 1
+  if [[ -f $STUB/deleted && ! -f $STUB/gone ]]; then
+    echo "  Phase: Deleting"
+    touch "$STUB/gone"
+    : >"$STUB/list"
+  else
+    echo "  Phase: Provisioning"
+  fi ;;
+"sandbox delete")
+  [[ -f $STUB/deleted ]] || rm "$STUB/pods"
+  touch "$STUB/deleted" ;;
+"sandbox list") cat "$STUB/list" 2>/dev/null ;;
+esac
+exit 0
+"""
+STUCK_OC = """#!/bin/bash
+case "$1 $2" in
+"get pods") cat "$STUB/pods" 2>/dev/null ;;
+"logs -n") echo "Seccomp filter synchronization failed" ;;
+esac
+exit 0
+"""
 
-def run(tmp: str, openshell: str, agents: int, seconds: int) -> tuple[subprocess.CompletedProcess, Path, Path]:
+
+def run(tmp: str, openshell: str, agents: int, seconds: int, oc: str = "#!/bin/bash\n") -> tuple[subprocess.CompletedProcess, Path, Path]:
     """Run the script with stand-ins for the programs that need a cluster."""
     kit, stub = Path(tmp, "kit"), Path(tmp, "bin")
     for name in ("scripts", "openshell"):
         shutil.copytree(KIT / name, kit / name)
     stub.mkdir()
-    for name, text in (("openshell", openshell), ("oc", "#!/bin/bash\n"), ("uv", "#!/bin/bash\n")):
+    for name, text in (("openshell", openshell), ("oc", oc), ("uv", "#!/bin/bash\n")):
         (stub / name).write_text(text)
         (stub / name).chmod(0o755)
     env = os.environ | {
@@ -74,6 +112,18 @@ class OutageTest(unittest.TestCase):
             self.assertEqual(list(kit.glob("results/*/remaining.txt")), [])
             names = [line.split()[0][-1] for line in (stub / "list").read_text().splitlines()]
             self.assertEqual(sorted(names), ["0", "1", "2"], "each sandbox is created once")
+
+
+class StuckTest(unittest.TestCase):
+    def test_a_sandbox_with_a_failed_pod_is_created_again(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result, kit, stub = run(tmp, STUCK, 1, 40, STUCK_OC)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(list(kit.glob("results/*/remaining.txt")), [], "the run got stuck")
+            self.assertEqual(len((stub / "created").read_text().split()), 1)
+            self.assertIn("-0", next(kit.glob("results/*/stuck.txt")).read_text())
+            log = next(kit.glob("results/*/state/stuck-0.txt")).read_text()
+            self.assertIn("Seccomp", log)
 
 
 class TimeoutTest(unittest.TestCase):
