@@ -2,7 +2,8 @@
 
 **On this cluster, you can run 24 agents with OpenCode or 400 with Tarvik, with room
 for memory spikes.** The cluster has two workers with 4 vCPU and 16 GiB each. The
-numbers count the agents that ran at the same time.
+numbers count the agents that ran at the same time. For OpenCode, the full test with
+counted spikes had 23 agents, and a short repeat had 24.
 
 This page continues the [results of 2026-12-24](2026-12-24-openshift-inkling.md). New are
 the hardened release image of Tarvik, a memory limit above the request, and forced memory
@@ -12,7 +13,7 @@ spikes.
 
 | Agents at the same time | OpenCode | Tarvik | How we know |
 | --- | --- | --- | --- |
-| **With room for spikes** | **24** | **400** | Measured with forced spikes |
+| **With room for spikes** | **24** | **400** | Tarvik: measured with 1,029 spikes. OpenCode: 23 agents with 84 spikes, and 24 in a short repeat without a spike count |
 | Highest number that fits | 24 | 423 | Measured without spikes |
 | Peak reserved for every agent (strict rule) | 24 | 144 | Computed |
 
@@ -62,8 +63,9 @@ the real model.
 **Why 23 and not 24:** the mock server requests 500m CPU. It takes two OpenCode places on one
 worker and three on the other, because of rounding. In this test it was on the other worker.
 `capacity.py` computes 23 for that case. We moved only the mock server and repeated the test
-with one contract per agent: 24 agents ran at the same time, as computed. Without the mock
-server, 26 fit.
+with one contract per agent: 24 agents ran at the same time, as computed. The repeat used the
+same spike setting for its 30 contracts, but we didn't save how many spikes it had. Without the
+mock server, 26 fit.
 
 An earlier test on the same day used the hardened image and the old rule, with 32 MiB as request
 and limit: 423 of 510 Tarvik agents ran at the same time, and all 10,200 contracts had a valid

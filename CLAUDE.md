@@ -27,7 +27,8 @@ and request that. We compare runtimes, not models.
   `docs/results/`.
 - The claim: 24 OpenCode or 400 Tarvik agents on two workers, with room for memory
   spikes. 423 Tarvik agents is the measured maximum, and 144 the number if the peak
-  is reserved for every agent.
+  is reserved for every agent. For OpenCode, the full spike test ran 23 agents; 24 is
+  from a short repeat without a spike count.
 - Requests are the average use, and limits are higher. The rule is in the plan.
 - The number of agents depends on the model. Four models are compared in
   `docs/results/2026-12-24-openshift-models.md`.

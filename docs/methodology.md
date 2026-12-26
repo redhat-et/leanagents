@@ -78,6 +78,9 @@ JSON. See the [benchmark plan](cuad-benchmark-plan.md) and the
 1. **Measure before you set requests.** Run about 10 agents with the real model.
    Use the average memory and CPU as the requests. *(Measured: the number of agents
    that we computed from the requests matched the count on the cluster)*
+   The average reserves nothing for peaks. If many agents peak at the same moment, a node
+   can run out of memory and stop some of them. So test with forced spikes, and stay below
+   the highest number that fits. *(Measured with at most six spikes at once on a node)*
 2. **Set the memory limit higher than the request.** Use the highest peak plus 20%,
    including the commands that the model starts. An agent needs its peak only for a
    short time. If you set both to the same value, you either reserve memory that is

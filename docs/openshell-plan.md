@@ -149,9 +149,11 @@ command line or `--env`.
 1. Set the requests from step 3 and compute the numbers with `capacity.py`, extended
    by the Pods and the requests of the supervisors.
 2. Write the predictions down before the run.
-3. Start about 20% more agents than computed, with the mock model, for both agents and
+3. Delete all sandboxes of step 3 and of earlier runs, and check that their Pods are gone.
+   A sandbox holds its Pod slot and its requests until somebody deletes it.
+4. Start about 20% more agents than computed, with the mock model, for both agents and
    both setups.
-4. Repeat the run with the shared supervisor with forced memory spikes.
+5. Repeat the run with the shared supervisor with forced memory spikes.
 
 The default limit of a shared supervisor is 300 sandboxes per node, above the 250 Pods
 of a node.

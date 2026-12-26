@@ -103,6 +103,7 @@ eight contracts, set `SPIKE_RATE` and a memory limit above the request:
 
 ```bash
 SPIKE_RATE=0.125 scripts/setup.sh --mock
+export IMAGE=ghcr.io/redhat-et/tarvik:0.23.0
 MEMORY_REQUEST=32Mi MEMORY_LIMIT=128Mi scripts/run.sh tarvik 400
 ```
 
