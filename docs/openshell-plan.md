@@ -2,7 +2,8 @@
 
 **Status:** draft of 2026-12-25. No cost or density is measured yet. Statements about
 OpenShell come from the documentation and the source of release 0.1.14, except the
-control of programs in step 5, which we tested in a local `kind` cluster.
+control of programs in step 5 and the answers in step 1, which we tested in a local `kind`
+cluster.
 
 ## The question
 
@@ -74,6 +75,29 @@ The rehearsal must answer these questions:
 | Does the runtime process fit into 32 MiB together with Tarvik? | If not, the request grows for both agents by the rule. |
 | Do both agents trust the certificate that OpenShell uses to inspect HTTPS? | Without it, calls to the real model fail. |
 | Where does the output of the agent go? | We need it for the report. |
+
+**Answers from the rehearsal on 2026-12-25.** Both agents finished one contract with the
+mock model in both setups:
+
+| Question | Answer |
+| --- | --- |
+| Reading `/sys/fs/cgroup` | Works when the policy lists it as read-only |
+| Request of 32 MiB, limit of 128 MiB | Works through the driver configuration, with `allow_driver_config: true` |
+| `LimitRange` for dedicated supervisors | Works: a new supervisor got the default request |
+| Runtime process and Tarvik in 32 MiB | Yes with the mock model: the highest sample was 11 MiB for the whole container |
+| Certificate for HTTPS | Both agents accept it |
+| Output of the agent | In the log of the workload Pod, so `report.py` can use it |
+
+Other things that we saw, each from a single small test and not a result:
+
+- A dedicated supervisor used about 18 MiB. A shared supervisor used about 11 MiB without
+  agents and 25 MiB with two.
+- A sandbox Pod keeps running after the agent ends, and holds its Pod slot and its
+  requests until somebody deletes the sandbox.
+- After the first installation, the gateway's certificate didn't match its CA. A clean
+  second installation worked. We don't know the cause, so check it on the real cluster.
+
+**Still open in step 1:** `run-openshell.sh`, and the script for step 5.
 
 **Go to step 2 only when both agents finish a contract in both setups.** `kind` can't
 test the OpenShift security rules, the node limit of 250 Pods, or realistic memory
