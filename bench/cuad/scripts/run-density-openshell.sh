@@ -22,9 +22,11 @@ image=${IMAGE:-$image} limit=${MEMORY_LIMIT:-$limit}
 contracts=${CONTRACT_LIMIT:-20}
 containers=(--filter "name=^openshell-default--$agent-")
 
-# The phase of each sandbox, one per line.
+# The phase of each sandbox, one per line. Fails when the list cannot be read, which does
+# not mean that there are no sandboxes.
 phases() { openshell sandbox list --page-size 1000 | awk '$1 ~ /^(tarvik|opencode)-/ {print $NF}'; }
-if [[ -n $(phases) ]]; then
+old=$(phases)
+if [[ -n $old ]]; then
   echo "sandboxes of an earlier run are still here" >&2
   exit 1
 fi
@@ -75,11 +77,16 @@ for_all() { # FUNCTION
 remove() { openshell sandbox delete "$agent-$1" >/dev/null 2>&1 || true; }
 # OpenShell deletes in the background, so wait until all sandboxes are gone.
 remove_all() {
+  local left
   for_all remove
-  while [[ -n $(phases) ]]; do sleep 5; done
+  while ! left=$(phases) || [[ -n $left ]]; do sleep 5; done
 }
 
 for_all start
+# An agent that is created after the common start begins at once, and maybe too late.
+if (($(uptime_now) > begin)); then
+  echo "not all sandboxes were created before the common start" >>"$out/start-errors.txt"
+fi
 echo "created after $(($(uptime_now) + ${START_SECONDS:-$((60 + number))} - begin)) seconds"
 while (($(uptime_now) < begin - 5)); do sleep 1; done
 running=$(podman ps -q "${containers[@]}" | wc -l)
@@ -93,9 +100,12 @@ fi
 # The containers stay after the agents end, until we delete the sandboxes.
 # Stop also when a sandbox fails: density.py reports it as an agent that stopped early.
 sleep 30
-while working=$(phases | grep -vcxE 'Completed|Error|Failed') || true && ((working > 0)); do
-  sleep 10
-done
+still_working() {
+  local now
+  now=$(phases) || return 0
+  [[ -n $now ]] && grep -qvxE 'Completed|Error|Failed' <<<"$now"
+}
+while still_working; do sleep 10; done
 openshell sandbox list --page-size 1000 >"$out/sandboxes.txt"
 for ((i = 0; i < number; i++)); do
   id=$(podman ps -aq --filter "name=^openshell-default--$agent-$i-")

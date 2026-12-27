@@ -21,7 +21,9 @@ esac
 image=${IMAGE:-$image} limit=${MEMORY_LIMIT:-$limit}
 contracts=${CONTRACT_LIMIT:-20}
 
-if [[ -n $(podman ps -aq --filter label=lean-density) ]]; then
+# A separate assignment, so that the script stops when the list cannot be read.
+old=$(podman ps -aq --filter label=lean-density)
+if [[ -n $old ]]; then
   echo "containers of an earlier run are still here" >&2
   exit 1
 fi
@@ -88,7 +90,8 @@ fi
 sleep 10
 touch "$out/gate/go"
 
-while [[ -n $(podman ps -q --filter label=lean-density) ]]; do sleep 5; done
+# A list that cannot be read does not mean that the agents are done.
+while ! working=$(podman ps -q --filter label=lean-density) || [[ -n $working ]]; do sleep 5; done
 podman ps -aq --filter label=lean-density |
   xargs podman inspect --format '{{.Name}},{{.State.ExitCode}},{{.State.OOMKilled}}' >"$out/exits.csv"
 for ((i = 0; i < number; i++)); do
