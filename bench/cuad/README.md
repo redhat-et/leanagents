@@ -22,7 +22,9 @@ CPU and memory use. The plan and the reasons behind it are in
 | `scripts/mock_llm.py` | A fake model server for testing and scale runs |
 | `scripts/run-openshell.sh` | Like `run.sh`, with each agent in an OpenShell sandbox |
 | `scripts/levels.sh`, `scripts/probe_llm.py` | Compare what an agent can do without a shell, with one, and in OpenShell |
-| `openshell/` | Image, policy and other templates for these two scripts |
+| `scripts/run-density.sh`, `scripts/run-density-openshell.sh` | Run N agents on one server with Podman, without and with OpenShell |
+| `scripts/density.py`, `scripts/host_usage.py` | Decide whether such a run passes, and record the server's memory and CPU |
+| `openshell/` | Image, policy and other templates for the OpenShell scripts |
 | `scripts/test_*.py` | Tests for the scripts |
 | `scripts/prepare.py` | Rebuilds the contract set from `CUADv1.json` |
 
@@ -152,6 +154,10 @@ IMAGE=$REGISTRY/clerk-tarvik ALLOWED_IPS=172.30.0.0/16 scripts/levels.sh
 - After `MAX_SECONDS` (two hours by default), the script stops creating sandboxes and
   lists those that still exist in `remaining.txt`. Delete them yourself.
 - If an agent needs two Pods, tell `capacity.py`: `tarvik=64Mi,20m,2`.
+
+## Run on one server with Podman
+
+See [podman-density.md](podman-density.md).
 
 ## Settings
 
