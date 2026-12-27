@@ -1,6 +1,8 @@
 # Plan: how many agents fit on one server with Podman
 
-**Status:** predictions written on 2026-12-26, before the first density run.
+**Status:** predictions written on 2026-12-26, before the first density run. The section
+"Changes during the runs" and the details for OpenShell were added on 2026-12-27, after the runs
+without OpenShell and before the first density run with it.
 
 ## The question
 
@@ -98,3 +100,41 @@ longer than planned, the run doesn't count.
   and for its own supervisor container. That matters for Tarvik and hardly for OpenCode.
 - For comparison, one worker of the cluster had room for about 200 Tarvik or 12 OpenCode agents
   by requests. OpenShift itself and the 250 Pod slots take their part there.
+
+## Changes during the runs
+
+The limits 1.10, 1.25 and 10% didn't change. These parts did, for both agents:
+
+1. **A common start.** Starting 1,020 containers took longer than the work of one agent, so the
+   agents never worked all at the same time. Now they wait until all containers run, and then
+   begin within 20 seconds. Runs with the old start aren't used for the result.
+2. **A gradual end.** When 800 agents ended within 30 seconds, the server ran out of memory and
+   needed a reboot. This was after the measured time. Now four containers stop per second.
+3. **A fair comparison for spikes.** A spike adds one request to the model, so its contract takes
+   longer on any server. With spikes in one of eight contracts, even one agent alone fails the
+   limit for the 95th percentile. We now compare a run with the same mix of contracts on an empty
+   server. `density.py --spikes` calculates it from a run with a spike in every contract.
+4. **More settings that stopped us.** The default address range of a Podman network has room for
+   253 containers. The kernel's table of network neighbors holds 1,024 entries, enough for about
+   500 agents. We raised both, and use a second network above 1,000 agents.
+
+## Details for OpenShell
+
+- **Version:** gateway, command-line tool, sandbox program and supervisor image are from release
+  0.1.14. This release has no Podman driver. It moved to the repository `ai-openshell/desktop`,
+  so we built it ourselves from commit `a3843cb1cc`, which uses OpenShell 0.1.14.
+- **Containers:** each agent has two. The agent's container has no network, and its own supervisor
+  container makes the connections. A Podman network isn't needed.
+- **Images:** the same as on OpenShift, `clerk-tarvik:0.23.0` and `clerk-opencode:2.6.7`.
+- **Limits:** the same as without OpenShell. The sandbox program counts toward the agent's limit.
+- **Start:** a sandbox can't see a file on the server, so the agents wait for a time on the clock.
+- **Baselines:** one agent alone in a sandbox, with and without spikes.
+
+A test with 40 waiting Tarvik sandboxes needed 45 MiB for each. New predictions, measured with
+the mock model:
+
+| | Tarvik | OpenCode |
+| --- | --- | --- |
+| Memory per agent | 56 MiB | 290 MiB |
+| **Measured number** | **215** | **17** |
+| What stops it | Memory reserve | CPU, seen as longer contracts |
