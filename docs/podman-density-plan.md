@@ -2,7 +2,8 @@
 
 **Status:** predictions written on 2026-12-26, before the first density run. The section
 "Changes during the runs" and the details for OpenShell were added on 2026-12-27, after the runs
-without OpenShell and before the first density run with it.
+without OpenShell and before the first density run with it. The runs are done, see the
+[results](results/2026-12-27-podman-density.md).
 
 ## The question
 
@@ -117,6 +118,9 @@ The limits 1.10, 1.25 and 10% didn't change. These parts did, for both agents:
 4. **More settings that stopped us.** The default address range of a Podman network has room for
    253 containers. The kernel's table of network neighbors holds 1,024 entries, enough for about
    500 agents. We raised both, and use a second network above 1,000 agents.
+5. **Logs in files with OpenShell.** Added after the first runs with 290 and 300 Tarvik agents:
+   journald dropped log lines, so we repeated both runs with Podman's `k8s-file` log driver. The
+   runs without OpenShell used it from the start.
 
 ## Details for OpenShell
 

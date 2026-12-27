@@ -16,12 +16,13 @@ and request that. We compare runtimes, not models.
 | --- | --- |
 | `docs/cuad-benchmark-plan.md` | The plan, fairness rules and phases. Read it first. |
 | `docs/openshell-plan.md` | The plan for the OpenShell measurement, done |
+| `docs/podman-density-plan.md` | The plan for the density test on one server, done |
 | `docs/results/` | One file per finished set of runs |
 | `bench/cuad/` | The benchmark kit; its `README.md` has all commands |
 | `bench/cuad/results/` | Raw output, not in Git |
 | `patches/` | Tarvik patches, already merged as PRs 151, 152 and 153 |
 
-## Status on 2026-12-26
+## Status on 2026-12-27
 
 - The homelab runs and the OpenShift runs are done. Results are in
   `docs/results/`.
@@ -31,6 +32,10 @@ and request that. We compare runtimes, not models.
   from a short repeat without a spike count.
 - With each agent in an OpenShell sandbox: 18 OpenCode or 156 Tarvik agents. CPU requests are
   the limit. See `docs/results/2026-12-26-openshift-openshell.md`.
+- On one server with Podman and a mock model, with memory spikes: 18 OpenCode or 900 Tarvik
+  agents, and 18 or 270 with OpenShell. For a real model we calculate 12 or 265, and 11 or 123
+  with OpenShell. Always say which of these numbers you use. See
+  `docs/results/2026-12-27-podman-density.md`.
 - Requests are the average use, and limits are higher. The rule is in the plan.
 - The number of agents depends on the model. Four models are compared in
   `docs/results/2026-12-24-openshift-models.md`.
@@ -38,8 +43,7 @@ and request that. We compare runtimes, not models.
 
 ## Next steps
 
-1. Add a second use case that needs a shell or an API.
-2. Repeat the density test on a single server with Podman.
+Add a second use case that needs a shell or an API.
 
 For OpenShell runs, use the public images `quay.io/panni/clerk-tarvik:0.23.0` and
 `quay.io/panni/clerk-opencode:2.6.7`. Build them again when the prompt, the contracts or

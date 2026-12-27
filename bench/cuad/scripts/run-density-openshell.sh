@@ -28,6 +28,12 @@ if [[ -n $(phases) ]]; then
   echo "sandboxes of an earlier run are still here" >&2
   exit 1
 fi
+# OpenShell uses Podman's default log driver. With journald, RHEL drops lines when many
+# agents write at once, and the results are in the log.
+if [[ $(podman info --format '{{.Host.LogDriver}}') != k8s-file ]]; then
+  echo 'set log_driver = "k8s-file" in ~/.config/containers/containers.conf' >&2
+  exit 1
+fi
 out=results/openshell-$agent-$number-$(date +%m%d-%H%M%S)
 mkdir -p "$out/state"
 printf '{"agent": "%s", "agents": %d, "contracts": %d, "image": "%s", "limit": "%s", "openshell": true}\n' \
