@@ -19,7 +19,8 @@ and request that. We compare runtimes, not models.
 | `docs/podman-density-plan.md` | The plan for the density test on one server, done |
 | `docs/results/` | One file per finished set of runs |
 | `bench/cuad/` | The benchmark kit; its `README.md` has all commands |
-| `bench/cuad/results/` | Raw output, not in Git |
+| `bench/workbench/` | The second use case: office work through an API (MCP) |
+| `bench/*/results/` | Raw output, not in Git |
 | `patches/` | Tarvik patches, already merged as PRs 151, 152 and 153 |
 
 ## Status on 2026-12-27
@@ -36,6 +37,9 @@ and request that. We compare runtimes, not models.
   agents, and 18 or 270 with OpenShell. For a real model we calculate 12 or 265, and 11 or 123
   with OpenShell. Always say which of these numbers you use. See
   `docs/results/2026-12-27-podman-density.md`.
+- Office work through an API (WorkBench), single agents on a Mac: Tarvik needs the same CPU and
+  memory as with contracts, OpenCode 31% more CPU. So the numbers for one server with a real
+  model are valid only for work like contracts. See `docs/results/2026-12-27-workbench.md`.
 - Requests are the average use, and limits are higher. The rule is in the plan.
 - The number of agents depends on the model. Four models are compared in
   `docs/results/2026-12-24-openshift-models.md`.
@@ -43,7 +47,8 @@ and request that. We compare runtimes, not models.
 
 ## Next steps
 
-Add a second use case that needs a shell or an API.
+1. Repeat the density test with office work.
+2. Add a use case that needs a shell, for example BIRD Mini-Dev with `sqlite3`.
 
 For OpenShell runs, use the public images `quay.io/panni/clerk-tarvik:0.23.0` and
 `quay.io/panni/clerk-opencode:2.6.7`. Build them again when the prompt, the contracts or

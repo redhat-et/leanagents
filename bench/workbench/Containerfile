@@ -1,0 +1,11 @@
+# The office server. Build it in bench/workbench, after scripts/fetch.sh.
+FROM registry.access.redhat.com/ubi10/python-312-minimal:latest
+RUN pip install --no-cache-dir "pandas==2.3.3" "numpy<2"
+COPY upstream/LICENSE /office/upstream/LICENSE
+COPY upstream/src /office/upstream/src
+COPY upstream/data /office/upstream/data
+COPY scripts/workbench.py scripts/office_server.py /office/scripts/
+WORKDIR /office
+EXPOSE 8090
+USER 1001
+CMD ["python3", "scripts/office_server.py", "--logs", "/calls"]

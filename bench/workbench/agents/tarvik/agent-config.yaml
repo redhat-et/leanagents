@@ -1,0 +1,8 @@
+tools:
+  # No shell and no file tools: everything goes through the office server.
+  mcp:
+    - name: office
+      transport: streamable_http
+      url: "@MCP_URL@"
+loop:
+  max_iterations: 40
