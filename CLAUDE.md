@@ -20,6 +20,7 @@ and request that. We compare runtimes, not models.
 | `docs/results/` | One file per finished set of runs |
 | `bench/cuad/` | The benchmark kit; its `README.md` has all commands |
 | `bench/workbench/` | The second use case: office work through an API (MCP) |
+| `bench/bird/` | The third use case: questions about databases through a shell |
 | `bench/*/results/` | Raw output, not in Git |
 | `patches/` | Tarvik patches, already merged as PRs 151, 152 and 153 |
 
@@ -40,15 +41,18 @@ and request that. We compare runtimes, not models.
 - Office work through an API (WorkBench), single agents on a Mac: Tarvik needs the same CPU and
   memory as with contracts, OpenCode 31% more CPU. So the numbers for one server with a real
   model are valid only for work like contracts. See `docs/results/2026-12-27-workbench.md`.
+- Questions about databases through a shell (BIRD), single agents on a Mac: same memory as with
+  contracts, but about 60% more CPU for Tarvik and 26% more for OpenCode, without one very slow
+  query per OpenCode run. See `docs/results/2026-12-27-bird.md`.
 - Requests are the average use, and limits are higher. The rule is in the plan.
 - The number of agents depends on the model. Four models are compared in
   `docs/results/2026-12-24-openshift-models.md`.
-- New runs use Tarvik's release image, 0.23.0 or later. It is hardened.
+- New runs use Tarvik's release image, 0.23.1 or later. It is hardened.
 
 ## Next steps
 
-1. Repeat the density test with office work.
-2. Add a use case that needs a shell, for example BIRD Mini-Dev with `sqlite3`.
+1. Repeat the density test on one server with office work.
+2. Decide whether the density test also needs the questions about databases.
 
 For OpenShell runs, use the public images `quay.io/panni/clerk-tarvik:0.23.0` and
 `quay.io/panni/clerk-opencode:2.6.7`. Build them again when the prompt, the contracts or
