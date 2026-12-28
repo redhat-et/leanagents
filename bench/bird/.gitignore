@@ -1,0 +1,5 @@
+data/
+tasks/
+results/
+__pycache__/
+.ruff_cache/
