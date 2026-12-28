@@ -11,6 +11,7 @@ import unittest
 import urllib.error
 import urllib.request
 from pathlib import Path
+from unittest import mock
 
 import office_server
 
@@ -115,6 +116,44 @@ class Office(unittest.TestCase):
         with self.assertRaises(urllib.error.HTTPError) as caught:
             urllib.request.urlopen(urllib.request.Request(url, b"hello"), timeout=10)
         self.assertEqual(caught.exception.code, 400)
+
+
+class CacheTest(unittest.TestCase):
+    """With the cache, many agents get the same answers as without it."""
+
+    CREATE = ("email_send_email", {"recipient": "a@atlas.com", "subject": "x", "body": "y"})
+    CALLS = (("email_search_emails", {"query": "x"}), (LOOK["name"], LOOK["arguments"]),
+             (DELETE["name"], DELETE["arguments"]), (LOOK["name"], LOOK["arguments"]), CREATE,
+             ("email_search_emails", {"query": "x"}), ("no_such_tool", {}),
+             ("email_search_emails", {"wrong": "argument"}))
+
+    def play(self, cache, name, calls=CALLS):
+        with tempfile.TemporaryDirectory() as tmp:
+            task = office_server.Task(Path(tmp, f"{name}.jsonl"), cache)
+            answers = [task.call(*c) for c in calls]
+            return answers, task.log.read_text()
+
+    def test_same_answers_and_logs(self):
+        cache = {}
+        plain = self.play(None, "one")
+        self.assertEqual(self.play(cache, "one"), plain)
+        self.assertEqual(self.play(cache, "two"), plain)
+
+    def test_a_new_call_after_answers_from_the_cache_sees_the_changes(self):
+        cache = {}
+        self.play(cache, "one", self.CALLS[:3])
+        calls = [*self.CALLS[:3], ("email_search_emails", {"query": "budget"}), self.CALLS[3]]
+        self.assertEqual(self.play(cache, "two", calls), self.play(None, "two", calls))
+
+    def test_repeated_calls_do_not_run_again(self):
+        cache = {}
+        with mock.patch.object(office_server.Task, "execute",
+                               side_effect=office_server.Task.execute) as execute:
+            self.play(cache, "one")
+            first = execute.call_count
+            self.play(cache, "two")
+        self.assertGreater(first, 0)
+        self.assertEqual(execute.call_count, first)
 
 
 if __name__ == "__main__":

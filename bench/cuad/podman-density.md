@@ -34,3 +34,28 @@ uv run scripts/density.py results/density-tarvik-1-* results/density-tarvik-200-
 - **With OpenShell,** use `run-density-openshell.sh`. It needs a gateway with the Podman driver and
   `log_driver = "k8s-file"` under `[containers]` in `~/.config/containers/containers.conf`. With
   journald, log lines are lost.
+
+## Office tasks
+
+The same scripts can run the office tasks of [WorkBench](../workbench/README.md). The mock model
+then repeats what a real model did, and the agents also need the office server. Prepare
+`bench/workbench` with `scripts/fetch.sh` and `uv run scripts/tasks.py`, and copy `bench/` to both
+servers. On the second server, in `bench/workbench`:
+
+```bash
+podman build -t localhost/office-server -f Containerfile .
+mkdir -p calls && chmod 777 calls
+podman run -d --rm --name office -p 8090:8090 -v ./calls:/calls:z localhost/office-server \
+  python3 scripts/office_server.py --logs /calls --cache
+python3 scripts/mock_office.py
+```
+
+On the first server, in `bench/cuad`:
+
+```bash
+export WORK=office OFFICE_URL=http://MOCK_SERVER:8090/mcp LLM_BASE_URL=http://MOCK_SERVER:8080/v1
+scripts/run-density.sh tarvik 1
+```
+
+The results are in `bench/workbench/results/`. `density.py` works as for contracts. Then compare
+the calls on the second server with the recording: `python3 scripts/replay.py check calls`.

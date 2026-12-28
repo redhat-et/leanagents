@@ -10,7 +10,10 @@ after another. The server writes every call to LOGS/RUN/TASK.jsonl for grade.py.
 
 It has no login. Use it only in a test network.
 
-Usage: uv run scripts/office_server.py [--port 8090] [--logs results/calls]
+With --cache, it remembers its answers. In a density test, all agents repeat the same calls,
+and the server should not become the limit.
+
+Usage: uv run scripts/office_server.py [--port 8090] [--logs results/calls] [--cache]
 """
 
 import argparse
@@ -23,7 +26,7 @@ import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from workbench import actions, all_tools, state
+from workbench import actions, all_tools, evaluation, state
 
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26")
 ADDRESS = re.compile(r"/mcp/([A-Za-z0-9_-]+)/([A-Za-z0-9_-]+)")
@@ -46,14 +49,18 @@ def describe(tool) -> dict:
 
 TOOLS = {t.name.replace(".", "_"): t for t in all_tools}
 TOOL_LIST = [describe(t) for t in all_tools]
+CHANGE_TOOLS = {t.name for t in evaluation.tools_with_side_effects}
 
 
 class Task:
     """The data and the log of one task."""
 
-    def __init__(self, log: Path) -> None:
+    def __init__(self, log: Path, cache: dict | None = None) -> None:
         self.lock = threading.Lock()
-        self.data = state._pristine_state().copy()
+        self.cache = cache
+        self.data = None  # a copy of the data, made for the first call that needs it
+        self.changes: list[tuple] = []  # all calls that change data
+        self.applied = 0  # the number of changes that self.data already has
         self.log = log
         log.parent.mkdir(parents=True, exist_ok=True)
         log.touch()
@@ -66,12 +73,36 @@ class Task:
         # WorkBench's own agent also turns every argument into a string.
         given = {k: str(v) for k, v in arguments.items() if v is not None}
         with self.lock:
-            state._local.tool_state = self.data
-            try:
-                text, ok = str(tool(**given)), True
-            except Exception as err:  # noqa: BLE001 - the agent sees it and can try again
-                text, ok = f"{type(err).__name__}: {err}", False
-            return self.record(tool.name, given, text, ok)
+            # The answer depends only on the call and on the changes before it.
+            call = (name, tuple(sorted(given.items())))
+            key = (tuple(self.changes), call)
+            result = self.cache.get(key) if self.cache is not None else None
+            if tool.name in CHANGE_TOOLS:
+                self.changes.append(call)
+            if result is None:
+                result = self.run(call)
+                if self.cache is not None:
+                    self.cache[key] = result
+            return self.record(tool.name, given, *result)
+
+    def run(self, call: tuple) -> tuple[str, bool]:
+        """Bring the data up to date, and run a tool on it."""
+        if self.data is None:
+            self.data = state._pristine_state().copy()
+        state._local.tool_state = self.data
+        # If the last change is this call itself, it runs below.
+        before = len(self.changes) - (TOOLS[call[0]].name in CHANGE_TOOLS)
+        for change in self.changes[self.applied:before]:
+            self.execute(change)
+        self.applied = len(self.changes)
+        return self.execute(call)
+
+    @staticmethod
+    def execute(call: tuple) -> tuple[str, bool]:
+        try:
+            return str(TOOLS[call[0]](**dict(call[1]))), True
+        except Exception as err:  # noqa: BLE001 - the agent sees it and can try again
+            return f"{type(err).__name__}: {err}", False
 
     def record(self, name: str, arguments: dict, text: str, ok: bool) -> tuple[str, bool]:
         call = actions.convert_intermediate_step_to_function_call(name, arguments)
@@ -83,15 +114,16 @@ class Task:
 class Office:
     """All open tasks. An agent works on one task at a time, so its last one is enough."""
 
-    def __init__(self, logs: Path) -> None:
+    def __init__(self, logs: Path, cache: bool = False) -> None:
         self.logs, self.lock = logs, threading.Lock()
+        self.cache: dict | None = {} if cache else None
         self.open: dict[str, tuple[str, Task]] = {}
 
     def task(self, run: str, name: str) -> Task:
         with self.lock:
             current = self.open.get(run)
             if current is None or current[0] != name:
-                current = (name, Task(self.logs / run / f"{name}.jsonl"))
+                current = (name, Task(self.logs / run / f"{name}.jsonl", self.cache))
                 self.open[run] = current
             return current[1]
 
@@ -166,8 +198,8 @@ class Server(ThreadingHTTPServer):
     request_queue_size = 512
 
 
-def make_server(port: int, logs: Path, host: str = "") -> Server:
-    handler = type("OfficeHandler", (Handler,), {"office": Office(logs)})
+def make_server(port: int, logs: Path, host: str = "", cache: bool = False) -> Server:
+    handler = type("OfficeHandler", (Handler,), {"office": Office(logs, cache)})
     return Server((host, port), handler)
 
 
@@ -175,10 +207,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--port", type=int, default=8090)
     parser.add_argument("--logs", type=Path, default=Path("results/calls"))
+    parser.add_argument("--cache", action="store_true", help="remember all answers")
     args = parser.parse_args()
     # As process 1 in a container, Python ignores SIGTERM without a handler.
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
-    make_server(args.port, args.logs).serve_forever()
+    make_server(args.port, args.logs, cache=args.cache).serve_forever()
 
 
 if __name__ == "__main__":

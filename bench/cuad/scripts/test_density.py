@@ -1,6 +1,9 @@
 """Tests for density.py. Usage: uv run scripts/test_density.py"""
 
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
 import density
 
@@ -35,6 +38,10 @@ class SlowdownTest(unittest.TestCase):
         # Contract 00 of the first agent began before the window.
         self.assertEqual(density.slowdowns([pod(0, 10), pod(5, 10)], base, (5, 40)),
                          [0.5, 1.0, 1.0, 1.0, 0.5, 1.0])
+
+    def test_a_task_that_the_baseline_does_not_have_is_named(self):
+        with self.assertRaisesRegex(SystemExit, "02, 03"):
+            density.slowdowns([pod(0, 10)], {"00": 10.0, "01": 10.0}, (0, 40))
 
 
 class ExpectedTest(unittest.TestCase):
@@ -90,6 +97,17 @@ class VerdictTest(unittest.TestCase):
 
     def test_no_host_samples_is_a_failure(self):
         self.assertEqual(len(self.check([pod(0, 10)], [])[1]), 1)
+
+
+class OfficeTest(unittest.TestCase):
+    """Office tasks leave no answer file, so the exit code of the agent counts."""
+
+    def test_a_failed_and_a_missing_task_are_found(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run = Path(tmp)
+            (run / "run.json").write_text(json.dumps({"agents": 1, "contracts": 3, "work": "office"}))
+            (run / "0.log").write_text("@task,a,0,5,1000,0,0\n@task,b,5,9,1000,1,0\n@done,2\n")
+            self.assertEqual(density.read_run(run)[1], 2)
 
 
 if __name__ == "__main__":

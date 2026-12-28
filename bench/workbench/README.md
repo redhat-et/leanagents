@@ -21,6 +21,9 @@ download it at a fixed commit and don't copy it into this repository.
 | `scripts/run-local.sh` | One agent with Podman, with its own office server |
 | `scripts/run-agent.sh` | Runs in the container: gives out tasks and measures |
 | `scripts/grade.py` | Grades the results and prints the summary table |
+| `replay.json` | The tool calls of two real runs, for the density test |
+| `scripts/replay.py` | Writes `replay.json`, and checks the calls of a density test |
+| `scripts/mock_office.py` | A mock model that repeats these calls |
 | `scripts/test_*.py` | Tests for the scripts |
 
 ## Run it
@@ -81,9 +84,16 @@ In Code Mode, the model writes a small program that calls the tools.
 - We don't compare our scores with the published ones: the prompt and the agents differ, and
   we use a tenth of the tasks.
 
+## Density test
+
+Many agents on one server, with a mock model that repeats real runs. See
+[podman-density.md](../cuad/podman-density.md#office-tasks) and the
+[plan](../../docs/office-density-plan.md).
+
 ## Tests
 
 ```bash
 uv run scripts/test_office_server.py
 uv run scripts/test_grade.py
+uv run scripts/test_replay.py
 ```

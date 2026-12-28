@@ -106,32 +106,36 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self) -> None:
         raw = self.rfile.read(int(self.headers["Content-Length"]))
         request = json.loads(raw)
-        text, call = decide(request, random.random() < self.spike_rate)
-        output = text or json.dumps(call[1])
+        text, calls = self.choose(request)
+        output = text or "".join(json.dumps(arguments) for _, arguments in calls)
         tokens = max(1, len(output) // 4)
         usage = {"prompt_tokens": len(raw) // 4, "completion_tokens": tokens,
                  "total_tokens": len(raw) // 4 + tokens}
         print(json.dumps({
             "agent": self.headers.get("User-Agent", "")[:40], "prompt_tokens": len(raw) // 4,
             "tools": len(request.get("tools") or []), "messages": len(request["messages"]),
-            "step": call[0] if call else "text",
+            "step": calls[0][0] if calls else "text",
         }), flush=True)
 
         time.sleep(self.delay + (tokens / self.rate if self.rate else 0))
-        self.answer(request, text, call, usage)
+        self.answer(request, text, calls, usage)
 
-    def answer(self, request: dict, text: str | None, call: tuple[str, dict] | None,
-               usage: dict) -> None:
-        """Send a text or a tool call, as a stream if the agent asks for one."""
+    def choose(self, request: dict) -> tuple[str | None, list]:
+        """Return a text, or tool calls with their arguments."""
+        text, call = decide(request, random.random() < self.spike_rate)
+        return text, [call] if call else []
+
+    def answer(self, request: dict, text: str | None, calls: list, usage: dict) -> None:
+        """Send a text or tool calls, as a stream if the agent asks for one."""
         message: dict = {"role": "assistant"}
-        if call:
+        if calls:
             message["tool_calls"] = [{
-                "index": 0, "id": f"call_{uuid.uuid4().hex[:12]}", "type": "function",
-                "function": {"name": call[0], "arguments": json.dumps(call[1])},
-            }]
+                "index": number, "id": f"call_{uuid.uuid4().hex[:12]}", "type": "function",
+                "function": {"name": name, "arguments": json.dumps(arguments)},
+            } for number, (name, arguments) in enumerate(calls)]
         else:
             message["content"] = text
-        finish = "tool_calls" if call else "stop"
+        finish = "tool_calls" if calls else "stop"
         base = {"id": "mock", "created": int(time.time()), "model": request.get("model", "")}
 
         if not request.get("stream"):

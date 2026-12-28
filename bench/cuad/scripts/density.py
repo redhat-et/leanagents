@@ -2,6 +2,9 @@
 
 Usage: python3 density.py [--spikes RUN SHARE] results/<run with one agent> results/<run> [...]
 
+Works for contracts and for the office tasks of ../workbench (WORK=office). For office tasks,
+also compare the calls that the office server logged, with replay.py check.
+
 For runs with forced memory spikes, RUN is one agent alone with a spike in every
 contract, and SHARE is the part of contracts with a spike, for example 0.125.
 
@@ -31,8 +34,11 @@ def window(pods: list[dict]) -> tuple[float, float] | None:
 
 def slowdowns(pods: list[dict], alone: dict[str, float], period: tuple[float, float]) -> list[float]:
     """Compare each contract inside the period with the same contract alone."""
-    return [(t["end"] - t["start"]) / alone[t["id"]] for p in pods for t in p["tasks"]
-            if period[0] <= t["start"] and t["end"] <= period[1]]
+    tasks = [t for p in pods for t in p["tasks"]
+             if period[0] <= t["start"] and t["end"] <= period[1]]
+    if missing := sorted({t["id"] for t in tasks} - alone.keys()):
+        sys.exit(f"the run with one agent doesn't have these tasks: {', '.join(missing)}")
+    return [(t["end"] - t["start"]) / alone[t["id"]] for t in tasks]
 
 
 def expected(alone: dict[str, float], spiked: dict[str, float], share: float) -> tuple[float, float]:
@@ -98,7 +104,11 @@ def read_run(run: Path) -> tuple[list[dict], int]:
     expected = json.loads((run / "run.json").read_text())
     if len(pods) != expected["agents"]:
         sys.exit(f"{run}: {len(pods)} logs for {expected['agents']} agents")
-    valid = sum(check_answer(doc, raw)[0] is None for p in pods for doc, raw in p["files"].items())
+    if expected.get("work") == "office":
+        valid = sum(t["code"] == 0 for p in pods for t in p["tasks"])
+    else:
+        valid = sum(check_answer(doc, raw)[0] is None
+                    for p in pods for doc, raw in p["files"].items())
     return pods, expected["agents"] * expected["contracts"] - valid
 
 

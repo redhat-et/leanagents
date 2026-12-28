@@ -95,8 +95,16 @@ sampler_pid=$!
 trap 'kill $sampler_pid 2>/dev/null' EXIT
 sleep 5 # baseline before the first task
 
+# In a density test, each agent starts with another task.
+set -- "$WORKSPACE"/tasks/*.txt
+shift_by=$((${JOB_COMPLETION_INDEX:-0} % $#))
+while [ "$shift_by" -gt 0 ]; do
+  first=$1 && shift && set -- "$@" "$first"
+  shift_by=$((shift_by - 1))
+done
+
 done_count=0
-for file in "$WORKSPACE"/tasks/*.txt; do
+for file; do
   id=${file##*/}
   id=${id%.txt}
   export MCP_URL="$OFFICE_URL/$id"

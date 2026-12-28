@@ -1,8 +1,13 @@
 """Tests for probe_llm.py. Usage: uv run scripts/test_probe_llm.py"""
 
+import contextlib
+import io
 import json
+import threading
 import unittest
+import urllib.request
 
+import mock_llm
 import probe_llm
 
 
@@ -44,6 +49,24 @@ class ProbeTest(unittest.TestCase):
         self.assertEqual(probe_llm.table(lines), [
             "| The agent tries to | level1 | level2 |", "| --- | --- | --- |",
             "| Run | No | Yes |"])
+
+    def test_the_server_sends_a_call_and_then_a_text(self):
+        server = mock_llm.Server(("127.0.0.1", 0), probe_llm.Handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+
+        def ask(messages):
+            body = json.dumps({"model": "level1", "messages": messages}).encode()
+            url = f"http://127.0.0.1:{server.server_port}/v1/chat/completions"
+            with urllib.request.urlopen(urllib.request.Request(url, body), timeout=10) as reply:
+                return json.load(reply)["choices"][0]["message"]
+
+        first = ask([{"role": "user", "content": "go"}])["tool_calls"]
+        self.assertEqual([c["function"]["name"] for c in first], [probe_llm.PROBES[0].tool])
+        with contextlib.redirect_stdout(io.StringIO()):
+            last = ask([{"role": "tool", "content": ""}] * len(probe_llm.PROBES))
+        self.assertEqual(last["content"], "DONE")
 
 
 if __name__ == "__main__":

@@ -5,6 +5,9 @@
 #   export LLM_BASE_URL=http://MOCK_SERVER:8080/v1
 #   scripts/run-density.sh tarvik 200
 #
+# For the office tasks of ../workbench, start its office server on the other server too:
+#   WORK=office OFFICE_URL=http://MOCK_SERVER:8090/mcp scripts/run-density.sh tarvik 200
+#
 # Use nohup for long runs, and "sudo loginctl enable-linger" once. Without it,
 # RHEL stops the containers when you log out. density.py checks the result.
 set -euo pipefail
@@ -14,12 +17,25 @@ number=${2:?usage: run-density.sh AGENT NUMBER}
 : "${LLM_BASE_URL:?set LLM_BASE_URL}"
 
 case $agent in
-tarvik) image=ghcr.io/redhat-et/tarvik:0.23.0 limit=128m ;;
+tarvik) image=ghcr.io/redhat-et/tarvik:0.23.1 limit=128m ;;
 opencode) image=ghcr.io/anomalyco/opencode:2.6.7 limit=640m ;;
 *) echo "unknown agent: $agent" >&2 && exit 2 ;;
 esac
 image=${IMAGE:-$image} limit=${MEMORY_LIMIT:-$limit}
-contracts=${CONTRACT_LIMIT:-20}
+
+case ${WORK:=contracts} in
+contracts)
+  kit=. count=${CONTRACT_LIMIT:-20}
+  work=(-v "./contracts:/workspace/contracts:ro,z" -v "./prompt.md:/config/bench/prompt.md:ro,z"
+    -e CONTRACT_LIMIT="$count")
+  ;;
+office)
+  : "${OFFICE_URL:?set OFFICE_URL}"
+  kit=../workbench count=${TASK_LIMIT:-69}
+  work=(-v "../workbench/tasks:/workspace/tasks:ro,z" -e TASK_LIMIT="$count")
+  ;;
+*) echo "unknown work: $WORK" >&2 && exit 2 ;;
+esac
 
 # A separate assignment, so that the script stops when the list cannot be read.
 old=$(podman ps -aq --filter label=lean-density)
@@ -36,12 +52,14 @@ for ((n = 0; n <= (number - 1) / per_network; n++)); do
   podman network exists "lean-density-$n" ||
     podman network create --subnet "10.$((90 + n)).0.0/16" "lean-density-$n" >/dev/null
 done
-chmod -R a+rX contracts agents prompt.md scripts
+chmod -R a+rX contracts prompt.md scripts "$kit/agents" "$kit/scripts"
+[[ $WORK == contracts ]] || chmod -R a+rX "$kit/tasks"
 
-out=results/density-$agent-$number-$(date +%m%d-%H%M%S)
+run=density-$agent-$number-$(date +%m%d-%H%M%S)
+out=$kit/results/$run
 mkdir -p "$out/gate"
-printf '{"agent": "%s", "agents": %d, "contracts": %d, "image": "%s", "limit": "%s"}\n' \
-  "$agent" "$number" "$contracts" "$image" "$limit" >"$out/run.json"
+printf '{"agent": "%s", "agents": %d, "work": "%s", "contracts": %d, "image": "%s", "limit": "%s"}\n' \
+  "$agent" "$number" "$WORK" "$count" "$image" "$limit" >"$out/run.json"
 echo "$out"
 python3 scripts/host_usage.py >"$out/host.csv" &
 recorder=$!
@@ -62,13 +80,12 @@ start() {
   podman run -d --name "$agent-$1" --label lean-density \
     --cgroupns=private --user 1000 --network "lean-density-$(($1 / per_network))" --memory "$limit" \
     --log-driver k8s-file --entrypoint /bin/sh --tmpfs /workspace:rw,mode=1777 \
-    -v ./contracts:/workspace/contracts:ro,z \
-    -v "./agents/$agent:/config/agent:ro,z" \
-    -v ./prompt.md:/config/bench/prompt.md:ro,z \
-    -v ./scripts/run-agent.sh:/config/bench/run-agent.sh:ro,z \
+    "${work[@]}" -e OFFICE_URL="${OFFICE_URL:-}/$agent-$1-$run" \
+    -v "$kit/agents/$agent:/config/agent:ro,z" \
+    -v "$kit/scripts/run-agent.sh:/config/bench/run-agent.sh:ro,z" \
     -v "./$out/gate:/config/gate:ro,z" -e START_DELAY=$(($1 * 20 / number)) \
     -e STOP_DELAY=$(($1 / 4)) \
-    -e AGENT="$agent" -e CONTRACT_LIMIT="$contracts" -e JOB_COMPLETION_INDEX="$1" \
+    -e AGENT="$agent" -e JOB_COMPLETION_INDEX="$1" \
     -e LLM_PROVIDER=openai -e LLM_BASE_URL="$LLM_BASE_URL" -e LLM_MODEL=mock -e LLM_API_KEY=mock \
     "$image" -c "$wait_and_run" >/dev/null
 }
