@@ -3,7 +3,8 @@
 **On this server, 18 agents with OpenCode or 900 with Tarvik worked at the same time, with room
 for memory spikes. With each agent in an OpenShell sandbox, it was 18 or 270.** These numbers use
 a mock model, which hides part of the CPU use. For a real model, we calculate 12 or 265 agents,
-and 11 or 123 with OpenShell.
+and 11 or 123 with OpenShell. The work is reading contracts. For office work, see the
+[later test](2026-12-28-office-density.md).
 
 The server is an AWS m7i.xlarge with 4 vCPU and 16 GiB, like one worker of our
 [OpenShift cluster](2026-12-26-openshift-openshell.md). It runs RHEL 10.3 and rootless Podman
