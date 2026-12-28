@@ -17,6 +17,7 @@ and request that. We compare runtimes, not models.
 | `docs/cuad-benchmark-plan.md` | The plan, fairness rules and phases. Read it first. |
 | `docs/openshell-plan.md` | The plan for the OpenShell measurement, done |
 | `docs/podman-density-plan.md` | The plan for the density test on one server, done |
+| `docs/office-density-plan.md` | The plan for the density test with office work |
 | `docs/results/` | One file per finished set of runs |
 | `bench/cuad/` | The benchmark kit; its `README.md` has all commands |
 | `bench/workbench/` | The second use case: office work through an API (MCP) |

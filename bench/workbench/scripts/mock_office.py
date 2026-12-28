@@ -4,7 +4,7 @@ It finds the task in the prompt, and the step in the number of earlier answers. 
 gets the tool calls of its own recorded run, see replay.py. The agents send these calls to
 a real office server.
 
-Usage: python3 scripts/mock_office.py [--port 8080] [--delay 1.7] [--rate 350]
+Usage: python3 scripts/mock_office.py [--port 8080] [--delay 1.2] [--rate 350]
 """
 
 import argparse
@@ -58,7 +58,7 @@ def make_server(port: int, recording: dict, delay: float, rate: float) -> mock_l
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--port", type=int, default=8080)
-    parser.add_argument("--delay", type=float, default=1.7, help="seconds before each answer")
+    parser.add_argument("--delay", type=float, default=1.2, help="seconds before each answer")
     parser.add_argument("--rate", type=float, default=350.0, help="output tokens per second")
     args = parser.parse_args()
     # As process 1 in a container, Python ignores SIGTERM without a handler.
