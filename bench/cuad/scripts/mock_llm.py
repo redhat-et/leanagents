@@ -15,6 +15,7 @@ import json
 import random
 import re
 import signal
+import ssl
 import sys
 import time
 import uuid
@@ -167,6 +168,13 @@ class Server(ThreadingHTTPServer):
     daemon_threads = True
     request_queue_size = 512
 
+    def use_https(self, cert: str, key: str) -> None:
+        context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        context.load_cert_chain(cert, key)
+        # Without this, one slow client would block all others: only one thread accepts them.
+        self.socket = context.wrap_socket(self.socket, server_side=True,
+                                          do_handshake_on_connect=False)
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -175,11 +183,15 @@ def main() -> None:
     parser.add_argument("--rate", type=float, default=50.0, help="output tokens per second")
     parser.add_argument("--spike-rate", type=float, default=0.0,
                         help="share of contracts with a memory spike, from 0 to 1")
+    parser.add_argument("--https", nargs=2, metavar=("CERT", "KEY"), help="files for HTTPS")
     args = parser.parse_args()
     Handler.delay, Handler.rate, Handler.spike_rate = args.delay, args.rate, args.spike_rate
     # As process 1 in a container, Python ignores SIGTERM without a handler.
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
-    Server(("", args.port), Handler).serve_forever()
+    server = Server(("", args.port), Handler)
+    if args.https:
+        server.use_https(*args.https)
+    server.serve_forever()
 
 
 if __name__ == "__main__":

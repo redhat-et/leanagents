@@ -60,11 +60,15 @@ def main() -> None:
     parser.add_argument("--port", type=int, default=8080)
     parser.add_argument("--delay", type=float, default=1.2, help="seconds before each answer")
     parser.add_argument("--rate", type=float, default=350.0, help="output tokens per second")
+    parser.add_argument("--https", nargs=2, metavar=("CERT", "KEY"), help="files for HTTPS")
     args = parser.parse_args()
     # As process 1 in a container, Python ignores SIGTERM without a handler.
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     recording = json.loads(replay.FILE.read_text())
-    make_server(args.port, recording, args.delay, args.rate).serve_forever()
+    server = make_server(args.port, recording, args.delay, args.rate)
+    if args.https:
+        server.use_https(*args.https)
+    server.serve_forever()
 
 
 if __name__ == "__main__":

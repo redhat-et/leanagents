@@ -8,6 +8,14 @@
 # For the office tasks of ../workbench, start its office server on the other server too:
 #   WORK=office OFFICE_URL=http://MOCK_SERVER:8090/mcp scripts/run-density.sh tarvik 200
 #
+# For a real model, set MODEL to its name, LLM_BASE_URL to its address and LLM_API_KEY to its
+# key. Podman saves the key with each container until the container is removed.
+#
+# For a mock model with HTTPS, set CA_DIR to a full path with two files: ca.pem is its CA, and
+# bundle.pem is the list of CAs from the Tarvik image together with ca.pem. Tarvik must read a
+# list of the normal size, because that needs CPU time in each new process. OpenCode has its
+# own list and gets only the additional CA.
+#
 # Use nohup for long runs, and "sudo loginctl enable-linger" once. Without it,
 # RHEL stops the containers when you log out. density.py checks the result.
 set -euo pipefail
@@ -15,6 +23,12 @@ cd "$(dirname "$0")/.."
 agent=${1:?usage: run-density.sh AGENT NUMBER}
 number=${2:?usage: run-density.sh AGENT NUMBER}
 : "${LLM_BASE_URL:?set LLM_BASE_URL}"
+
+# Only MODEL selects a real model, so that a key in the environment is never used by accident.
+MODEL=${MODEL:-mock}
+[[ $MODEL == mock ]] && LLM_API_KEY=mock
+: "${LLM_API_KEY:?set LLM_API_KEY for a real model}"
+export LLM_API_KEY
 
 case $agent in
 tarvik) image=ghcr.io/redhat-et/tarvik:0.23.1 limit=128m ;;
@@ -36,6 +50,14 @@ office)
   ;;
 *) echo "unknown work: $WORK" >&2 && exit 2 ;;
 esac
+
+if [[ -n ${CA_DIR:-} ]]; then
+  work+=(-v "$CA_DIR:/config/ca:ro,z")
+  case $agent in
+  tarvik) work+=(-e SSL_CERT_FILE=/config/ca/bundle.pem) ;;
+  opencode) work+=(-e NODE_EXTRA_CA_CERTS=/config/ca/ca.pem) ;;
+  esac
+fi
 
 # A separate assignment, so that the script stops when the list cannot be read.
 old=$(podman ps -aq --filter label=lean-density)
@@ -86,7 +108,7 @@ start() {
     -v "./$out/gate:/config/gate:ro,z" -e START_DELAY=$(($1 * 20 / number)) \
     -e STOP_DELAY=$(($1 / 4)) \
     -e AGENT="$agent" -e JOB_COMPLETION_INDEX="$1" \
-    -e LLM_PROVIDER=openai -e LLM_BASE_URL="$LLM_BASE_URL" -e LLM_MODEL=mock -e LLM_API_KEY=mock \
+    -e LLM_PROVIDER=openai -e LLM_BASE_URL="$LLM_BASE_URL" -e LLM_MODEL="$MODEL" -e LLM_API_KEY \
     "$image" -c "$wait_and_run" >/dev/null
 }
 for ((i = 0; i < number; i++)); do

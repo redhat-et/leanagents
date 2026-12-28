@@ -2,7 +2,12 @@
 
 import json
 import re
+import ssl
+import subprocess
+import tempfile
+import threading
 import unittest
+import urllib.request
 from pathlib import Path
 
 import mock_llm
@@ -32,6 +37,23 @@ def play(tools, spike, result="the contract"):
                 {"function": {"name": call[0], "arguments": json.dumps(call[1])}}]},
             {"role": "tool", "content": result}]
     raise AssertionError("the conversation did not end")
+
+
+class Https(unittest.TestCase):
+    def test_it_answers_over_https(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cert, key = f"{tmp}/cert.pem", f"{tmp}/key.pem"
+            subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "1",
+                            "-subj", "/CN=mock", "-addext", "subjectAltName=IP:127.0.0.1",
+                            "-keyout", key, "-out", cert], check=True, capture_output=True)
+            server = mock_llm.Server(("127.0.0.1", 0), mock_llm.Handler)
+            server.use_https(cert, key)
+            threading.Thread(target=server.serve_forever, daemon=True).start()
+            self.addCleanup(server.server_close)
+            self.addCleanup(server.shutdown)
+            with urllib.request.urlopen(f"https://127.0.0.1:{server.server_port}/v1/models", timeout=5,
+                                        context=ssl.create_default_context(cafile=cert)) as answer:
+                self.assertEqual(json.load(answer)["object"], "list")
 
 
 class Spike(unittest.TestCase):
