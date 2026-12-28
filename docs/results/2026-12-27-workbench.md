@@ -37,7 +37,8 @@ Each cell shows the three runs, or the highest value for the peak.
 | First request | 27 KB | 26 KB | 53 KB |
 
 - **The quality is similar.** The differences are too small to call one agent better, and both
-  mostly fail in the same tasks.
+  mostly fail in the same tasks. [Later runs on a
+  server](2026-12-28-office-density.md#quality-with-a-real-model) gave the same picture.
 - **"Harmful" is a strict word here.** It means that the final data is wrong and something
   changed. An additional polite email to a colleague counts.
 - **Tarvik's requests are not smaller here.** With contracts, OpenCode's first request was

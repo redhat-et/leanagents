@@ -75,7 +75,7 @@ With HTTPS:
 ## The numbers for a real model
 
 We also ran both agents with a real model on this server: 7 OpenCode and 10 Tarvik agents. All
-1,173 tasks ended without an error. We didn't check whether their results are right.
+1,173 tasks ended without an error, and [about nine of ten results are right](#quality-with-a-real-model).
 
 As with contracts, we give both agents the same CPU: the highest use at which OpenCode still
 passes twice. That is 56% of 4 vCPU, or about 2,240m.
@@ -111,6 +111,28 @@ passes twice. That is 56% of 4 vCPU, or about 2,240m.
 - **A mock model must use the same protocol as the real one.** For a lean agent, a cost that looks
   small can be half of all its work.
 
+## Quality with a real model
+
+We graded the runs with a real model in the same way as the [earlier runs](2026-12-27-workbench.md).
+A task is correct only if the final data is exactly right.
+
+| | Tarvik | OpenCode |
+| --- | --- | --- |
+| Agents, with 69 tasks each | 10 | 7 |
+| **Correct** | **92.8%** of 690 | **90.9%** of 483 |
+| Correct per agent, lowest and highest | 62 to 67 | 61 to 66 |
+| Harmful: a wrong result, and data changed | 4.8% | 7.9% |
+| Two agents of the same kind have the same outcome | 93.6% | 93.4% |
+
+- **We saw no loss of quality with Tarvik.** In the earlier runs, OpenCode was slightly ahead, and
+  here Tarvik is. The differences are too small to call one agent better.
+- **Tarvik and OpenCode have the same outcome in 91.4% of the tasks,** slightly less than two agents
+  of the same kind. OpenCode never solved two tasks that Tarvik solved in 8 and 4 of 10 attempts.
+- **Both agents make mistakes that change data.** So changes to real records need a check or an
+  approval.
+- **This is one model and 69 tasks.** The runs with the mock model say nothing about quality,
+  because they repeat recorded steps.
+
 ## Predictions
 
 We wrote them down before the runs.
@@ -129,5 +151,4 @@ We wrote them down before the runs.
   [test with databases](2026-12-27-bird.md).
 - **Sandboxes:** we didn't repeat this test with OpenShell.
 - **Memory spikes:** Tarvik has no shell in this use case, so we didn't force any.
-- **Speed or quality:** the mock model answers equally fast for both agents and repeats fixed
-  steps.
+- **Speed:** the mock model answers equally fast for both agents and repeats fixed steps.
