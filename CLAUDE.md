@@ -17,7 +17,7 @@ and request that. We compare runtimes, not models.
 | `docs/cuad-benchmark-plan.md` | The plan, fairness rules and phases. Read it first. |
 | `docs/openshell-plan.md` | The plan for the OpenShell measurement, done |
 | `docs/podman-density-plan.md` | The plan for the density test on one server, done |
-| `docs/office-density-plan.md` | The plan for the density test with office work |
+| `docs/office-density-plan.md` | The plan for the density test with office work, done |
 | `docs/results/` | One file per finished set of runs |
 | `bench/cuad/` | The benchmark kit; its `README.md` has all commands |
 | `bench/workbench/` | The second use case: office work through an API (MCP) |
@@ -25,7 +25,7 @@ and request that. We compare runtimes, not models.
 | `bench/*/results/` | Raw output, not in Git |
 | `patches/` | Tarvik patches, already merged as PRs 151, 152 and 153 |
 
-## Status on 2026-12-27
+## Status on 2026-12-28
 
 - The homelab runs and the OpenShift runs are done. Results are in
   `docs/results/`.
@@ -40,8 +40,11 @@ and request that. We compare runtimes, not models.
   with OpenShell. Always say which of these numbers you use. See
   `docs/results/2026-12-27-podman-density.md`.
 - Office work through an API (WorkBench), single agents on a Mac: Tarvik needs the same CPU and
-  memory as with contracts, OpenCode 31% more CPU. So the numbers for one server with a real
-  model are valid only for work like contracts. See `docs/results/2026-12-27-workbench.md`.
+  memory as with contracts, OpenCode 31% more CPU. See
+  `docs/results/2026-12-27-workbench.md`.
+- Office work on one server with Podman: 7 OpenCode or 500 Tarvik agents with a mock model that
+  repeats real runs, and 7 or 300 for a real model. So 12 or 265 are valid only for work like
+  contracts. See `docs/results/2026-12-28-office-density.md`.
 - Questions about databases through a shell (BIRD), single agents on a Mac: same memory as with
   contracts, but about 60% more CPU for Tarvik and 26% more for OpenCode, without one very slow
   query per OpenCode run. See `docs/results/2026-12-27-bird.md`.
@@ -52,8 +55,8 @@ and request that. We compare runtimes, not models.
 
 ## Next steps
 
-1. Repeat the density test on one server with office work.
-2. Decide whether the density test also needs the questions about databases.
+1. Decide whether the density test also needs the questions about databases.
+2. Confirm the numbers for one server with a real model.
 
 For OpenShell runs, use the public images `quay.io/panni/clerk-tarvik:0.23.0` and
 `quay.io/panni/clerk-opencode:2.6.7`. Build them again when the prompt, the contracts or

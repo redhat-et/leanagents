@@ -1,6 +1,7 @@
 # Plan: how many agents fit on one server with office work
 
-**Status:** written on 2026-12-27, before the first density run with office work.
+**Status:** done. Written on 2026-12-27, before the first density run with office work. See the
+[results](results/2026-12-28-office-density.md).
 
 ## The question
 
