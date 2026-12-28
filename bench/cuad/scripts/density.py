@@ -34,8 +34,11 @@ def window(pods: list[dict]) -> tuple[float, float] | None:
 
 def slowdowns(pods: list[dict], alone: dict[str, float], period: tuple[float, float]) -> list[float]:
     """Compare each contract inside the period with the same contract alone."""
-    return [(t["end"] - t["start"]) / alone[t["id"]] for p in pods for t in p["tasks"]
-            if period[0] <= t["start"] and t["end"] <= period[1]]
+    tasks = [t for p in pods for t in p["tasks"]
+             if period[0] <= t["start"] and t["end"] <= period[1]]
+    if missing := sorted({t["id"] for t in tasks} - alone.keys()):
+        sys.exit(f"the run with one agent doesn't have these tasks: {', '.join(missing)}")
+    return [(t["end"] - t["start"]) / alone[t["id"]] for t in tasks]
 
 
 def expected(alone: dict[str, float], spiked: dict[str, float], share: float) -> tuple[float, float]:

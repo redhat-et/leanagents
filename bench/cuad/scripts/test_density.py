@@ -39,6 +39,10 @@ class SlowdownTest(unittest.TestCase):
         self.assertEqual(density.slowdowns([pod(0, 10), pod(5, 10)], base, (5, 40)),
                          [0.5, 1.0, 1.0, 1.0, 0.5, 1.0])
 
+    def test_a_task_that_the_baseline_does_not_have_is_named(self):
+        with self.assertRaisesRegex(SystemExit, "02, 03"):
+            density.slowdowns([pod(0, 10)], {"00": 10.0, "01": 10.0}, (0, 40))
+
 
 class ExpectedTest(unittest.TestCase):
     """With spikes, a run is compared with the same mix of contracts on an empty server."""

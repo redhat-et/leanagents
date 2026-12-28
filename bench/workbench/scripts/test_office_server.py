@@ -11,6 +11,7 @@ import unittest
 import urllib.error
 import urllib.request
 from pathlib import Path
+from unittest import mock
 
 import office_server
 
@@ -146,10 +147,13 @@ class CacheTest(unittest.TestCase):
 
     def test_repeated_calls_do_not_run_again(self):
         cache = {}
-        self.play(cache, "one")
-        size = len(cache)
-        self.play(cache, "two")
-        self.assertEqual(len(cache), size)
+        with mock.patch.object(office_server.Task, "execute",
+                               side_effect=office_server.Task.execute) as execute:
+            self.play(cache, "one")
+            first = execute.call_count
+            self.play(cache, "two")
+        self.assertGreater(first, 0)
+        self.assertEqual(execute.call_count, first)
 
 
 if __name__ == "__main__":

@@ -106,7 +106,7 @@ class Handler(mock_llm.Handler):
             print(json.dumps({"level": request["model"], "possible": verdicts(messages),
                               "details": details}), flush=True)
         usage = {"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2}
-        self.answer(request, None if call else "DONE", call, usage)
+        self.answer(request, None if call else "DONE", [call] if call else [], usage)
 
 
 def main() -> None:
