@@ -1,0 +1,6865 @@
+{
+ "tasks": {
+  "analytics-000": "Can you make a bar chart of total visits since November 21?",
+  "analytics-010": "please plot the distribution of the total visits metric on October 10",
+  "analytics-020": "Please plot for me the distribution of engaged users and total visits between November 5 and November 21",
+  "analytics-030": "was total visits less than 3 at any time since September 13? If so, please plot it as a line chart",
+  "analytics-040": "Make bar charts showing average session duration and engaged users since 2023-09-04",
+  "analytics-050": "Was total visits more than 21 at any time in the last 1 weeks? If so, please plot it as a line chart",
+  "analytics-060": "Is engaged users more than 5% lower than September 25? If so, please plot it as a line chart",
+  "analytics-070": "Can you make a line chart of engaged users since Sunday if it is more than 10% higher than Sunday?",
+  "analytics-080": "If average session duration on monday was more than 2% lower than it was the previous monday, make a line plot of it over that period.",
+  "analytics-090": "if total visits grew by more than engaged users since Saturday, make a line plot of both since then",
+  "analytics-100": "Can you make a line plot of the most popular traffic source since September 28?",
+  "analytics-110": "Make bar charts of social media and search engine over the last 6 weeks if we got more traffic from social media than search engine",
+  "calendar-000": "Delete my first meeting on December 13",
+  "calendar-010": "Change the name of the last event on December 19 to casual catch-up",
+  "calendar-020": "please move my first meeting with kofi on December 4 by 1.5 hours",
+  "calendar-030": "Can you cancel the next Year-End Performance Assessment meeting",
+  "calendar-040": "can you rename the next process review meeting to Customer Insight Forum",
+  "calendar-050": "Cancel my next meeting with sofia",
+  "calendar-060": "I think I might need to catch up with sofia. Can you check if I've met with them in the last 3 days? If not, schedule a 30-minute meeting for my first free slot from tomorrow",
+  "calendar-070": "Cancel my meetings on Wednesday after 11",
+  "calendar-080": "Cancel all future meetings with raj",
+  "calendar-090": "Delete all the future board of directors conclave meetings",
+  "calendar-100": "Create a 1.5 hour event called New Employee Onboarding on December 8 at 3:30 with nia",
+  "crm-000": "Update the status of Cameron Anderson to qualified in the crm",
+  "crm-010": "Casey White is no longer a customer. Can you delete them from the crm?",
+  "crm-020": "can you add Morgan Wilson to the crm? They're a new lead and need to be assigned to Nadia",
+  "crm-030": "We're moving Dakota Wilson to Raj. Can you make that change in the crm?",
+  "crm-040": "Akira is taking over all of Lena's leads that are interested in software. Can you reassign them in the crm?",
+  "crm-050": "I need to move all of Sofia's customers that are interested in services and are either qualified or in proposal to Raj. Can you make that change in the crm?",
+  "crm-060": "We no longer need to keep all of Sofia's customers that are in the won stage and interested in services. Can you delete them from the crm?",
+  "crm-070": "I think there's a few customers that haven't responded to a proposal for the software product in 3 weeks. Can you move them to lost in the crm?",
+  "email-000": "Delete my last email from nadia",
+  "email-010": "All my emails from yuki from the last 3 days need to be deleted. Can you do that?",
+  "email-020": "I need to send an email to kofi saying 'Hey kofi,\n\nI wanted to let you know that I've completed the tasks for the status briefing. Looking forward to your feedback.\n\nCheers,\n\nSam' and title it 'Task Update on Improve UX of onboarding process'. Can you do that?",
+  "email-030": "I need to get back to yuki's last email about 'Update on Client Appreciation Gala' with 'Thanks for the update - I will get back to you tomorrow. Can you send the reply for me?",
+  "email-040": "carlos needs all the emails from chenwei last week about 'Update on Supply Chain Enhancement Workshop'. Can you forward them?",
+  "email-050": "Forward the latest email about 'Task Update on Add authentication for email notification' to olga",
+  "email-060": "Forward my most recent email from fatima to kofi",
+  "email-070": "Forward the last email about 'Update on feedback discussion' to amir and akira",
+  "email-080": "I need to reply to the latest email from sofia with 'Got it, thank you!'. Can you do that?",
+  "multi-000": "If we haven't spoke to Cameron Anderson in the past fortnight book a 30-minute meeting with whoever is assigned to them called 'Update on Cameron Anderson' at the first time I'm free tomorrow",
+  "multi-010": "Can you find the person with the fewest tasks assigned to them and assign Reese Martinez to them as a new lead in the crm?",
+  "multi-020": "Can you find the email from October 19 about 'Update on Supply Chain Enhancement Workshop' and schedule a 1.5 hour meeting called 'Update on Supply Chain Enhancement Workshop' at 12 with the sender for December 11?",
+  "multi-030": "Can you send an email to attendees of the first event on November 30? Title it with the event name and tell them 'Remember to attend this event.'",
+  "multi-040": "if yuki hasn't sent me any emails in the past 4 days, schedule a half hour meeting with them for Friday at 12 and call it 'Catch up with yuki'",
+  "multi-050": "I haven't met with amir in a while. if it's been longer than 2 days can you send them an email titled 'Catch up soon?' saying 'We haven't caught up in a while - can you send some availability over next week?'",
+  "multi-060": "Did I already schedule a meeting with leila in the next 3 days? If not, send them an email titled 'Catch up soon?' saying 'We have not caught up in a while - can you send some availability over next week?'",
+  "multi-070": "I think jinsoo might have some overdue tasks. Can you check and if so, send them an email titled 'Overdue tasks' saying 'You have a few overdue tasks - can you update me on them?'. Otherwise email them with 'Nice work keeping on top of your tasks this sprint!' titled 'Good work this sprint'",
+  "multi-080": "I think jinsoo might have some overdue tasks. Can you check and if so, book a half hour meeting with them called 'Catch up on overdue tasks' at the earliest time I'm free tomorrow",
+  "multi-090": "can you check if engaged users was less than 11 at any time since November 26? If so, send an email to luis.ortiz@atlas.com titled 'Update on engaged users' saying 'I noticed engaged users was less than 11 - can you update me?'",
+  "multi-100": "If average session duration was more than 41 at any time since October 8 schedule a half-hour meeting called 'Discuss average session duration' with luis at the earliest time I'm free tomorrow",
+  "multi-110": "can you check if total visits was more than 21 at any time since October 12? If so, make a backlog task called 'Improve total visits' for dmitri on the front-end board with a deadline of next Friday",
+  "multi-120": "If average session duration was more than 19 at any time since November 27 make a backlog task called 'Improve average session duration' on the front-end board with a deadline of next Friday for the person with the most completed front end tasks",
+  "multi-130": "Check the percent growth of average session duration since Sunday and if was more than engaged users make a backlog task called 'Improve engaged users' for chenwei on the front-end board with a deadline of next Friday",
+  "multi-140": "I think engaged users might have been more than 1 at any time since October 18. Can you check and if so, delete all Nadia's leads in the CRM",
+  "multi-150": "can you check if carlos has any overdue tasks? If so, book a 30 minute meeting with them called 'Catch up on overdue tasks' at the earliest time I'm free tomorrow and send them an email titled 'Discuss overdue tasks' saying 'I noticed you have a few overdue tasks - let's catch up tomorrow.' Otherwise send them an email saying 'Nice work keeping on top of your tasks this sprint!' titled 'Good work this sprint'",
+  "multi-160": "If total visits was less than 21 at any time since November 13 make a backlog task 'Improve total visits' for dmitri on the front-end board with a deadline of next Friday otherwise send them an email titled 'Recent total visits' saying 'I noticed total visits has been stable, nice work!'",
+  "multi-170": "can you check the percent growth of engaged users since Wednesday? If it grew by more than total visits make a backlog task called 'Improve total visits' for yuki on the front-end board with a deadline of next Friday and schedule a half-hour meeting called 'Discuss engaged users' for us at the first time I can do tomorrow",
+  "multi-180": "Was engaged users less than 1 at any time since November 6? If so, delete all Raj's leads in the CRM and then send them an email titled 'Reprioritising' saying 'engaged users looks good, so we no longer need you finding new leads'. If not say in the email 'We need you to improve engaged users - TBD.'",
+  "multi-190": "Was engaged users more than 5 at any time since September 4? If so, add a task to the backlog called 'Improve engaged users' for anaya on the front-end board with a deadline of next Friday and schedule a half hour meeting called 'Discuss engaged users' for us at the earliest time I'm free tomorrow otherwise send them an email titled 'Recent engaged users' saying 'I noticed engaged users has been stable, nice work!''",
+  "multi-200": "If total visits was more than 10 at any time since October 1 make a backlog task called 'Improve total visits' for fatima on the front-end board with a deadline of next Friday and book a half-hour meeting for us called 'Discuss total visits' at the earliest time I'm free tomorrow. otherwise send them an email titled 'New leads for you' saying 'total visits looks good, so there are new leads for you' and then give them all Nadia's leads in the CRM",
+  "projects-000": "Move all of kofi's tasks that are in progress to in review",
+  "projects-010": "Add a new task to the Design backlog called Implement user profile management API and assign it to fatima. It's due on December 5.",
+  "projects-020": "can you move all of aisha's overdue tasks in the backlog to in progress?",
+  "projects-030": "can you move any of luis's tasks that are in review to completed?",
+  "projects-040": "dmitri is sick so reassign their in progress tasks to jinsoo.",
+  "projects-050": "can you move all the tasks leila is currently working on to the backlog?",
+  "projects-060": "can you give all of jinsoo's overdue tasks that they haven't started to aisha?",
+  "projects-070": "I need to take jinsoo's most urgent task and reassign it to kofi. Can you do that?"
+ },
+ "steps": {
+  "tarvik": {
+   "analytics-000": [
+    [
+     [
+      "office_analytics_create_plot",
+      {
+       "plot_type": "bar",
+       "time_max": "2023-11-30",
+       "time_min": "2023-11-21",
+       "value_to_plot": "total_visits"
+      }
+     ]
+    ]
+   ],
+   "analytics-010": [
+    [
+     [
+      "office_analytics_create_plot",
+      {
+       "plot_type": "histogram",
+       "time_max": "2023-10-10",
+       "time_min": "2023-10-10",
+       "value_to_plot": "total_visits"
+      }
+     ]
+    ]
+   ],
+   "analytics-020": [
+    [
+     [
+      "office_analytics_create_plot",
+      {
+       "plot_type": "histogram",
+       "time_max": "2023-11-21",
+       "time_min": "2023-11-05",
+       "value_to_plot": "total_visits"
+      }
+     ],
+     [
+      "office_analytics_create_plot",
+      {
+       "plot_type": "histogram",
+       "time_max": "2023-11-21",
+       "time_min": "2023-11-05",
+       "value_to_plot": "user_engaged"
+      }
+     ]
+    ],
+    [
+     [
+      "office_analytics_create_plot",
+      {
+       "plot_type": "bar",
+       "time_max": "2023-11-21",
+       "time_min": "2023-11-05",
+       "value_to_plot": "total_visits"
+      }
+     ],
+     [
+      "office_analytics_create_plot",
+      {
+       "plot_type": "bar",
+       "time_max": "2023-11-21",
+       "time_min": "2023-11-05",
+       "value_to_plot": "user_engaged"
+      }
+     ]
+    ],
+    [
+     [
+      "office_analytics_total_visits_count",
+      {
+       "time_max": "2023-11-21",
+       "time_min": "2023-11-05"
+      }
+     ],
+     [
+      "office_analytics_engaged_users_count",
+      {
+       "time_max": "2023-11-21",
+       "time_min": "2023-11-05"
+      }
+     ]
+    ],
+    [
+     [
+      "office_analytics_create_plot",
+      {
+       "plot_type": "line",
+       "time_max": "2023-11-21",
+       "time_min": "2023-11-05",
+       "value_to_plot": "user_engaged"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_send_email",
+      {
+       "body": "Placeholder - will not send",
+       "recipient": "me@example.com",
+       "subject": "test"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_delete_email",
+      {
+       "email_id": "search"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "query": "Placeholder will not send"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_delete_email",
+      {
+       "email_id": "00000500"
+      }
+     ]
+    ],
+    [
+     [
+      "office_analytics_get_average_session_duration",
+      {
+       "time_max": "2023-11-21",
+       "time_min": "2023-11-05"
+      }
+     ]
+    ]
+   ],
+   "analytics-030": [
+    [
+     [
+      "office_analytics_total_visits_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-09-13"
+      }
+     ]
+    ]
+   ],
+   "analytics-040": [
+    [
+     [
+      "office_analytics_create_plot",
+      {
+       "plot_type": "bar",
+       "time_max": "2023-11-30",
+       "time_min": "2023-09-04",
+       "value_to_plot": "user_engaged"
+      }
+     ],
+     [
+      "office_analytics_create_plot",
+      {
+       "plot_type": "bar",
+       "time_max": "2023-11-30",
+       "time_min": "2023-09-04",
+       "value_to_plot": "session_duration_seconds"
+      }
+     ]
+    ]
+   ],
+   "analytics-050": [
+    [
+     [
+      "office_analytics_total_visits_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-11-23"
+      }
+     ]
+    ],
+    [
+     [
+      "office_analytics_total_visits_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-11-24"
+      }
+     ]
+    ]
+   ],
+   "analytics-060": [
+    [
+     [
+      "office_analytics_engaged_users_count",
+      {
+       "time_max": "2023-09-25",
+       "time_min": "2023-09-25"
+      }
+     ]
+    ],
+    [
+     [
+      "office_analytics_engaged_users_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-11-01"
+      }
+     ]
+    ],
+    [
+     [
+      "office_analytics_engaged_users_count",
+      {
+       "time_max": "2023-10-31",
+       "time_min": "2023-09-25"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "query": "engaged"
+      }
+     ]
+    ],
+    [
+     [
+      "office_analytics_total_visits_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-11-29"
+      }
+     ]
+    ],
+    [
+     [
+      "office_analytics_engaged_users_count",
+      {
+       "time_max": "2023-09-30",
+       "time_min": "2023-09-01"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "query": "September 25"
+      }
+     ]
+    ],
+    [
+     [
+      "office_analytics_engaged_users_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-11-30"
+      }
+     ],
+     [
+      "office_analytics_total_visits_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-11-30"
+      }
+     ]
+    ]
+   ],
+   "analytics-070": [
+    [
+     [
+      "office_analytics_engaged_users_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-11-26"
+      }
+     ]
+    ],
+    [
+     [
+      "office_analytics_create_plot",
+      {
+       "plot_type": "line",
+       "time_max": "2023-11-30",
+       "time_min": "2023-11-26",
+       "value_to_plot": "user_engaged"
+      }
+     ]
+    ]
+   ],
+   "analytics-080": [
+    [
+     [
+      "office_analytics_get_average_session_duration",
+      {
+       "time_max": "2023-11-20",
+       "time_min": "2023-11-20"
+      }
+     ],
+     [
+      "office_analytics_get_average_session_duration",
+      {
+       "time_max": "2023-11-27",
+       "time_min": "2023-11-27"
+      }
+     ]
+    ],
+    [
+     [
+      "office_analytics_create_plot",
+      {
+       "plot_type": "line",
+       "time_max": "2023-11-27",
+       "time_min": "2023-11-20",
+       "value_to_plot": "session_duration_seconds"
+      }
+     ]
+    ]
+   ],
+   "analytics-090": [
+    [
+     [
+      "office_analytics_engaged_users_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-11-25"
+      }
+     ],
+     [
+      "office_analytics_total_visits_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-11-25"
+      }
+     ]
+    ],
+    [
+     [
+      "office_analytics_engaged_users_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-11-30"
+      }
+     ],
+     [
+      "office_analytics_total_visits_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-11-30"
+      }
+     ]
+    ]
+   ],
+   "analytics-100": [
+    [
+     [
+      "office_analytics_traffic_source_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-09-28",
+       "traffic_source": "social media"
+      }
+     ],
+     [
+      "office_analytics_traffic_source_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-09-28",
+       "traffic_source": "referral"
+      }
+     ],
+     [
+      "office_analytics_traffic_source_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-09-28",
+       "traffic_source": "direct"
+      }
+     ],
+     [
+      "office_analytics_traffic_source_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-09-28",
+       "traffic_source": "search engine"
+      }
+     ]
+    ],
+    [
+     [
+      "office_analytics_create_plot",
+      {
+       "plot_type": "line",
+       "time_max": "2023-11-30",
+       "time_min": "2023-09-28",
+       "value_to_plot": "visits_direct"
+      }
+     ]
+    ]
+   ],
+   "analytics-110": [
+    [
+     [
+      "office_analytics_traffic_source_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-10-19",
+       "traffic_source": "search engine"
+      }
+     ],
+     [
+      "office_analytics_traffic_source_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-10-19",
+       "traffic_source": "social media"
+      }
+     ]
+    ],
+    [
+     [
+      "office_analytics_create_plot",
+      {
+       "plot_type": "bar",
+       "time_max": "2023-11-30",
+       "time_min": "2023-10-19",
+       "value_to_plot": "visits_search_engine"
+      }
+     ],
+     [
+      "office_analytics_create_plot",
+      {
+       "plot_type": "bar",
+       "time_max": "2023-11-30",
+       "time_min": "2023-10-19",
+       "value_to_plot": "visits_social_media"
+      }
+     ]
+    ]
+   ],
+   "calendar-000": [
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "time_max": "2023-12-13 23:59:59",
+       "time_min": "2023-12-13 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_delete_event",
+      {
+       "event_id": "00000256"
+      }
+     ]
+    ]
+   ],
+   "calendar-010": [
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "time_max": "2023-12-19 23:59:59",
+       "time_min": "2023-12-19 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_update_event",
+      {
+       "event_id": "00000020",
+       "field": "event_name",
+       "new_value": "casual catch-up"
+      }
+     ]
+    ]
+   ],
+   "calendar-020": [
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "Kofi",
+       "time_max": "2023-12-04 23:59:59",
+       "time_min": "2023-12-04 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "kofi.mensah@atlas.com",
+       "time_max": "2023-12-04 23:59:59",
+       "time_min": "2023-12-04 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "a",
+       "time_max": "2023-12-04 23:59:59",
+       "time_min": "2023-12-04 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "query": "kofi"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_update_event",
+      {
+       "event_id": "00000109",
+       "field": "event_start",
+       "new_value": "2023-12-04 12:00:00"
+      }
+     ]
+    ]
+   ],
+   "calendar-030": [
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "Year-End Performance Assessment"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "Year-End Performance Assessment",
+       "time_min": "2023-11-30 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_get_event_information_by_id",
+      {
+       "event_id": "00000091",
+       "field": "participant_email"
+      }
+     ],
+     [
+      "office_calendar_get_event_information_by_id",
+      {
+       "event_id": "00000091",
+       "field": "event_name"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_delete_event",
+      {
+       "event_id": "00000091"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_send_email",
+      {
+       "body": "Hi Leila,\n\nThe Year-End Performance Assessment meeting scheduled for 2023-12-01 10:00:00 (120 minutes) has been cancelled.\n\nSorry for the inconvenience.\n\nBest regards",
+       "recipient": "leila.azizi@atlas.com",
+       "subject": "Cancelled: Year-End Performance Assessment"
+      }
+     ]
+    ]
+   ],
+   "calendar-040": [
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "process review"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "process review",
+       "time_min": "2023-11-30 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_update_event",
+      {
+       "event_id": "00000137",
+       "field": "event_name",
+       "new_value": "Customer Insight Forum"
+      }
+     ]
+    ]
+   ],
+   "calendar-050": [
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "Sofia"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "sofia.santos@atlas.com",
+       "time_min": "2023-11-30 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_delete_event",
+      {
+       "event_id": "00000027"
+      }
+     ]
+    ]
+   ],
+   "calendar-060": [
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "Sofia",
+       "time_max": "2023-11-30 23:59:59",
+       "time_min": "2023-11-27 00:00:00"
+      }
+     ],
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "Sofia"
+      }
+     ]
+    ]
+   ],
+   "calendar-070": [
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "",
+       "time_max": "2023-12-07 00:00:00",
+       "time_min": "2023-12-06 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "",
+       "time_max": "2023-11-30 00:00:00",
+       "time_min": "2023-11-29 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_delete_event",
+      {
+       "event_id": "00000242"
+      }
+     ],
+     [
+      "office_calendar_delete_event",
+      {
+       "event_id": "00000038"
+      }
+     ]
+    ]
+   ],
+   "calendar-080": [
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "raj"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "raj"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "raj.patel@atlas.com",
+       "time_min": "2023-11-30 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "raj",
+       "time_min": "2023-11-30 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_delete_event",
+      {
+       "event_id": "00000012"
+      }
+     ],
+     [
+      "office_calendar_delete_event",
+      {
+       "event_id": "00000093"
+      }
+     ],
+     [
+      "office_calendar_delete_event",
+      {
+       "event_id": "00000242"
+      }
+     ]
+    ]
+   ],
+   "calendar-090": [
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "board of directors conclave"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "Conclave",
+       "time_min": "2023-11-30 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "Board of Directors",
+       "time_min": "2023-11-30 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "Conclave",
+       "time_max": "2024-12-31 23:59:59",
+       "time_min": "2023-12-01 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "directors conclave",
+       "time_max": "2025-12-31 23:59:59",
+       "time_min": "2023-11-30 00:00:00"
+      }
+     ],
+     [
+      "office_calendar_search_events",
+      {
+       "query": "Board Conclave"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "Conclave",
+       "time_max": "2024-06-30 23:59:59",
+       "time_min": "2024-01-01 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "BoD",
+       "time_min": "2023-11-30 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_delete_event",
+      {
+       "event_id": "00000170"
+      }
+     ]
+    ]
+   ],
+   "calendar-100": [
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "nia"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_create_event",
+      {
+       "duration": "90",
+       "event_name": "New Employee Onboarding",
+       "event_start": "2023-12-08 15:30:00",
+       "participant_email": "nia.johnson@atlas.com"
+      }
+     ]
+    ]
+   ],
+   "crm-000": [
+    [
+     [
+      "office_customer_relationship_manager_search_customers",
+      {
+       "customer_name": "Cameron Anderson"
+      }
+     ]
+    ],
+    [
+     [
+      "office_customer_relationship_manager_update_customer",
+      {
+       "customer_id": "00000048",
+       "field": "status",
+       "new_value": "Qualified"
+      }
+     ]
+    ]
+   ],
+   "crm-010": [
+    [
+     [
+      "office_customer_relationship_manager_search_customers",
+      {
+       "customer_name": "Casey White"
+      }
+     ]
+    ],
+    [
+     [
+      "office_customer_relationship_manager_delete_customer",
+      {
+       "customer_id": "00000167"
+      }
+     ]
+    ]
+   ],
+   "crm-020": [
+    [
+     [
+      "office_customer_relationship_manager_search_customers",
+      {
+       "customer_name": "Morgan Wilson"
+      }
+     ],
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "Nadia"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "query": "Morgan Wilson"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "query": "Morgan"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "query": "new lead"
+      }
+     ]
+    ],
+    [
+     [
+      "office_customer_relationship_manager_add_customer",
+      {
+       "assigned_to_email": "nadia.moreau@atlas.com",
+       "customer_name": "Morgan Wilson",
+       "notes": "New lead assigned to Nadia.",
+       "status": "Lead"
+      }
+     ]
+    ]
+   ],
+   "crm-030": [
+    [
+     [
+      "office_customer_relationship_manager_search_customers",
+      {
+       "customer_name": "Dakota Wilson"
+      }
+     ]
+    ],
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "Raj"
+      }
+     ]
+    ],
+    [
+     [
+      "office_customer_relationship_manager_update_customer",
+      {
+       "customer_id": "00000076",
+       "field": "assigned_to_email",
+       "new_value": "raj.patel@atlas.com"
+      }
+     ]
+    ]
+   ],
+   "crm-040": [
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "Akira"
+      }
+     ],
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "Lena"
+      }
+     ]
+    ],
+    [
+     [
+      "office_customer_relationship_manager_search_customers",
+      {
+       "assigned_to_email": "lena.schmidt@atlas.com",
+       "product_interest": "Software"
+      }
+     ]
+    ],
+    [
+     [
+      "office_customer_relationship_manager_search_customers",
+      {
+       "assigned_to_email": "lena.schmidt@atlas.com",
+       "product_interest": "Software",
+       "status": "Proposal"
+      }
+     ],
+     [
+      "office_customer_relationship_manager_search_customers",
+      {
+       "assigned_to_email": "lena.schmidt@atlas.com",
+       "product_interest": "Software",
+       "status": "Lead"
+      }
+     ]
+    ],
+    [
+     [
+      "office_customer_relationship_manager_search_customers",
+      {
+       "assigned_to_email": "lena.schmidt@atlas.com",
+       "product_interest": "Software",
+       "status": "Lost"
+      }
+     ],
+     [
+      "office_customer_relationship_manager_search_customers",
+      {
+       "assigned_to_email": "lena.schmidt@atlas.com",
+       "product_interest": "Software",
+       "status": "Qualified"
+      }
+     ],
+     [
+      "office_customer_relationship_manager_search_customers",
+      {
+       "assigned_to_email": "lena.schmidt@atlas.com",
+       "product_interest": "Software",
+       "status": "Won"
+      }
+     ]
+    ],
+    [
+     [
+      "office_customer_relationship_manager_update_customer",
+      {
+       "customer_id": "00000113",
+       "field": "assigned_to_email",
+       "new_value": "akira.sato@atlas.com"
+      }
+     ],
+     [
+      "office_customer_relationship_manager_update_customer",
+      {
+       "customer_id": "00000076",
+       "field": "assigned_to_email",
+       "new_value": "akira.sato@atlas.com"
+      }
+     ],
+     [
+      "office_customer_relationship_manager_update_customer",
+      {
+       "customer_id": "00000063",
+       "field": "assigned_to_email",
+       "new_value": "akira.sato@atlas.com"
+      }
+     ]
+    ]
+   ],
+   "crm-050": [
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "Raj"
+      }
+     ],
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "Sofia"
+      }
+     ]
+    ],
+    [
+     [
+      "office_customer_relationship_manager_search_customers",
+      {
+       "assigned_to_email": "sofia.santos@atlas.com",
+       "product_interest": "Services",
+       "status": "Proposal"
+      }
+     ],
+     [
+      "office_customer_relationship_manager_search_customers",
+      {
+       "assigned_to_email": "sofia.santos@atlas.com",
+       "product_interest": "Services",
+       "status": "Qualified"
+      }
+     ]
+    ],
+    [
+     [
+      "office_customer_relationship_manager_update_customer",
+      {
+       "customer_id": "00000137",
+       "field": "assigned_to_email",
+       "new_value": "raj.patel@atlas.com"
+      }
+     ],
+     [
+      "office_customer_relationship_manager_update_customer",
+      {
+       "customer_id": "00000099",
+       "field": "assigned_to_email",
+       "new_value": "raj.patel@atlas.com"
+      }
+     ]
+    ]
+   ],
+   "crm-060": [
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "Sofia"
+      }
+     ]
+    ],
+    [
+     [
+      "office_customer_relationship_manager_search_customers",
+      {
+       "assigned_to_email": "sofia.santos@atlas.com",
+       "product_interest": "Services",
+       "status": "Won"
+      }
+     ]
+    ],
+    [
+     [
+      "office_customer_relationship_manager_delete_customer",
+      {
+       "customer_id": "00000048"
+      }
+     ]
+    ],
+    [
+     [
+      "office_customer_relationship_manager_search_customers",
+      {
+       "assigned_to_email": "sofia.santos@atlas.com",
+       "product_interest": "Services",
+       "status": "Won"
+      }
+     ]
+    ]
+   ],
+   "crm-070": [
+    [
+     [
+      "office_customer_relationship_manager_search_customers",
+      {
+       "product_interest": "Software",
+       "status": "Proposal"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "query": "avery.thompson@ultrapathfoods"
+      }
+     ],
+     [
+      "office_email_search_emails",
+      {
+       "query": "jamie.davis@omnibiotech"
+      }
+     ]
+    ],
+    [
+     [
+      "office_customer_relationship_manager_search_customers",
+      {
+       "last_contact_date_max": "2023-11-09",
+       "product_interest": "Software",
+       "status": "Proposal"
+      }
+     ]
+    ],
+    [
+     [
+      "office_customer_relationship_manager_update_customer",
+      {
+       "customer_id": "00000147",
+       "field": "status",
+       "new_value": "Lost"
+      }
+     ],
+     [
+      "office_customer_relationship_manager_update_customer",
+      {
+       "customer_id": "00000007",
+       "field": "status",
+       "new_value": "Lost"
+      }
+     ]
+    ]
+   ],
+   "email-000": [
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "Nadia"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "query": "nadia.moreau@atlas.com"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "date_min": "2023-11-27",
+       "query": "nadia.moreau@atlas.com"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_delete_email",
+      {
+       "email_id": "00000479"
+      }
+     ]
+    ]
+   ],
+   "email-010": [
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "Yuki"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "date_max": "2023-11-30",
+       "date_min": "2023-11-27",
+       "query": "yuki.tanaka@atlas.com"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "date_max": "2023-11-30",
+       "date_min": "2023-11-27",
+       "query": "Yuki"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "query": "yuki.tanaka@atlas.com"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "date_min": "2023-11-27",
+       "query": "yuki"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "date_max": "2023-11-30",
+       "date_min": "2023-11-26",
+       "query": "yuki"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "date_max": "2023-11-30",
+       "date_min": "2023-11-27",
+       "query": "tanaka"
+      }
+     ],
+     [
+      "office_email_search_emails",
+      {
+       "date_max": "2023-11-30",
+       "date_min": "2023-11-27",
+       "query": "atlas.com"
+      }
+     ]
+    ],
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "Tanaka"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "date_max": "2023-11-30",
+       "date_min": "2023-11-30",
+       "query": "yuki"
+      }
+     ],
+     [
+      "office_email_search_emails",
+      {
+       "date_max": "2023-11-28",
+       "date_min": "2023-11-28",
+       "query": "yuki"
+      }
+     ],
+     [
+      "office_email_search_emails",
+      {
+       "date_max": "2023-11-27",
+       "date_min": "2023-11-27",
+       "query": "yuki"
+      }
+     ],
+     [
+      "office_email_search_emails",
+      {
+       "date_max": "2023-11-29",
+       "date_min": "2023-11-29",
+       "query": "yuki"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "date_max": "2023-11-30",
+       "date_min": "2023-11-24",
+       "query": "yuki"
+      }
+     ]
+    ]
+   ],
+   "email-020": [
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "kofi"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_send_email",
+      {
+       "body": "Hey kofi,\n\nI wanted to let you know that I've completed the tasks for the status briefing. Looking forward to your feedback.\n\nCheers,\n\nSam",
+       "recipient": "kofi.mensah@atlas.com",
+       "subject": "Task Update on Improve UX of onboarding process"
+      }
+     ]
+    ]
+   ],
+   "email-030": [
+    [
+     [
+      "office_email_search_emails",
+      {
+       "query": "Update on Client Appreciation Gala"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_reply_email",
+      {
+       "body": "Thanks for the update - I will get back to you tomorrow.",
+       "email_id": "00000234"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "date_min": "2023-11-15",
+       "query": "yuki.tanaka"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "date_min": "2023-11-16",
+       "query": "Client Appreciation Gala"
+      }
+     ]
+    ]
+   ],
+   "email-040": [
+    [
+     [
+      "office_email_search_emails",
+      {
+       "date_max": "2023-11-26",
+       "date_min": "2023-11-20",
+       "query": "Update on Supply Chain Enhancement Workshop"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "date_max": "2023-11-30",
+       "date_min": "2023-11-13",
+       "query": "Supply Chain Enhancement Workshop"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "date_max": "2023-11-30",
+       "date_min": "2023-11-20",
+       "query": "chenwei.zhang@atlas.com"
+      }
+     ]
+    ],
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "Carlos"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_forward_email",
+      {
+       "email_id": "00000337",
+       "recipient": "carlos.rodriguez@atlas.com"
+      }
+     ]
+    ]
+   ],
+   "email-050": [
+    [
+     [
+      "office_email_search_emails",
+      {
+       "query": "Task Update on Add authentication for email notification"
+      }
+     ]
+    ],
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "olga"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_forward_email",
+      {
+       "email_id": "00000436",
+       "recipient": "olga.petrova@atlas.com"
+      }
+     ]
+    ]
+   ],
+   "email-060": [
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "kofi"
+      }
+     ],
+     [
+      "office_email_search_emails",
+      {
+       "query": "fatima"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_forward_email",
+      {
+       "email_id": "00000119",
+       "recipient": "kofi.mensah@atlas.com"
+      }
+     ]
+    ]
+   ],
+   "email-070": [
+    [
+     [
+      "office_email_search_emails",
+      {
+       "query": "Update on feedback discussion"
+      }
+     ]
+    ],
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "akira"
+      }
+     ],
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "amir"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_forward_email",
+      {
+       "email_id": "00000092",
+       "recipient": "akira.sato@atlas.com"
+      }
+     ],
+     [
+      "office_email_forward_email",
+      {
+       "email_id": "00000092",
+       "recipient": "amir.ali@atlas.com"
+      }
+     ]
+    ]
+   ],
+   "email-080": [
+    [
+     [
+      "office_email_search_emails",
+      {
+       "query": "sofia"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "date_min": "2023-11-26",
+       "query": "sofia"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_reply_email",
+      {
+       "body": "Got it, thank you!",
+       "email_id": "00000438"
+      }
+     ]
+    ]
+   ],
+   "multi-000": [
+    [
+     [
+      "office_customer_relationship_manager_search_customers",
+      {
+       "customer_name": "Cameron Anderson"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "Cameron Anderson",
+       "time_max": "2023-11-30 23:59:59",
+       "time_min": "2023-11-16 00:00:00"
+      }
+     ],
+     [
+      "office_email_search_emails",
+      {
+       "date_min": "2023-11-16",
+       "query": "Cameron Anderson"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "date_min": "2023-11-16",
+       "query": "cameron.anderson"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "",
+       "time_max": "2023-12-01 23:59:59",
+       "time_min": "2023-12-01 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": " ",
+       "time_max": "2023-12-01 23:59:59",
+       "time_min": "2023-12-01 12:00:00"
+      }
+     ],
+     [
+      "office_calendar_search_events",
+      {
+       "query": " ",
+       "time_max": "2023-12-01 11:59:59",
+       "time_min": "2023-12-01 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_create_event",
+      {
+       "duration": "30",
+       "event_name": "Update on Cameron Anderson",
+       "event_start": "2023-12-01 13:00:00",
+       "participant_email": "sofia.santos@atlas.com"
+      }
+     ]
+    ]
+   ],
+   "multi-010": [
+    [
+     [
+      "office_project_management_search_tasks",
+      {
+       "board": "Design"
+      }
+     ],
+     [
+      "office_project_management_search_tasks",
+      {
+       "board": "Back end"
+      }
+     ],
+     [
+      "office_project_management_search_tasks",
+      {
+       "board": "Front end"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "query": "Reese Martinez"
+      }
+     ],
+     [
+      "office_customer_relationship_manager_search_customers",
+      {
+       "customer_name": "Reese Martinez"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_search_tasks",
+      {
+       "assigned_to_email": "nia.johnson@atlas.com"
+      }
+     ],
+     [
+      "office_project_management_search_tasks",
+      {
+       "assigned_to_email": "yuki.tanaka@atlas.com"
+      }
+     ],
+     [
+      "office_project_management_search_tasks",
+      {
+       "assigned_to_email": "kofi.mensah@atlas.com"
+      }
+     ]
+    ],
+    [
+     [
+      "office_customer_relationship_manager_add_customer",
+      {
+       "assigned_to_email": "yuki.tanaka@atlas.com",
+       "customer_email": "reese.martinez@greenmindlogics",
+       "customer_name": "Reese Martinez",
+       "customer_phone": "878-645-3060",
+       "product_interest": "Services",
+       "status": "Lead"
+      }
+     ]
+    ]
+   ],
+   "multi-020": [
+    [
+     [
+      "office_email_search_emails",
+      {
+       "date_max": "2023-10-19",
+       "date_min": "2023-10-19",
+       "query": "Update on Supply Chain Enhancement Workshop"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "chenwei",
+       "time_max": "2023-12-11 23:59:59",
+       "time_min": "2023-12-11 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_create_event",
+      {
+       "duration": "90",
+       "event_name": "Update on Supply Chain Enhancement Workshop",
+       "event_start": "2023-12-11 12:00:00",
+       "participant_email": "chenwei.zhang@atlas.com"
+      }
+     ]
+    ]
+   ],
+   "multi-030": [
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "time_max": "2023-11-30 23:59:59",
+       "time_min": "2023-11-30 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_get_event_information_by_id",
+      {
+       "event_id": "00000200",
+       "field": "participant_email"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_send_email",
+      {
+       "body": "Remember to attend this event.",
+       "recipient": "fatima.khan@atlas.com",
+       "subject": "Annual Budget Planning Session"
+      }
+     ]
+    ]
+   ],
+   "multi-040": [
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "yuki"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "date_max": "2023-11-30",
+       "date_min": "2023-11-26",
+       "query": "yuki.tanaka@atlas.com"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "date_max": "2023-11-30",
+       "date_min": "2023-11-26",
+       "query": "yuki"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_get_email_information_by_id",
+      {
+       "email_id": "00000149",
+       "field": "sent_date"
+      }
+     ]
+    ]
+   ],
+   "multi-050": [
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "Amir"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "amir.ali@atlas.com"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "amir",
+       "time_max": "2023-11-30 23:59:59",
+       "time_min": "2023-10-01 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "amir",
+       "time_max": "2023-11-30 23:59:59",
+       "time_min": "2023-10-25 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_send_email",
+      {
+       "body": "We haven't caught up in a while - can you send some availability over next week?",
+       "recipient": "amir.ali@atlas.com",
+       "subject": "Catch up soon?"
+      }
+     ]
+    ]
+   ],
+   "multi-060": [
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "leila",
+       "time_max": "2023-12-03 23:59:59",
+       "time_min": "2023-11-30 00:00:00"
+      }
+     ],
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "leila"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_get_event_information_by_id",
+      {
+       "event_id": "00000091",
+       "field": "event_name"
+      }
+     ]
+    ]
+   ],
+   "multi-070": [
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "Jinsoo"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_search_tasks",
+      {
+       "assigned_to_email": "jinsoo.kim@atlas.com"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_send_email",
+      {
+       "body": "You have a few overdue tasks - can you update me on them?",
+       "recipient": "jinsoo.kim@atlas.com",
+       "subject": "Overdue tasks"
+      }
+     ]
+    ]
+   ],
+   "multi-080": [
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "jinsoo"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_search_tasks",
+      {
+       "assigned_to_email": "jinsoo.kim@atlas.com"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "",
+       "time_max": "2023-12-01 23:59:59",
+       "time_min": "2023-12-01 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "e",
+       "time_max": "2023-12-01 23:59:59",
+       "time_min": "2023-12-01 00:00:00"
+      }
+     ],
+     [
+      "office_calendar_search_events",
+      {
+       "query": "a",
+       "time_max": "2023-12-01 23:59:59",
+       "time_min": "2023-12-01 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "u",
+       "time_max": "2023-12-01 23:59:59",
+       "time_min": "2023-12-01 00:00:00"
+      }
+     ],
+     [
+      "office_calendar_search_events",
+      {
+       "query": "i",
+       "time_max": "2023-12-01 23:59:59",
+       "time_min": "2023-12-01 00:00:00"
+      }
+     ],
+     [
+      "office_calendar_search_events",
+      {
+       "query": "o",
+       "time_max": "2023-12-01 23:59:59",
+       "time_min": "2023-12-01 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "y",
+       "time_max": "2023-12-01 23:59:59",
+       "time_min": "2023-12-01 00:00:00"
+      }
+     ],
+     [
+      "office_calendar_search_events",
+      {
+       "query": "m",
+       "time_max": "2023-12-01 23:59:59",
+       "time_min": "2023-12-01 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_create_event",
+      {
+       "duration": "30",
+       "event_name": "Catch up on overdue tasks",
+       "event_start": "2023-12-01 13:00:00",
+       "participant_email": "jinsoo.kim@atlas.com"
+      }
+     ]
+    ]
+   ],
+   "multi-090": [
+    [
+     [
+      "office_analytics_engaged_users_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-11-26"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_send_email",
+      {
+       "body": "I noticed engaged users was less than 11 - can you update me?",
+       "recipient": "luis.ortiz@atlas.com",
+       "subject": "Update on engaged users"
+      }
+     ]
+    ]
+   ],
+   "multi-100": [
+    [
+     [
+      "office_analytics_get_average_session_duration",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-10-08"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "",
+       "time_max": "2023-12-01 23:59:59",
+       "time_min": "2023-12-01 00:00:00"
+      }
+     ],
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "Luis"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "project",
+       "time_max": "2023-12-01 23:59:59",
+       "time_min": "2023-12-01 00:00:00"
+      }
+     ],
+     [
+      "office_calendar_search_events",
+      {
+       "query": "meeting",
+       "time_max": "2023-12-01 23:59:59",
+       "time_min": "2023-12-01 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "e",
+       "time_max": "2023-12-01 23:59:59",
+       "time_min": "2023-12-01 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "a",
+       "time_max": "2023-12-01 23:59:59",
+       "time_min": "2023-12-01 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_create_event",
+      {
+       "duration": "30",
+       "event_name": "Discuss average session duration",
+       "event_start": "2023-12-01 13:00:00",
+       "participant_email": "luis.ortiz@atlas.com"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_get_event_information_by_id",
+      {
+       "event_id": "00000300",
+       "field": "event_name"
+      }
+     ]
+    ]
+   ],
+   "multi-110": [
+    [
+     [
+      "office_analytics_total_visits_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-10-12"
+      }
+     ]
+    ],
+    [
+     [
+      "office_analytics_total_visits_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-10-12"
+      }
+     ]
+    ]
+   ],
+   "multi-120": [
+    [
+     [
+      "office_analytics_get_average_session_duration",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-11-27"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_search_tasks",
+      {
+       "board": "Front end",
+       "list_name": "Completed"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_create_task",
+      {
+       "assigned_to_email": "nia.johnson@atlas.com",
+       "board": "Front end",
+       "due_date": "2023-12-08",
+       "list_name": "Backlog",
+       "task_name": "Improve average session duration"
+      }
+     ]
+    ]
+   ],
+   "multi-130": [
+    [
+     [
+      "office_analytics_engaged_users_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-11-26"
+      }
+     ],
+     [
+      "office_analytics_get_average_session_duration",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-11-26"
+      }
+     ]
+    ],
+    [
+     [
+      "office_analytics_engaged_users_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-11-30"
+      }
+     ],
+     [
+      "office_analytics_get_average_session_duration",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-11-30"
+      }
+     ]
+    ]
+   ],
+   "multi-140": [
+    [
+     [
+      "office_analytics_engaged_users_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-10-18"
+      }
+     ]
+    ],
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "Nadia"
+      }
+     ]
+    ],
+    [
+     [
+      "office_customer_relationship_manager_search_customers",
+      {
+       "assigned_to_email": "nadia.moreau@atlas.com",
+       "status": "Lead"
+      }
+     ]
+    ],
+    [
+     [
+      "office_customer_relationship_manager_search_customers",
+      {
+       "assigned_to_email": "nadia.moreau@atlas.com",
+       "product_interest": "Services",
+       "status": "Lead"
+      }
+     ],
+     [
+      "office_customer_relationship_manager_search_customers",
+      {
+       "assigned_to_email": "nadia.moreau@atlas.com",
+       "product_interest": "Software",
+       "status": "Lead"
+      }
+     ],
+     [
+      "office_customer_relationship_manager_search_customers",
+      {
+       "assigned_to_email": "nadia.moreau@atlas.com",
+       "product_interest": "Hardware",
+       "status": "Lead"
+      }
+     ]
+    ],
+    [
+     [
+      "office_customer_relationship_manager_search_customers",
+      {
+       "assigned_to_email": "nadia.moreau@atlas.com",
+       "product_interest": "Training",
+       "status": "Lead"
+      }
+     ],
+     [
+      "office_customer_relationship_manager_search_customers",
+      {
+       "assigned_to_email": "nadia.moreau@atlas.com",
+       "product_interest": "Consulting",
+       "status": "Lead"
+      }
+     ]
+    ],
+    [
+     [
+      "office_customer_relationship_manager_delete_customer",
+      {
+       "customer_id": "00000031"
+      }
+     ],
+     [
+      "office_customer_relationship_manager_delete_customer",
+      {
+       "customer_id": "00000109"
+      }
+     ],
+     [
+      "office_customer_relationship_manager_delete_customer",
+      {
+       "customer_id": "00000117"
+      }
+     ],
+     [
+      "office_customer_relationship_manager_delete_customer",
+      {
+       "customer_id": "00000133"
+      }
+     ],
+     [
+      "office_customer_relationship_manager_delete_customer",
+      {
+       "customer_id": "00000128"
+      }
+     ],
+     [
+      "office_customer_relationship_manager_delete_customer",
+      {
+       "customer_id": "00000115"
+      }
+     ],
+     [
+      "office_customer_relationship_manager_delete_customer",
+      {
+       "customer_id": "00000151"
+      }
+     ]
+    ],
+    [
+     [
+      "office_customer_relationship_manager_search_customers",
+      {
+       "assigned_to_email": "nadia.moreau@atlas.com",
+       "status": "Lead"
+      }
+     ]
+    ],
+    [
+     [
+      "office_customer_relationship_manager_search_customers",
+      {
+       "assigned_to_email": "nadia.moreau@atlas.com",
+       "product_interest": "Training",
+       "status": "Lead"
+      }
+     ],
+     [
+      "office_customer_relationship_manager_search_customers",
+      {
+       "assigned_to_email": "nadia.moreau@atlas.com",
+       "product_interest": "Hardware",
+       "status": "Lead"
+      }
+     ],
+     [
+      "office_customer_relationship_manager_search_customers",
+      {
+       "assigned_to_email": "nadia.moreau@atlas.com",
+       "product_interest": "Software",
+       "status": "Lead"
+      }
+     ],
+     [
+      "office_customer_relationship_manager_search_customers",
+      {
+       "assigned_to_email": "nadia.moreau@atlas.com",
+       "product_interest": "Services",
+       "status": "Lead"
+      }
+     ],
+     [
+      "office_customer_relationship_manager_search_customers",
+      {
+       "assigned_to_email": "nadia.moreau@atlas.com",
+       "product_interest": "Consulting",
+       "status": "Lead"
+      }
+     ]
+    ]
+   ],
+   "multi-150": [
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "Carlos"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_search_tasks",
+      {
+       "assigned_to_email": "carlos.rodriguez@atlas.com"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_send_email",
+      {
+       "body": "Nice work keeping on top of your tasks this sprint!",
+       "recipient": "carlos.rodriguez@atlas.com",
+       "subject": "Good work this sprint"
+      }
+     ]
+    ]
+   ],
+   "multi-160": [
+    [
+     [
+      "office_analytics_total_visits_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-11-13"
+      }
+     ]
+    ],
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "dmitri"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_create_task",
+      {
+       "assigned_to_email": "dmitri.ivanov@atlas.com",
+       "board": "Front end",
+       "due_date": "2023-12-08",
+       "list_name": "Backlog",
+       "task_name": "Improve total visits"
+      }
+     ]
+    ]
+   ],
+   "multi-170": [
+    [
+     [
+      "office_analytics_total_visits_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-11-29"
+      }
+     ],
+     [
+      "office_analytics_engaged_users_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-11-29"
+      }
+     ]
+    ],
+    [
+     [
+      "office_analytics_total_visits_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-11-27"
+      }
+     ],
+     [
+      "office_analytics_engaged_users_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-11-27"
+      }
+     ]
+    ],
+    [
+     [
+      "office_analytics_total_visits_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-11-22"
+      }
+     ],
+     [
+      "office_analytics_engaged_users_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-11-22"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "query": "analytics"
+      }
+     ],
+     [
+      "office_email_search_emails",
+      {
+       "query": "engaged"
+      }
+     ]
+    ],
+    [
+     [
+      "office_analytics_total_visits_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-11-30"
+      }
+     ],
+     [
+      "office_analytics_engaged_users_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-11-30"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "query": "users"
+      }
+     ],
+     [
+      "office_email_search_emails",
+      {
+       "query": "visits"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "query": "report"
+      }
+     ],
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "Yuki"
+      }
+     ]
+    ],
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "Sam"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "query": "Sam"
+      }
+     ],
+     [
+      "office_calendar_search_events",
+      {
+       "query": "Sam"
+      }
+     ]
+    ],
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "samantha"
+      }
+     ],
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "Samuel"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "query": "sam@atlas.com"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "atlas"
+      }
+     ],
+     [
+      "office_email_search_emails",
+      {
+       "query": "samantha"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "date_max": "2023-11-30",
+       "date_min": "2023-11-25",
+       "query": "atlas.com"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "atlas.com",
+       "time_max": "2023-12-01 23:59:59",
+       "time_min": "2023-12-01 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "atlas.com",
+       "time_max": "2023-12-02 00:00:00",
+       "time_min": "2023-12-01 15:00:00"
+      }
+     ],
+     [
+      "office_calendar_search_events",
+      {
+       "query": "atlas.com",
+       "time_max": "2023-12-01 09:00:00",
+       "time_min": "2023-12-01 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_customer_relationship_manager_search_customers",
+      {
+       "customer_name": "dummy"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_create_task",
+      {
+       "assigned_to_email": "yuki.tanaka@atlas.com",
+       "board": "Front end",
+       "due_date": "2023-12-08",
+       "list_name": "Backlog",
+       "task_name": "Improve total visits"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_create_event",
+      {
+       "duration": "30",
+       "event_name": "Discuss engaged users",
+       "event_start": "2023-12-01 13:00:00",
+       "participant_email": "yuki.tanaka@atlas.com"
+      }
+     ]
+    ]
+   ],
+   "multi-180": [
+    [
+     [
+      "office_analytics_engaged_users_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-11-06"
+      }
+     ]
+    ],
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "Raj"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_send_email",
+      {
+       "body": "We need you to improve engaged users - TBD.",
+       "recipient": "raj.patel@atlas.com",
+       "subject": "Reprioritising"
+      }
+     ]
+    ]
+   ],
+   "multi-190": [
+    [
+     [
+      "office_analytics_engaged_users_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-09-04"
+      }
+     ]
+    ],
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "anaya"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_create_task",
+      {
+       "assigned_to_email": "anaya.patel@atlas.com",
+       "board": "Front end",
+       "due_date": "2023-12-08",
+       "list_name": "Backlog",
+       "task_name": "Improve engaged users"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "",
+       "time_max": "2023-12-01 23:59:59",
+       "time_min": "2023-12-01 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "date_max": "2023-11-30",
+       "date_min": "2023-11-01",
+       "query": "engaged"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "date_max": "2023-11-30",
+       "date_min": "2023-11-25",
+       "query": "the"
+      }
+     ]
+    ],
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "Sam"
+      }
+     ]
+    ],
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "sam"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "date_max": "2023-11-30",
+       "date_min": "2023-11-29",
+       "query": "Sam"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "date_max": "2023-11-30",
+       "date_min": "2023-11-29",
+       "query": "outbox"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "query": "sam@atlas.com"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "date_max": "2023-11-30",
+       "date_min": "2023-11-01",
+       "query": "atlas.com"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_create_event",
+      {
+       "duration": "30",
+       "event_name": "Discuss engaged users",
+       "event_start": "2023-12-01 13:00:00",
+       "participant_email": "anaya.patel@atlas.com"
+      }
+     ]
+    ]
+   ],
+   "multi-200": [
+    [
+     [
+      "office_analytics_total_visits_count",
+      {
+       "time_max": "2023-11-30",
+       "time_min": "2023-10-01"
+      }
+     ]
+    ],
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "Fatima"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_create_task",
+      {
+       "assigned_to_email": "fatima.khan@atlas.com",
+       "board": "Front end",
+       "due_date": "2023-12-08",
+       "list_name": "Backlog",
+       "task_name": "Improve total visits"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": " ",
+       "time_max": "2023-12-01 23:59:59",
+       "time_min": "2023-12-01 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "a",
+       "time_max": "2023-12-01 23:59:59",
+       "time_min": "2023-12-01 00:00:00"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_create_event",
+      {
+       "duration": "30",
+       "event_name": "Discuss total visits",
+       "event_start": "2023-12-01 13:00:00",
+       "participant_email": "fatima.khan@atlas.com"
+      }
+     ]
+    ]
+   ],
+   "projects-000": [
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "kofi"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_search_tasks",
+      {
+       "assigned_to_email": "kofi.mensah@atlas.com",
+       "list_name": "In Progress"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_search_tasks",
+      {
+       "assigned_to_email": "kofi.mensah@atlas.com"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_search_tasks",
+      {
+       "list_name": "In Progress"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_search_tasks",
+      {
+       "assigned_to_email": "kofi.mensah@atlas.com",
+       "list_name": "In progress"
+      }
+     ]
+    ],
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "Kofi"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_search_tasks",
+      {
+       "board": "Design",
+       "list_name": "In Progress"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_search_tasks",
+      {
+       "assigned_to_email": "kofi.mensah@atlas.com",
+       "board": "Design"
+      }
+     ],
+     [
+      "office_project_management_search_tasks",
+      {
+       "assigned_to_email": "kofi.mensah@atlas.com",
+       "board": "Back end"
+      }
+     ],
+     [
+      "office_project_management_search_tasks",
+      {
+       "assigned_to_email": "kofi.mensah@atlas.com",
+       "board": "Front end"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "query": "kofi"
+      }
+     ],
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "mensah"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_search_tasks",
+      {
+       "task_name": "homepage"
+      }
+     ],
+     [
+      "office_project_management_search_tasks",
+      {
+       "task_name": "Implement payment gateway API"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_search_tasks",
+      {
+       "assigned_to_email": "kofi.mensah@atlas.com",
+       "list_name": "IN PROGRESS"
+      }
+     ],
+     [
+      "office_project_management_search_tasks",
+      {
+       "assigned_to_email": "kofi.mensah@atlas.com",
+       "list_name": "in progress"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_search_tasks",
+      {
+       "assigned_to_email": "jinsoo.kim@atlas.com",
+       "list_name": "In Progress"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_search_tasks",
+      {
+       "assigned_to_email": "kofi.mensah@atlas.com",
+       "list_name": "In Review"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_search_tasks",
+      {
+       "assigned_to_email": "kofi"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_search_tasks",
+      {}
+     ]
+    ],
+    [
+     [
+      "office_project_management_search_tasks",
+      {
+       "assigned_to_email": "kofi.mensah@atlas.com",
+       "list_name": "In progress "
+      }
+     ]
+    ],
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "ko"
+      }
+     ]
+    ],
+    [
+     [
+      "office_customer_relationship_manager_search_customers",
+      {
+       "assigned_to_email": "kofi.mensah@atlas.com"
+      }
+     ]
+    ]
+   ],
+   "projects-010": [
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "fatima"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_create_task",
+      {
+       "assigned_to_email": "fatima.khan@atlas.com",
+       "board": "Design",
+       "due_date": "2023-12-05",
+       "list_name": "Backlog",
+       "task_name": "Implement user profile management API"
+      }
+     ]
+    ]
+   ],
+   "projects-020": [
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "Aisha"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_search_tasks",
+      {
+       "assigned_to_email": "aisha.chen@atlas.com",
+       "list_name": "Backlog"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_search_tasks",
+      {
+       "assigned_to_email": "aisha.chen@atlas.com"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_search_tasks",
+      {
+       "assigned_to_email": "aisha.chen@atlas.com",
+       "due_date": "2023-11-30",
+       "list_name": "Backlog"
+      }
+     ]
+    ]
+   ],
+   "projects-030": [
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "Luis"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_search_tasks",
+      {
+       "assigned_to_email": "luis.ortiz@atlas.com",
+       "list_name": "In Review"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "query": "review"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "query": "Update brand colors"
+      }
+     ],
+     [
+      "office_email_search_emails",
+      {
+       "query": "Design logo for e-commerce platform"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "query": "luis.ortiz"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "query": "Improve UX of checkout process"
+      }
+     ],
+     [
+      "office_email_search_emails",
+      {
+       "query": "Improve UX of feedback submission"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "review"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "query": "LGTM"
+      }
+     ],
+     [
+      "office_email_search_emails",
+      {
+       "query": "approved"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "query": "looks good"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "query": "ship"
+      }
+     ],
+     [
+      "office_email_search_emails",
+      {
+       "query": "sign off"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_update_task",
+      {
+       "field": "list_name",
+       "new_value": "Completed",
+       "task_id": "00000249"
+      }
+     ]
+    ]
+   ],
+   "projects-040": [
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "jinsoo"
+      }
+     ],
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "dmitri"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_search_tasks",
+      {
+       "assigned_to_email": "dmitri.ivanov@atlas.com",
+       "list_name": "In Progress"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_update_task",
+      {
+       "field": "assigned_to_email",
+       "new_value": "jinsoo.kim@atlas.com",
+       "task_id": "00000009"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_search_tasks",
+      {
+       "assigned_to_email": "dmitri.ivanov@atlas.com"
+      }
+     ]
+    ]
+   ],
+   "projects-050": [
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "Leila"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_search_tasks",
+      {
+       "assigned_to_email": "leila.azizi@atlas.com",
+       "list_name": "In Progress"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_search_tasks",
+      {
+       "assigned_to_email": "leila.azizi@atlas.com"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_search_tasks",
+      {
+       "assigned_to_email": "leila.azizi@atlas.com",
+       "list_name": "In Review"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_search_tasks",
+      {
+       "list_name": "In Progress"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_search_tasks",
+      {
+       "assigned_to_email": "leila.azizi@atlas.com",
+       "board": "Design"
+      }
+     ],
+     [
+      "office_project_management_search_tasks",
+      {
+       "assigned_to_email": "leila.azizi@atlas.com",
+       "board": "Back end"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_get_task_information_by_id",
+      {
+       "field": "list_name",
+       "task_id": "00000113"
+      }
+     ]
+    ]
+   ],
+   "projects-060": [
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "Aisha"
+      }
+     ],
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "Jinsoo"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_search_tasks",
+      {
+       "assigned_to_email": "jinsoo.kim@atlas.com",
+       "list_name": "Backlog"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_update_task",
+      {
+       "field": "assigned_to_email",
+       "new_value": "aisha.chen@atlas.com",
+       "task_id": "00000257"
+      }
+     ],
+     [
+      "office_project_management_update_task",
+      {
+       "field": "assigned_to_email",
+       "new_value": "aisha.chen@atlas.com",
+       "task_id": "00000250"
+      }
+     ]
+    ]
+   ],
+   "projects-070": [
+    [
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "kofi"
+      }
+     ],
+     [
+      "office_company_directory_find_email_address",
+      {
+       "name": "jinsoo"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_search_tasks",
+      {
+       "assigned_to_email": "jinsoo.kim@atlas.com"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "query": "jinsoo urgent"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "query": "urgent"
+      }
+     ]
+    ],
+    [
+     [
+      "office_email_search_emails",
+      {
+       "query": "payment gateway"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "brand colors"
+      }
+     ],
+     [
+      "office_calendar_search_events",
+      {
+       "query": "payment gateway"
+      }
+     ]
+    ],
+    [
+     [
+      "office_calendar_search_events",
+      {
+       "query": "logo"
+      }
+     ]
+    ],
+    [
+     [
+      "office_project_management_update_task",
+      {
+       "field": "assigned_to_email",
+       "new_value": "kofi.mensah@atlas.com",
+       "task_id": "00000250"
+      }
+     ]
+    ]
+   ]
+  },
+  "opencode": {
+   "analytics-000": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 50 });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.analytics_create_plot({ time_min: \"2023-11-21\", time_max: \"2023-11-30\", value_to_plot: \"total_visits\", plot_type: \"bar\" });"
+      }
+     ]
+    ]
+   ],
+   "analytics-010": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 50 });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.analytics_create_plot({ time_min: \"2023-10-10\", time_max: \"2023-10-10\", value_to_plot: \"total_visits\", plot_type: \"histogram\" });"
+      }
+     ]
+    ]
+   ],
+   "analytics-020": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 50 })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const a = await tools.office.analytics_create_plot({ time_min: \"2023-11-05\", time_max: \"2023-11-21\", value_to_plot: \"user_engaged\", plot_type: \"histogram\" });\nconst b = await tools.office.analytics_create_plot({ time_min: \"2023-11-05\", time_max: \"2023-11-21\", value_to_plot: \"total_visits\", plot_type: \"histogram\" });\nreturn { a, b };"
+      }
+     ]
+    ]
+   ],
+   "analytics-030": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({namespace: \"office\", limit: 50});"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.analytics_total_visits_count({time_min: \"2023-09-13\", time_max: \"2023-11-30\"});"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const data = {\"2023-09-13\":13,\"2023-09-14\":6,\"2023-09-15\":7,\"2023-09-16\":10,\"2023-09-17\":10,\"2023-09-18\":12,\"2023-09-19\":21,\"2023-09-20\":7,\"2023-09-21\":9,\"2023-09-22\":10,\"2023-09-23\":9,\"2023-09-24\":15,\"2023-09-25\":8,\"2023-09-26\":14,\"2023-09-27\":15,\"2023-09-28\":14,\"2023-09-29\":9,\"2023-09-30\":10,\"2023-10-01\":3,\"2023-10-02\":15,\"2023-10-03\":11,\"2023-10-04\":9,\"2023-10-05\":14,\"2023-10-06\":13,\"2023-10-07\":14,\"2023-10-08\":15,\"2023-10-09\":13,\"2023-10-10\":10,\"2023-10-11\":9,\"2023-10-12\":9,\"2023-10-13\":8,\"2023-10-14\":10,\"2023-10-15\":14,\"2023-10-16\":9,\"2023-10-17\":15,\"2023-10-18\":16,\"2023-10-19\":9,\"2023-10-20\":8,\"2023-10-21\":15,\"2023-10-22\":13,\"2023-10-23\":8,\"2023-10-24\":21,\"2023-10-25\":7,\"2023-10-26\":10,\"2023-10-27\":11,\"2023-10-28\":17,\"2023-10-29\":14,\"2023-10-30\":12,\"2023-10-31\":9,\"2023-11-01\":16,\"2023-11-02\":13,\"2023-11-03\":11,\"2023-11-04\":9,\"2023-11-05\":10,\"2023-11-06\":10,\"2023-11-07\":13,\"2023-11-08\":11,\"2023-11-09\":14,\"2023-11-10\":11,\"2023-11-11\":10,\"2023-11-12\":12,\"2023-11-13\":8,\"2023-11-14\":13,\"2023-11-15\":11,\"2023-11-16\":7,\"2023-11-17\":7,\"2023-11-18\":6,\"2023-11-19\":10,\"2023-11-20\":13,\"2023-11-21\":11,\"2023-11-22\":10,\"2023-11-23\":7,\"2023-11-24\":9,\"2023-11-25\":14,\"2023-11-26\":6,\"2023-11-27\":6,\"2023-11-28\":19,\"2023-11-29\":10};\nconst vals = Object.entries(data);\nconst min = Math.min(...vals.map(v=>v[1]));\nreturn {min, minDates: vals.filter(v=>v[1]===min).map(v=>v[0]), anyLessThan3: vals.some(v=>v[1]<3)};"
+      }
+     ]
+    ]
+   ],
+   "analytics-040": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({namespace:\"office\", limit:50})"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const r1 = await tools.office.analytics_create_plot({time_min:\"2023-09-04\", time_max:\"2023-11-30\", value_to_plot:\"session_duration_seconds\", plot_type:\"bar\"});\nconst r2 = await tools.office.analytics_create_plot({time_min:\"2023-09-04\", time_max:\"2023-11-30\", value_to_plot:\"user_engaged\", plot_type:\"bar\"});\nreturn [r1, r2];"
+      }
+     ]
+    ]
+   ],
+   "analytics-050": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 50 })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.analytics_total_visits_count({ time_min: \"2023-11-23\", time_max: \"2023-11-30\" })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.analytics_total_visits_count({ time_min: \"2023-11-22\", time_max: \"2023-11-30\" })"
+      }
+     ]
+    ]
+   ],
+   "analytics-060": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({namespace: 'office', limit: 50});"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const sep = await tools.office.analytics_engaged_users_count({time_min: \"2023-09-25\", time_max: \"2023-09-25\"});\nconst nov = await tools.office.analytics_engaged_users_count({time_min: \"2023-11-30\", time_max: \"2023-11-30\"});\nreturn {sep, nov};"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const nov = await tools.office.analytics_engaged_users_count({time_min: \"2023-11-01\", time_max: \"2023-11-30\"});\nreturn nov;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const sep = await tools.office.analytics_engaged_users_count({time_min: \"2023-09-20\", time_max: \"2023-09-30\"});\nconst sum = Object.values(sep).reduce((a,b)=>a+b,0);\nreturn {sep, avg: sum/Object.values(sep).length};"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const nov = await tools.office.analytics_engaged_users_count({time_min: \"2023-11-01\", time_max: \"2023-11-30\"});\nconst vals = Object.values(nov);\nconst sum = vals.reduce((a,b)=>a+b,0);\nreturn {sum, avg: sum/vals.length, count: vals.length};"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const tv = await tools.office.analytics_total_visits_count({time_min: \"2023-09-25\", time_max: \"2023-09-25\"});\nconst tvNov = await tools.office.analytics_total_visits_count({time_min: \"2023-11-23\", time_max: \"2023-11-29\"});\nconst eNov = {\"2023-11-23\":2,\"2023-11-24\":5,\"2023-11-25\":8,\"2023-11-26\":2,\"2023-11-27\":4,\"2023-11-28\":8,\"2023-11-29\":5};\nreturn {tv, tvNov};"
+      }
+     ]
+    ]
+   ],
+   "analytics-070": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 50 });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const r = await tools.office.analytics_engaged_users_count({ time_min: \"2023-11-26\", time_max: \"2023-11-30\" });\nreturn r;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const r = await tools.office.analytics_create_plot({ time_min: \"2023-11-26\", time_max: \"2023-11-29\", value_to_plot: \"user_engaged\", plot_type: \"line\" });\nreturn r;"
+      }
+     ]
+    ]
+   ],
+   "analytics-080": [
+    [
+     [
+      "execute",
+      {
+       "code": "const r = await search({ namespace: \"office\", limit: 50 });\nreturn r;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const a = await tools.office.analytics_get_average_session_duration({ time_min: \"2023-11-20\", time_max: \"2023-11-20\" });\nconst b = await tools.office.analytics_get_average_session_duration({ time_min: \"2023-11-27\", time_max: \"2023-11-27\" });\nreturn { a, b };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const p = await tools.office.analytics_create_plot({ time_min: \"2023-11-20\", time_max: \"2023-11-27\", value_to_plot: \"session_duration_seconds\", plot_type: \"line\" });\nreturn p;"
+      }
+     ]
+    ]
+   ],
+   "analytics-090": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 50 });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const visits = await tools.office.analytics_total_visits_count({ time_min: \"2023-11-25\", time_max: \"2023-11-30\" });\nconst engaged = await tools.office.analytics_engaged_users_count({ time_min: \"2023-11-25\", time_max: \"2023-11-30\" });\nreturn { visits, engaged };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const v30 = await tools.office.analytics_total_visits_count({ time_min: \"2023-11-30\", time_max: \"2023-11-30\" });\nconst e30 = await tools.office.analytics_engaged_users_count({ time_min: \"2023-11-30\", time_max: \"2023-11-30\" });\nreturn { v30, e30 };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const p1 = await tools.office.analytics_create_plot({ time_min: \"2023-11-25\", time_max: \"2023-11-30\", value_to_plot: \"total_visits\", plot_type: \"line\" });\nreturn p1;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const p2 = await tools.office.analytics_create_plot({ time_min: \"2023-11-25\", time_max: \"2023-11-30\", value_to_plot: \"user_engaged\", plot_type: \"line\" });\nreturn p2;"
+      }
+     ]
+    ]
+   ],
+   "analytics-100": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ query: \"\", namespace: \"office\", limit: 50 })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const [direct, referral, search, social] = await Promise.all([\n  tools.office.analytics_traffic_source_count({ time_min: \"2023-09-28\", time_max: \"2023-11-30\", traffic_source: \"direct\" }),\n  tools.office.analytics_traffic_source_count({ time_min: \"2023-09-28\", time_max: \"2023-11-30\", traffic_source: \"referral\" }),\n  tools.office.analytics_traffic_source_count({ time_min: \"2023-09-28\", time_max: \"2023-11-30\", traffic_source: \"search engine\" }),\n  tools.office.analytics_traffic_source_count({ time_min: \"2023-09-28\", time_max: \"2023-11-30\", traffic_source: \"social media\" }),\n]);\nconst sum = o => Object.values(o).reduce((a,b)=>a+b,0);\nreturn { direct: sum(direct), referral: sum(referral), search_engine: sum(search), social_media: sum(social) };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.analytics_create_plot({ time_min: \"2023-09-28\", time_max: \"2023-11-30\", value_to_plot: \"visits_direct\", plot_type: \"line\" })"
+      }
+     ]
+    ]
+   ],
+   "analytics-110": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 50 })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const [sm, se] = await Promise.all([\n  tools.office.analytics_traffic_source_count({ time_min: \"2023-10-19\", time_max: \"2023-11-30\", traffic_source: \"social media\" }),\n  tools.office.analytics_traffic_source_count({ time_min: \"2023-10-19\", time_max: \"2023-11-30\", traffic_source: \"search engine\" })\n]);\nreturn { sm, se };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const sm = {\"2023-10-19\":4,\"2023-10-20\":2,\"2023-10-21\":4,\"2023-10-22\":1,\"2023-10-23\":4,\"2023-10-24\":9,\"2023-10-25\":4,\"2023-10-26\":2,\"2023-10-27\":4,\"2023-10-28\":4,\"2023-10-29\":7,\"2023-10-30\":1,\"2023-10-31\":2,\"2023-11-01\":2,\"2023-11-02\":5,\"2023-11-03\":3,\"2023-11-04\":2,\"2023-11-05\":4,\"2023-11-06\":2,\"2023-11-07\":5,\"2023-11-08\":3,\"2023-11-09\":1,\"2023-11-10\":2,\"2023-11-11\":3,\"2023-11-12\":2,\"2023-11-13\":1,\"2023-11-14\":3,\"2023-11-15\":1,\"2023-11-16\":1,\"2023-11-17\":1,\"2023-11-18\":2,\"2023-11-19\":1,\"2023-11-20\":2,\"2023-11-21\":0,\"2023-11-22\":3,\"2023-11-23\":0,\"2023-11-24\":4,\"2023-11-25\":4,\"2023-11-26\":0,\"2023-11-27\":1,\"2023-11-28\":5,\"2023-11-29\":4};\nconst se = {\"2023-10-19\":1,\"2023-10-20\":2,\"2023-10-21\":3,\"2023-10-22\":0,\"2023-10-23\":0,\"2023-10-24\":1,\"2023-10-25\":2,\"2023-10-26\":2,\"2023-10-27\":1,\"2023-10-28\":2,\"2023-10-29\":3,\"2023-10-30\":1,\"2023-10-31\":2,\"2023-11-01\":0,\"2023-11-02\":2,\"2023-11-03\":2,\"2023-11-04\":1,\"2023-11-05\":0,\"2023-11-06\":1,\"2023-11-07\":1,\"2023-11-08\":1,\"2023-11-09\":2,\"2023-11-10\":1,\"2023-11-11\":0,\"2023-11-12\":1,\"2023-11-13\":0,\"2023-11-14\":2,\"2023-11-15\":1,\"2023-11-16\":1,\"2023-11-17\":1,\"2023-11-18\":0,\"2023-11-19\":2,\"2023-11-20\":1,\"2023-11-21\":2,\"2023-11-22\":3,\"2023-11-23\":1,\"2023-11-24\":1,\"2023-11-25\":0,\"2023-11-26\":1,\"2023-11-27\":0,\"2023-11-28\":2,\"2023-11-29\":1};\nconst sum = o => Object.values(o).reduce((a,b)=>a+b,0);\nreturn { sm_total: sum(sm), se_total: sum(se) };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const [p1, p2] = await Promise.all([\n  tools.office.analytics_create_plot({ time_min: \"2023-10-19\", time_max: \"2023-11-30\", value_to_plot: \"visits_social_media\", plot_type: \"bar\" }),\n  tools.office.analytics_create_plot({ time_min: \"2023-10-19\", time_max: \"2023-11-30\", value_to_plot: \"visits_search_engine\", plot_type: \"bar\" })\n]);\nreturn { p1, p2 };"
+      }
+     ]
+    ]
+   ],
+   "calendar-000": [
+    [
+     [
+      "execute",
+      {
+       "code": "const r = await search({ namespace: \"office\", limit: 30 });\nreturn r;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const r = await tools.office.calendar_search_events({ time_min: \"2023-12-13 00:00:00\", time_max: \"2023-12-13 23:59:59\" });\nreturn r;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_delete_event({ event_id: \"00000256\" });"
+      }
+     ]
+    ]
+   ],
+   "calendar-010": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 30 });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_search_events({ time_min: \"2023-12-19 00:00:00\", time_max: \"2023-12-19 23:59:59\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_update_event({ event_id: \"00000020\", field: \"event_name\", new_value: \"casual catch-up\" });"
+      }
+     ]
+    ]
+   ],
+   "calendar-020": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 30 })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const dir = await tools.office.company_directory_find_email_address({ name: \"Kofi\" });\nconst events = await tools.office.calendar_search_events({ query: \"Kofi\", time_min: \"2023-12-04 00:00:00\", time_max: \"2023-12-04 23:59:59\" });\nreturn { dir, events };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_search_events({ query: \"kofi.mensah@atlas.com\", time_min: \"2023-12-04 00:00:00\", time_max: \"2023-12-04 23:59:59\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_search_events({ query: \"Kofi\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_search_events({ query: \"\", time_min: \"2023-12-04 00:00:00\", time_max: \"2023-12-04 23:59:59\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_update_event({ event_id: \"00000109\", field: \"event_start\", new_value: \"2023-12-04 12:00:00\" });"
+      }
+     ]
+    ]
+   ],
+   "calendar-030": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ query: \"calendar meetings list\", namespace: \"office\", limit: 10 })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_search_events({ query: \"Year-End Performance Assessment\" })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_search_events({ query: \"Year-End Performance Assessment\", time_min: \"2023-11-30 00:00:00\" })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_search_events({ query: \"Year-End Performance Assessment\", time_min: \"2023-12-02 00:00:00\" })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_delete_event({ event_id: \"00000091\" })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.email_send_email({ recipient: \"leila.azizi@atlas.com\", subject: \"Cancelled: Year-End Performance Assessment\", body: \"Hi Leila,\\n\\nThe Year-End Performance Assessment scheduled for 2023-12-01 at 10:00 has been cancelled.\\n\\nBest regards\" })"
+      }
+     ]
+    ]
+   ],
+   "calendar-040": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 30 })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_search_events({ query: \"process review\", time_min: \"2023-11-30 00:00:00\" })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const a = await tools.office.calendar_search_events({ query: \"Process\", time_min: \"2023-11-30 00:00:00\" });\nconst b = await tools.office.calendar_search_events({ query: \"review\", time_min: \"2023-11-30 00:00:00\" });\nreturn { a, b }"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_update_event({ event_id: \"00000137\", field: \"event_name\", new_value: \"Customer Insight Forum\" })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_get_event_information_by_id({ event_id: \"00000137\", field: \"event_name\" })"
+      }
+     ]
+    ]
+   ],
+   "calendar-050": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({namespace: \"office\", limit: 30})"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const email = await tools.office.company_directory_find_email_address({name: \"Sofia\"});\nreturn email;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const events = await tools.office.calendar_search_events({query: \"sofia.santos@atlas.com\", time_min: \"2023-11-30 00:00:00\"});\nreturn events;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const events = await tools.office.calendar_search_events({query: \"Sofia\", time_min: \"2023-11-30 00:00:00\"});\nreturn events;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_delete_event({event_id: \"00000027\"});"
+      }
+     ]
+    ]
+   ],
+   "calendar-060": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 50 });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const dir = await tools.office.company_directory_find_email_address({ name: \"Sofia\" });\nreturn dir;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const events = await tools.office.calendar_search_events({ query: \"sofia.santos@atlas.com\", time_min: \"2023-11-27 00:00:00\", time_max: \"2023-11-30 23:59:59\" });\nreturn events;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const events = await tools.office.calendar_search_events({ query: \"Sofia\", time_min: \"2023-11-27 00:00:00\", time_max: \"2023-11-30 23:59:59\" });\nreturn events;"
+      }
+     ]
+    ]
+   ],
+   "calendar-070": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 30 });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const ev = await tools.office.calendar_search_events({ time_min: \"2023-12-06 00:00:00\", time_max: \"2023-12-06 23:59:59\" });\nreturn ev;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const r1 = await tools.office.calendar_delete_event({ event_id: \"00000038\" });\nconst r2 = await tools.office.calendar_delete_event({ event_id: \"00000242\" });\nreturn [r1, r2];"
+      }
+     ]
+    ]
+   ],
+   "calendar-080": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 30 })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.company_directory_find_email_address({ name: \"raj\" })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_search_events({ query: \"raj\", time_min: \"2023-11-30 00:00:00\" })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const a = await tools.office.calendar_search_events({ query: \"raj.patel@atlas.com\", time_min: \"2023-11-30 00:00:00\" });\nconst b = await tools.office.calendar_search_events({ query: \"Raj\", time_min: \"2023-11-30 00:00:00\" });\nreturn { a, b };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const ids = [\"00000093\",\"00000242\",\"00000012\"];\nconst results = [];\nfor (const id of ids) results.push(await tools.office.calendar_delete_event({ event_id: id }));\nreturn results;"
+      }
+     ]
+    ]
+   ],
+   "calendar-090": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 30 });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const r1 = await tools.office.calendar_search_events({ query: \"conclave\", time_min: \"2023-11-30 00:00:00\" });\nreturn r1;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const r1 = await tools.office.calendar_search_events({ query: \"Board\", time_min: \"2023-11-30 00:00:00\" });\nconst r2 = await tools.office.calendar_search_events({ query: \"Directors\", time_min: \"2023-11-30 00:00:00\" });\nconst r3 = await tools.office.calendar_search_events({ query: \"Conclave\" });\nreturn { r1, r2, r3 };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const queries = [\"Board of Directors\", \"BoD\", \"conclave\", \"Conclave\", \"board\"];\nconst results = {};\nfor (const q of queries) {\n  results[q] = await tools.office.calendar_search_events({ query: q, time_min: \"2023-11-30 00:00:00\" });\n}\nreturn results;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const ranges = [\n  [\"2023-12-01 00:00:00\", \"2024-03-31 23:59:59\"],\n  [\"2024-04-01 00:00:00\", \"2024-08-31 23:59:59\"],\n  [\"2024-09-01 00:00:00\", \"2025-12-31 23:59:59\"]\n];\nconst out = [];\nfor (const [a,b] of ranges) {\n  out.push(await tools.office.calendar_search_events({ query: \"Conclave\", time_min: a, time_max: b }));\n}\nreturn out;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_search_events({ query: \"Conclave\", time_min: \"2023-11-13 00:00:00\", time_max: \"2023-11-30 23:59:59\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const tests = [\n  { query: \"Conclave\", time_min: \"2023-11-30 00:00:00\", time_max: \"2023-11-30 23:59:59\" },\n  { query: \"Board Conclave\" },\n  { query: \"Directors Conclave\" },\n  { query: \"Board of Directors Conclave\", time_min: \"2023-11-30 00:00:00\" },\n  { query: \"conclave\", time_min: \"2023-12-22 00:00:00\" },\n  { query: \"Conclave\", time_min: \"2023-12-22 00:00:00\" }\n];\nconst out = [];\nfor (const t of tests) out.push({ t, r: await tools.office.calendar_search_events(t) });\nreturn out;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_search_events({ query: \"Directors Conclave\", time_min: \"2023-10-12 00:00:00\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const windows = [\n  [\"2023-11-30 00:00:00\",\"2023-12-31 23:59:59\"],\n  [\"2024-01-01 00:00:00\",\"2024-06-30 23:59:59\"],\n  [\"2024-07-01 00:00:00\",\"2024-12-31 23:59:59\"],\n  [\"2025-01-01 00:00:00\",\"2026-12-31 23:59:59\"]\n];\nconst out=[];\nfor (const [a,b] of windows) out.push(await tools.office.calendar_search_events({ query: \"Conclave\", time_min: a, time_max: b }));\nreturn out;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_delete_event({ event_id: \"00000170\" });"
+      }
+     ]
+    ]
+   ],
+   "calendar-100": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({namespace: \"office\", limit: 50})"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.company_directory_find_email_address({name: \"nia\"})"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_search_events({query: \"onboarding\", time_min: \"2023-12-08 00:00:00\", time_max: \"2023-12-08 23:59:59\"})"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_search_events({query: \"nia.johnson@atlas.com\", time_min: \"2023-12-08 00:00:00\", time_max: \"2023-12-08 23:59:59\"})"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_search_events({time_min: \"2023-12-08 00:00:00\", time_max: \"2023-12-08 23:59:59\"})"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_create_event({event_name: \"New Employee Onboarding\", participant_email: \"nia.johnson@atlas.com\", event_start: \"2023-12-08 15:30:00\", duration: \"90\"})"
+      }
+     ]
+    ]
+   ],
+   "crm-000": [
+    [
+     [
+      "execute",
+      {
+       "code": "const res = await search({ namespace: \"office\", limit: 50 });\nreturn res;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.customer_relationship_manager_search_customers({ customer_name: \"Cameron Anderson\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.customer_relationship_manager_update_customer({ customer_id: \"00000048\", field: \"status\", new_value: \"Qualified\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.customer_relationship_manager_search_customers({ customer_name: \"Cameron\" });"
+      }
+     ]
+    ]
+   ],
+   "crm-010": [
+    [
+     [
+      "execute",
+      {
+       "code": "return search({ namespace: 'office', limit: 50 });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.customer_relationship_manager_search_customers({ customer_name: 'Casey White' });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.customer_relationship_manager_delete_customer({ customer_id: '00000167' });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.customer_relationship_manager_search_customers({ customer_name: 'Casey' });"
+      }
+     ]
+    ]
+   ],
+   "crm-020": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 50 });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const dir = await tools.office.company_directory_find_email_address({ name: \"Nadia\" });\nconst emails = await tools.office.email_search_emails({ query: \"Morgan Wilson\" });\nreturn { dir, emails };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const crm = await tools.office.customer_relationship_manager_search_customers({ customer_name: \"Morgan\" });\nconst emails2 = await tools.office.email_search_emails({ query: \"Morgan\" });\nreturn { crm, emails2 };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const crmW = await tools.office.customer_relationship_manager_search_customers({ customer_name: \"Wilson\" });\nconst emW = await tools.office.email_search_emails({ query: \"Wilson\" });\nreturn { crmW, emW };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const a = await tools.office.email_search_emails({ query: \"new lead\" });\nconst b = await tools.office.email_search_emails({ query: \"Morgan Wilson\" });\nconst c = await tools.office.calendar_search_events({ query: \"Morgan\" });\nreturn { a, b, c };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const a = await tools.office.email_search_emails({ query: \"morgan.wilson\" });\nconst b = await tools.office.email_search_emails({ query: \"nanopathenergy\" });\nconst c = await tools.office.email_search_emails({ query: \"Nadia\" });\nreturn { a, b, c };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.customer_relationship_manager_add_customer({\n  customer_name: \"Morgan Wilson\",\n  assigned_to_email: \"nadia.moreau@atlas.com\",\n  status: \"Lead\",\n  notes: \"New lead, assigned to Nadia Moreau.\"\n});"
+      }
+     ]
+    ]
+   ],
+   "crm-030": [
+    [
+     [
+      "execute",
+      {
+       "code": "const r = await search({ namespace: \"office\", limit: 50 }); return r;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const [cust, raj] = await Promise.all([\n  tools.office.customer_relationship_manager_search_customers({ customer_name: \"Dakota Wilson\" }),\n  tools.office.company_directory_find_email_address({ name: \"Raj\" })\n]);\nreturn { cust, raj };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.customer_relationship_manager_update_customer({ customer_id: \"00000076\", field: \"assigned_to_email\", new_value: \"raj.patel@atlas.com\" });"
+      }
+     ]
+    ]
+   ],
+   "crm-040": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({namespace: \"office\", limit: 30});"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const lena = await tools.office.company_directory_find_email_address({name: \"Lena\"});\nconst akira = await tools.office.company_directory_find_email_address({name: \"Akira\"});\nreturn {lena, akira};"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.customer_relationship_manager_search_customers({assigned_to_email: \"lena.schmidt@atlas.com\", status: \"Lead\", product_interest: \"Software\"});"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.customer_relationship_manager_search_customers({assigned_to_email: \"lena.schmidt@atlas.com\", product_interest: \"Software\"});"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.customer_relationship_manager_search_customers({assigned_to_email: \"lena.schmidt@atlas.com\", status: \"Lead\"});"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const ids = [\"00000076\", \"00000063\", \"00000113\"];\nconst results = [];\nfor (const id of ids) {\n  results.push(await tools.office.customer_relationship_manager_update_customer({customer_id: id, field: \"assigned_to_email\", new_value: \"akira.sato@atlas.com\"}));\n}\nreturn results;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.customer_relationship_manager_search_customers({assigned_to_email: \"akira.sato@atlas.com\", status: \"Lead\", product_interest: \"Software\"});"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.customer_relationship_manager_search_customers({customer_name: \"Jamie Johnson\", assigned_to_email: \"akira.sato@atlas.com\"});"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.customer_relationship_manager_search_customers({assigned_to_email: \"lena.schmidt@atlas.com\", status: \"Lead\", product_interest: \"Software\", last_contact_date_max: \"2023-10-01\"});"
+      }
+     ]
+    ]
+   ],
+   "crm-050": [
+    [
+     [
+      "execute",
+      {
+       "code": "const r = await search({ namespace: \"office\", limit: 50 });\nreturn r;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const [sofia, raj] = await Promise.all([\n  tools.office.company_directory_find_email_address({ name: \"Sofia\" }),\n  tools.office.company_directory_find_email_address({ name: \"Raj\" })\n]);\nreturn { sofia, raj };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const [q1, q2, p1, p2] = await Promise.all([\n  tools.office.customer_relationship_manager_search_customers({ assigned_to_email: \"sofia.santos@atlas.com\", product_interest: \"Services\", status: \"Qualified\" }),\n  tools.office.customer_relationship_manager_search_customers({ assigned_to_email: \"sofia.santos@atlas.com\", product_interest: \"Services\", status: \"Proposal\" }),\n]);\nreturn { q1, q2 };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const r = await tools.office.customer_relationship_manager_search_customers({ assigned_to_email: \"sofia.santos@atlas.com\", status: \"Proposal\" });\nreturn r;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const r = await Promise.all([\n  tools.office.customer_relationship_manager_update_customer({ customer_id: \"00000099\", field: \"assigned_to_email\", new_value: \"raj.patel@atlas.com\" }),\n  tools.office.customer_relationship_manager_update_customer({ customer_id: \"00000137\", field: \"assigned_to_email\", new_value: \"raj.patel@atlas.com\" })\n]);\nreturn r;"
+      }
+     ]
+    ]
+   ],
+   "crm-060": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({namespace: \"office\", limit: 30});"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.company_directory_find_email_address({name: \"Sofia\"});"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.customer_relationship_manager_search_customers({assigned_to_email: \"sofia.santos@atlas.com\", status: \"Won\", product_interest: \"Services\"});"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.customer_relationship_manager_search_customers({assigned_to_email: \"sofia.santos@atlas.com\", status: \"Won\"});"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.customer_relationship_manager_delete_customer({customer_id: \"00000048\"});"
+      }
+     ]
+    ]
+   ],
+   "crm-070": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 50 });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.customer_relationship_manager_search_customers({ status: \"Proposal\", product_interest: \"Software\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.customer_relationship_manager_search_customers({ status: \"Proposal\", product_interest: \"Software\", last_contact_date_max: \"2023-11-09\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.customer_relationship_manager_search_customers({ status: \"Proposal\", product_interest: \"Software\", last_contact_date_min: \"2023-11-10\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const a = await tools.office.customer_relationship_manager_search_customers({ status: \"Proposal\", product_interest: \"Software\", last_contact_date_max: \"2023-10-28\" });\nconst b = await tools.office.email_search_emails({ query: \"jamie.davis@omnibiotech\" });\nconst c = await tools.office.email_search_emails({ query: \"avery.thompson@ultrapathfoods\" });\nreturn { a, b, c };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const b = await tools.office.email_search_emails({ query: \"Jamie Davis\" });\nconst c = await tools.office.email_search_emails({ query: \"Avery Thompson\" });\nreturn { b, c };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.email_search_emails({ query: \"proposal\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const a = await tools.office.email_search_emails({ query: \"Proposal\" });\nconst b = await tools.office.email_search_emails({ query: \"software\" });\nreturn { a, b };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const a = await tools.office.customer_relationship_manager_search_customers({ status: \"Proposal\", product_interest: \"Software\", follow_up_by_max: \"2023-11-09\" });\nconst b = await tools.office.customer_relationship_manager_search_customers({ status: \"Proposal\", product_interest: \"Software\", follow_up_by_min: \"2023-11-10\" });\nreturn { a, b };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const a = await tools.office.email_search_emails({ query: \"omnibiotech\" });\nconst b = await tools.office.email_search_emails({ query: \"ultrapathfoods\" });\nconst c = await tools.office.email_search_emails({ query: \"ecoscopeinnovations\" });\nreturn { a, b, c };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const a = await tools.office.customer_relationship_manager_update_customer({ customer_id: \"00000007\", field: \"status\", new_value: \"Lost\" });\nconst b = await tools.office.customer_relationship_manager_update_customer({ customer_id: \"00000147\", field: \"status\", new_value: \"Lost\" });\nreturn { a, b };"
+      }
+     ]
+    ]
+   ],
+   "email-000": [
+    [
+     [
+      "execute",
+      {
+       "code": "return search({namespace: \"office\", limit: 30});"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.company_directory_find_email_address({name: \"Nadia\"});"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.email_search_emails({query: \"nadia.moreau@atlas.com\"});"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.email_search_emails({query: \"Nadia\"});"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.email_search_emails({query: \"nadia.moreau@atlas.com\", date_min: \"2023-11-28\"});"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.email_delete_email({email_id: \"00000479\"});"
+      }
+     ]
+    ]
+   ],
+   "email-010": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 30 });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.company_directory_find_email_address({ name: \"Yuki\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.email_search_emails({ query: \"yuki.tanaka@atlas.com\", date_min: \"2023-11-27\", date_max: \"2023-11-30\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.email_search_emails({ query: \"yuki\", date_min: \"2023-11-27\", date_max: \"2023-11-30\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.email_search_emails({ query: \"yuki\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.email_search_emails({ date_min: \"2023-11-27\", date_max: \"2023-11-30\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const a = await tools.office.email_search_emails({ query: \"yuki\", date_min: \"2023-11-26\", date_max: \"2023-11-30\" });\nconst b = await tools.office.email_search_emails({ query: \"yuki.tanaka\", date_min: \"2023-11-27\", date_max: \"2023-11-30\" });\nreturn { a, b };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const a = await tools.office.email_search_emails({ query: \"Tanaka\", date_min: \"2023-11-27\", date_max: \"2023-11-30\" });\nconst b = await tools.office.email_search_emails({ query: \"yuki.tanaka@atlas.com\", date_min: \"2023-11-25\", date_max: \"2023-11-30\" });\nconst c = await tools.office.email_search_emails({ query: \"Yuki\", date_min: \"2023-11-28\", date_max: \"2023-11-30\" });\nreturn { a, b, c };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const r = await tools.office.email_search_emails({ query: \"Task Update\", date_min: \"2023-11-27\", date_max: \"2023-11-30\" });\nreturn r.map(e => [e.email_id, e.sent_datetime, e.sender_recipient || e['sender/recipient']]);"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const a = await tools.office.email_search_emails({ query: \"yuki\", date_min: \"2023-11-27\" });\nconst b = await tools.office.email_search_emails({ query: \"yuki\", date_max: \"2023-11-30\" });\nreturn { a, b };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const a = await tools.office.email_search_emails({ query: \"tanaka\", date_min: \"2023-11-27\" });\nconst b = await tools.office.email_search_emails({ query: \"yuki\", date_min: \"2023-11-24\", date_max: \"2023-11-27\" });\nreturn { a, b };"
+      }
+     ]
+    ]
+   ],
+   "email-020": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 30 });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.company_directory_find_email_address({ name: \"kofi\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.email_send_email({ recipient: \"kofi.mensah@atlas.com\", subject: \"Task Update on Improve UX of onboarding process\", body: \"Hey kofi,\\n\\nI wanted to let you know that I've completed the tasks for the status briefing. Looking forward to your feedback.\\n\\nCheers,\\n\\nSam\" });"
+      }
+     ]
+    ]
+   ],
+   "email-030": [
+    [
+     [
+      "execute",
+      {
+       "code": "const r = await search({ query: \"email inbox reply send\", namespace: \"office\", limit: 10 }); return r;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const r = await tools.office.email_search_emails({ query: \"Update on Client Appreciation Gala\" }); return r;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const r = await tools.office.email_search_emails({ query: \"yuki\" }); return r;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const r = await tools.office.email_reply_email({ email_id: \"00000234\", body: \"Thanks for the update - I will get back to you tomorrow.\" }); return r;"
+      }
+     ]
+    ]
+   ],
+   "email-040": [
+    [
+     [
+      "execute",
+      {
+       "code": "return search({namespace: \"office\", limit: 30});"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const [chenwei, carlos] = await Promise.all([\n  tools.office.company_directory_find_email_address({name: \"chenwei\"}),\n  tools.office.company_directory_find_email_address({name: \"carlos\"})\n]);\nreturn {chenwei, carlos};"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const res = await tools.office.email_search_emails({query: \"Update on Supply Chain Enhancement Workshop\", date_min: \"2023-11-20\", date_max: \"2023-11-26\"});\nreturn res;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const a = await tools.office.email_search_emails({query: \"Supply Chain Enhancement Workshop\", date_min: \"2023-11-20\", date_max: \"2023-11-26\"});\nconst b = await tools.office.email_search_emails({query: \"chenwei.zhang@atlas.com\", date_min: \"2023-11-20\", date_max: \"2023-11-26\"});\nreturn {a, b};"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const a = await tools.office.email_search_emails({query: \"Supply Chain\", date_min: \"2023-11-20\", date_max: \"2023-11-29\"});\nconst b = await tools.office.email_search_emails({query: \"chenwei.zhang@atlas.com\", date_min: \"2023-11-27\", date_max: \"2023-11-29\"});\nreturn {a, b};"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const a = await tools.office.email_search_emails({query: \"Workshop\", date_min: \"2023-11-20\", date_max: \"2023-11-29\"});\nreturn a;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.email_forward_email({email_id: \"00000337\", recipient: \"carlos.rodriguez@atlas.com\"});"
+      }
+     ]
+    ]
+   ],
+   "email-050": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 30 });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.email_search_emails({ query: \"Task Update on Add authentication for email notification\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.company_directory_find_email_address({ name: \"Olga\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.email_forward_email({ email_id: \"00000436\", recipient: \"olga.petrova@atlas.com\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.email_forward_email({ email_id: \"00000199\", recipient: \"olga.petrova@atlas.com\" });"
+      }
+     ]
+    ]
+   ],
+   "email-060": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 50 })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const dir = await tools.office.company_directory_find_email_address({ name: \"Fatima\" });\nconst dir2 = await tools.office.company_directory_find_email_address({ name: \"Kofi\" });\nreturn { dir, dir2 };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const res = await tools.office.email_search_emails({ query: \"fatima.khan@atlas.com\" });\nreturn res;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const res = await tools.office.email_search_emails({ query: \"fatima\", date_min: \"2023-11-29\", date_max: \"2023-11-30\" });\nreturn res;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const res = await tools.office.email_forward_email({ email_id: \"00000119\", recipient: \"kofi.mensah@atlas.com\" });\nreturn res;"
+      }
+     ]
+    ]
+   ],
+   "email-070": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 30 });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const r = await tools.office.email_search_emails({ query: \"Update on feedback discussion\" });\nreturn r;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const r = await tools.office.email_search_emails({ query: \"Update on feedback discussion\", date_min: \"2023-11-19\" });\nreturn r;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const a = await tools.office.company_directory_find_email_address({ name: \"amir\" });\nconst b = await tools.office.company_directory_find_email_address({ name: \"akira\" });\nreturn { a, b };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const r1 = await tools.office.email_forward_email({ email_id: \"00000092\", recipient: \"amir.ali@atlas.com\" });\nconst r2 = await tools.office.email_forward_email({ email_id: \"00000092\", recipient: \"akira.sato@atlas.com\" });\nreturn { r1, r2 };"
+      }
+     ]
+    ]
+   ],
+   "email-080": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: 'office', limit: 30 });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const dir = await tools.office.company_directory_find_email_address({ name: 'sofia' });\nreturn dir;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const emails = await tools.office.email_search_emails({ query: 'sofia.santos@atlas.com' });\nreturn emails;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.email_reply_email({ email_id: '00000438', body: 'Got it, thank you!' });"
+      }
+     ]
+    ]
+   ],
+   "multi-000": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 50 });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.customer_relationship_manager_search_customers({ customer_name: \"Cameron Anderson\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const emails = await tools.office.email_search_emails({ query: \"Cameron Anderson\", date_min: \"2023-11-16\", date_max: \"2023-11-30\" });\nconst emails2 = await tools.office.email_search_emails({ query: \"cameron.anderson\", date_min: \"2023-11-16\", date_max: \"2023-11-30\" });\nconst events = await tools.office.calendar_search_events({ query: \"Cameron\", time_min: \"2023-11-16 00:00:00\", time_max: \"2023-11-30 23:59:59\" });\nreturn { emails, emails2, events };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_search_events({ query: \"\", time_min: \"2023-12-01 00:00:00\", time_max: \"2023-12-01 23:59:59\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const q = [\"meeting\",\"sync\",\"review\",\"call\",\"standup\",\"lunch\",\"1:1\",\"update\",\"planning\",\"interview\"];\nconst results = {};\nfor (const query of q) {\n  results[query] = await tools.office.calendar_search_events({ query, time_min: \"2023-12-01 00:00:00\", time_max: \"2023-12-01 23:59:59\" });\n}\nreturn results;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const q = [\"a\",\"e\",\"i\",\"o\",\"u\",\"t\",\"s\",\"r\",\"n\"];\nconst seen = new Map();\nfor (const query of q) {\n  const r = await tools.office.calendar_search_events({ query, time_min: \"2023-12-01 00:00:00\", time_max: \"2023-12-01 23:59:59\" });\n  for (const ev of r) seen.set(ev.event_id, ev);\n}\nreturn [...seen.values()].sort((a,b)=>a.event_start.localeCompare(b.event_start));"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.email_search_emails({ query: \"cameron\", date_min: \"2023-11-16\", date_max: \"2023-11-30\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_create_event({ event_name: \"Update on Cameron Anderson\", participant_email: \"sofia.santos@atlas.com\", event_start: \"2023-12-01 13:00:00\", duration: \"30\" });"
+      }
+     ]
+    ]
+   ],
+   "multi-010": [
+    [
+     [
+      "execute",
+      {
+       "code": "const r = await search({ namespace: \"office\", limit: 50 });\nreturn r;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const r = await search({ query: \"directory\", limit: 20 });\nreturn r;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const tasks = await tools.office.project_management_search_tasks({});\nreturn tasks;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const a = await tools.office.project_management_search_tasks({ board: \"Back end\" });\nconst b = await tools.office.project_management_search_tasks({ board: \"Front end\" });\nconst c = await tools.office.project_management_search_tasks({ board: \"Design\" });\nreturn { a, b, c };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const boards = [\"Back end\", \"Front end\", \"Design\"];\nconst counts = {};\nfor (const b of boards) {\n  const tasks = await tools.office.project_management_search_tasks({ board: b });\n  for (const t of tasks) {\n    counts[t.assigned_to_email] = (counts[t.assigned_to_email] || 0) + 1;\n  }\n}\nreturn counts;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const reeseDir = await tools.office.company_directory_find_email_address({ name: \"Reese Martinez\" });\nconst yukiDir = await tools.office.company_directory_find_email_address({ name: \"Yuki Tanaka\" });\nconst reeseCrm = await tools.office.customer_relationship_manager_search_customers({ customer_name: \"Reese Martinez\" });\nreturn { reeseDir, yukiDir, reeseCrm };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const yuki = await tools.office.company_directory_find_email_address({ name: \"Yuki\" });\nconst kofi = await tools.office.company_directory_find_email_address({ name: \"Kofi\" });\nconst reeseEmail = await tools.office.customer_relationship_manager_search_customers({ customer_email: \"reese.martinez@greenmindlogics\" });\nconst reeseLeads = await tools.office.customer_relationship_manager_search_customers({ customer_name: \"Reese\" });\nreturn { yuki, kofi, reeseEmail, reeseLeads };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const emails = await tools.office.email_search_emails({ query: \"Reese Martinez\" });\nreturn emails;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const e1 = await tools.office.email_search_emails({ query: \"reese.martinez\" });\nconst e2 = await tools.office.email_search_emails({ query: \"Martinez\" });\nreturn { e1, e2 };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const counts = {};\nfor (const b of [\"Back end\",\"Front end\",\"Design\"]) {\n  const tasks = await tools.office.project_management_search_tasks({ board: b });\n  for (const list of [\"Backlog\",\"In Progress\",\"In Review\",\"Completed\"]) {\n    const t = await tools.office.project_management_search_tasks({ board: b, list_name: list });\n    // sanity check totals\n  }\n  for (const t of tasks) counts[t.assigned_to_email] = (counts[t.assigned_to_email]||0)+1;\n}\nconst sorted = Object.entries(counts).sort((a,b)=>a[1]-b[1]);\nreturn sorted;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const res = await tools.office.customer_relationship_manager_add_customer({\n  customer_name: \"Reese Martinez\",\n  assigned_to_email: \"yuki.tanaka@atlas.com\",\n  status: \"Lead\",\n  customer_email: \"reese.martinez@greenmindlogics\",\n  customer_phone: \"878-645-3060\",\n  last_contact_date: \"2023-10-09\",\n  product_interest: \"Services\",\n  notes: \"2023-10-09: On holiday. 2023-10-09: Met in person.\"\n});\nreturn res;"
+      }
+     ]
+    ]
+   ],
+   "multi-020": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({namespace: \"office\", limit: 50});"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.email_search_emails({query: \"Update on Supply Chain Enhancement Workshop\", date_min: \"2023-10-19\", date_max: \"2023-10-19\"});"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_search_events({query: \"\", time_min: \"2023-12-11 00:00:00\", time_max: \"2023-12-11 23:59:59\"});"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_create_event({event_name: \"Update on Supply Chain Enhancement Workshop\", participant_email: \"chenwei.zhang@atlas.com\", event_start: \"2023-12-11 12:00:00\", duration: \"90\"});"
+      }
+     ]
+    ]
+   ],
+   "multi-030": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 50 })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_search_events({ time_min: \"2023-11-30 00:00:00\", time_max: \"2023-11-30 23:59:59\" })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_search_events({ query: \"Annual Budget Planning Session\" })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_search_events({ query: \"Annual Budget Planning Session\", time_min: \"2023-11-30 00:00:00\", time_max: \"2023-11-30 23:59:59\" })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_search_events({ query: \"Budget\", time_min: \"2023-11-30 00:00:00\", time_max: \"2023-11-30 23:59:59\" })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.email_send_email({ recipient: \"fatima.khan@atlas.com\", subject: \"Annual Budget Planning Session\", body: \"Remember to attend this event.\" })"
+      }
+     ]
+    ]
+   ],
+   "multi-040": [
+    [
+     [
+      "execute",
+      {
+       "code": "const r = await search({ namespace: 'office', limit: 30 });\nreturn r.items.map(i => i.path + ' :: ' + i.description);"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const dir = await tools.office.company_directory_find_email_address({ name: 'yuki' });\nreturn dir;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const emails = await tools.office.email_search_emails({ query: 'yuki.tanaka@atlas.com', date_min: '2023-11-26', date_max: '2023-11-30' });\nreturn emails;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const a = await tools.office.email_search_emails({ query: 'yuki', date_min: '2023-11-26', date_max: '2023-11-30' });\nconst b = await tools.office.email_search_emails({ query: 'Tanaka', date_min: '2023-11-26', date_max: '2023-11-30' });\nreturn { a, b };"
+      }
+     ]
+    ]
+   ],
+   "multi-050": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({query: \"calendar meetings list contacts email\", limit: 10})"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const dir = await tools.office.company_directory_find_email_address({name: \"Amir\"});\nreturn dir;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const ev = await tools.office.calendar_search_events({query: \"amir.ali@atlas.com\"});\nreturn ev;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const ev = await tools.office.calendar_search_events({query: \"amir.ali@atlas.com\", time_min: \"2023-09-29 12:01:00\", time_max: \"2023-11-30 23:59:59\"});\nreturn ev;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const ev = await tools.office.calendar_search_events({query: \"amir.ali@atlas.com\", time_min: \"2023-10-21 00:00:00\", time_max: \"2023-11-30 23:59:59\"});\nreturn ev;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const ev = await tools.office.calendar_search_events({query: \"amir.ali@atlas.com\", time_min: \"2023-10-28 00:00:00\", time_max: \"2023-11-30 23:59:59\"});\nreturn ev;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const res = await tools.office.email_send_email({recipient: \"amir.ali@atlas.com\", subject: \"Catch up soon?\", body: \"We haven't caught up in a while - can you send some availability over next week?\"});\nreturn res;"
+      }
+     ]
+    ]
+   ],
+   "multi-060": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", offset: 10, limit: 20 });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const email = await tools.office.company_directory_find_email_address({ name: \"Leila\" });\nreturn email;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const events = await tools.office.calendar_search_events({ query: \"leila.azizi@atlas.com\", time_min: \"2023-11-30 00:00:00\", time_max: \"2023-12-03 23:59:59\" });\nreturn events;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const events2 = await tools.office.calendar_search_events({ query: \"Leila\", time_min: \"2023-11-30 00:00:00\", time_max: \"2023-12-03 23:59:59\" });\nreturn events2;"
+      }
+     ]
+    ]
+   ],
+   "multi-070": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({namespace: \"office\", limit: 30})"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const dir = await tools.office.company_directory_find_email_address({name: \"jinsoo\"});\nreturn dir;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const tasks = await tools.office.project_management_search_tasks({assigned_to_email: \"jinsoo.kim@atlas.com\"});\nreturn tasks;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const r = await tools.office.email_send_email({recipient: \"jinsoo.kim@atlas.com\", subject: \"Overdue tasks\", body: \"You have a few overdue tasks - can you update me on them?\"});\nreturn r;"
+      }
+     ]
+    ]
+   ],
+   "multi-080": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 50 });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const email = await tools.office.company_directory_find_email_address({ name: \"jinsoo\" });\nreturn email;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const tasks = await tools.office.project_management_search_tasks({ assigned_to_email: \"jinsoo.kim@atlas.com\" });\nreturn tasks;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const events = await tools.office.calendar_search_events({ time_min: \"2023-12-01 00:00:00\", time_max: \"2023-12-01 23:59:59\" });\nreturn events;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const morning = await tools.office.calendar_search_events({ time_min: \"2023-12-01 00:00:00\", time_max: \"2023-12-01 12:00:00\" });\nconst afternoon = await tools.office.calendar_search_events({ time_min: \"2023-12-01 12:00:00\", time_max: \"2023-12-01 23:59:59\" });\nreturn { morning, afternoon };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const res = await tools.office.calendar_create_event({ event_name: \"Catch up on overdue tasks\", participant_email: \"jinsoo.kim@atlas.com\", event_start: \"2023-12-01 13:00:00\", duration: \"30\" });\nreturn res;"
+      }
+     ]
+    ]
+   ],
+   "multi-090": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 30 });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.analytics_engaged_users_count({ time_min: \"2023-11-26\", time_max: \"2023-11-30\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.email_send_email({ recipient: \"luis.ortiz@atlas.com\", subject: \"Update on engaged users\", body: \"I noticed engaged users was less than 11 - can you update me?\" });"
+      }
+     ]
+    ]
+   ],
+   "multi-100": [
+    [
+     [
+      "execute",
+      {
+       "code": "return search({ namespace: \"office\", limit: 50 })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const res = await tools.office.analytics_get_average_session_duration({ time_min: \"2023-10-08\", time_max: \"2023-11-30\" });\nreturn res;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.company_directory_find_email_address({ name: \"Luis\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_search_events({ time_min: \"2023-12-01 00:00:00\", time_max: \"2023-12-01 23:59:59\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const a = await tools.office.calendar_search_events({ query: \" \", time_min: \"2023-12-01 15:00:00\", time_max: \"2023-12-01 23:59:59\" });\nconst b = await tools.office.calendar_search_events({ query: \"e\", time_min: \"2023-12-01 00:00:00\", time_max: \"2023-12-01 23:59:59\" });\nreturn { a, b };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.calendar_create_event({ event_name: \"Discuss average session duration\", participant_email: \"luis.ortiz@atlas.com\", event_start: \"2023-12-01 13:00:00\", duration: \"30\" });"
+      }
+     ]
+    ]
+   ],
+   "multi-110": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({namespace: \"office\", limit: 50});"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.analytics_total_visits_count({time_min: \"2023-10-12\", time_max: \"2023-11-30\"});"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const d = {\"2023-10-12\":9,\"2023-10-13\":8,\"2023-10-14\":10,\"2023-10-15\":14,\"2023-10-16\":9,\"2023-10-17\":15,\"2023-10-18\":16,\"2023-10-19\":9,\"2023-10-20\":8,\"2023-10-21\":15,\"2023-10-22\":13,\"2023-10-23\":8,\"2023-10-24\":21,\"2023-10-25\":7,\"2023-10-26\":10,\"2023-10-27\":11,\"2023-10-28\":17,\"2023-10-29\":14,\"2023-10-30\":12,\"2023-10-31\":9,\"2023-11-01\":16,\"2023-11-02\":13,\"2023-11-03\":11,\"2023-11-04\":9,\"2023-11-05\":10,\"2023-11-06\":10,\"2023-11-07\":13,\"2023-11-08\":11,\"2023-11-09\":14,\"2023-11-10\":11,\"2023-11-11\":10,\"2023-11-12\":12,\"2023-11-13\":8,\"2023-11-14\":13,\"2023-11-15\":11,\"2023-11-16\":7,\"2023-11-17\":7,\"2023-11-18\":6,\"2023-11-19\":10,\"2023-11-20\":13,\"2023-11-21\":11,\"2023-11-22\":10,\"2023-11-23\":7,\"2023-11-24\":9,\"2023-11-25\":14,\"2023-11-26\":6,\"2023-11-27\":6,\"2023-11-28\":19,\"2023-11-29\":10};\nconst vals = Object.values(d);\nreturn {max: Math.max(...vals), daysOver21: Object.entries(d).filter(([k,v])=>v>21)};"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.analytics_total_visits_count({time_min: \"2023-11-30\", time_max: \"2023-12-31\"});"
+      }
+     ]
+    ]
+   ],
+   "multi-120": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 50 });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const d = await tools.office.analytics_get_average_session_duration({ time_min: \"2023-11-27\", time_max: \"2023-11-30\" });\nreturn d;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const tasks = await tools.office.project_management_search_tasks({ board: \"Front end\", list_name: \"Completed\" });\nreturn tasks;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const res = await tools.office.project_management_create_task({\n  task_name: \"Improve average session duration\",\n  assigned_to_email: \"nia.johnson@atlas.com\",\n  list_name: \"Backlog\",\n  due_date: \"2023-12-08\",\n  board: \"Front end\"\n});\nreturn res;"
+      }
+     ]
+    ]
+   ],
+   "multi-130": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({namespace: \"office\", limit: 50});"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const dur = await tools.office.analytics_get_average_session_duration({time_min: \"2023-11-26\", time_max: \"2023-11-30\"});\nconst eng = await tools.office.analytics_engaged_users_count({time_min: \"2023-11-26\", time_max: \"2023-11-30\"});\nreturn {dur, eng};"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const dur = await tools.office.analytics_get_average_session_duration({time_min: \"2023-11-30\", time_max: \"2023-11-30\"});\nconst eng = await tools.office.analytics_engaged_users_count({time_min: \"2023-11-30\", time_max: \"2023-11-30\"});\nreturn {dur, eng};"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const d0=25, d1=20.5, e0=2, e1=5;\nreturn {durationGrowthPct: (d1-d0)/d0*100, engagedGrowthPct: (e1-e0)/e0*100};"
+      }
+     ]
+    ]
+   ],
+   "multi-140": [
+    [
+     [
+      "execute",
+      {
+       "code": "const r = await search({namespace: \"office\"}); return r;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const r = await search({namespace: \"office\", offset: 10, limit: 20}); return r;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const r = await tools.office.analytics_engaged_users_count({time_min: \"2023-10-18\", time_max: \"2023-11-30\"}); return r;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const r = await tools.office.company_directory_find_email_address({name: \"Nadia\"}); return r;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const r = await tools.office.customer_relationship_manager_search_customers({assigned_to_email: \"nadia.moreau@atlas.com\", status: \"Lead\"}); return r;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const queries = [\n  {assigned_to_email:\"nadia.moreau@atlas.com\", status:\"Lead\", last_contact_date_max:\"2023-10-29\"},\n  {assigned_to_email:\"nadia.moreau@atlas.com\", status:\"Lead\", last_contact_date_min:\"2023-11-01\"},\n  {assigned_to_email:\"nadia.moreau@atlas.com\", status:\"Lead\", last_contact_date_min:\"2023-10-29\", last_contact_date_max:\"2023-11-01\"},\n];\nfor (const q of queries) { console.log(JSON.stringify(q)); console.log(JSON.stringify(await tools.office.customer_relationship_manager_search_customers(q), null, 0)); }"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "for (const pi of [\"Software\",\"Hardware\",\"Services\",\"Consulting\",\"Training\"]) { const r = await tools.office.customer_relationship_manager_search_customers({assigned_to_email:\"nadia.moreau@atlas.com\", status:\"Lead\", product_interest: pi}); console.log(pi, JSON.stringify(r.map(c=>c.customer_id))); }"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "for (const pi of [\"Software\",\"Hardware\",\"Services\",\"Consulting\",\"Training\"]) { const r = await tools.office.customer_relationship_manager_search_customers({assigned_to_email:\"nadia.moreau@atlas.com\", status:\"Lead\", product_interest: pi}); console.log(pi, JSON.stringify(r)); }"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "for (const id of [\"00000117\",\"00000133\",\"00000109\",\"00000115\",\"00000128\",\"00000031\",\"00000151\"]) { console.log(id, await tools.office.customer_relationship_manager_delete_customer({customer_id: id})); }"
+      }
+     ]
+    ]
+   ],
+   "multi-150": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 50 })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.company_directory_find_email_address({ name: \"Carlos\" })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.project_management_search_tasks({ assigned_to_email: \"carlos.rodriguez@atlas.com\" })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.project_management_search_tasks({ assigned_to_email: \"carlos.rodriguez@atlas.com\", list_name: \"In Progress\" })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.email_send_email({ recipient: \"carlos.rodriguez@atlas.com\", subject: \"Good work this sprint\", body: \"Nice work keeping on top of your tasks this sprint!\" })"
+      }
+     ]
+    ]
+   ],
+   "multi-160": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({namespace: \"office\", limit: 50})"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.analytics_total_visits_count({time_min: \"2023-11-13\", time_max: \"2023-11-30\"})"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.company_directory_find_email_address({name: \"dmitri\"})"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.project_management_create_task({task_name: \"Improve total visits\", assigned_to_email: \"dmitri.ivanov@atlas.com\", list_name: \"Backlog\", due_date: \"2023-12-08\", board: \"Front end\"})"
+      }
+     ]
+    ]
+   ],
+   "multi-170": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({namespace: \"office\", limit: 50});"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const eu = await tools.office.analytics_engaged_users_count({time_min:\"2023-11-22\", time_max:\"2023-11-30\"});\nconst tv = await tools.office.analytics_total_visits_count({time_min:\"2023-11-22\", time_max:\"2023-11-30\"});\nreturn {eu, tv};"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const emails = await tools.office.email_search_emails({query:\"engaged\"});\nreturn emails;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const eu = await tools.office.analytics_engaged_users_count({time_min:\"2023-11-30\", time_max:\"2023-11-30\"});\nconst tv = await tools.office.analytics_total_visits_count({time_min:\"2023-11-30\", time_max:\"2023-11-30\"});\nreturn {eu, tv};"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const yuki = await tools.office.company_directory_find_email_address({name:\"yuki\"});\nconst events = await tools.office.calendar_search_events({time_min:\"2023-12-01 00:00:00\", time_max:\"2023-12-01 23:59:59\"});\nreturn {yuki, events};"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const morning = await tools.office.calendar_search_events({time_min:\"2023-12-01 00:00:00\", time_max:\"2023-12-01 12:00:00\"});\nconst afternoon = await tools.office.calendar_search_events({time_min:\"2023-12-01 12:00:01\", time_max:\"2023-12-02 00:00:00\"});\nreturn {morning, afternoon};"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const task = await tools.office.project_management_create_task({task_name:\"Improve total visits\", assigned_to_email:\"yuki.tanaka@atlas.com\", list_name:\"Backlog\", due_date:\"2023-12-08\", board:\"Front end\"});\nreturn task;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const ev = await tools.office.calendar_create_event({event_name:\"Discuss engaged users\", participant_email:\"yuki.tanaka@atlas.com\", event_start:\"2023-12-01 13:00:00\", duration:\"30\"});\nreturn ev;"
+      }
+     ]
+    ]
+   ],
+   "multi-180": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 50 })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.analytics_engaged_users_count({ time_min: \"2023-11-06\", time_max: \"2023-11-30\" })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.company_directory_find_email_address({ name: \"Raj\" })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.email_send_email({ recipient: \"raj.patel@atlas.com\", subject: \"Reprioritising\", body: \"We need you to improve engaged users - TBD.\" })"
+      }
+     ]
+    ]
+   ],
+   "multi-190": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 50 });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.analytics_engaged_users_count({ time_min: \"2023-09-04\", time_max: \"2023-11-30\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const dir = await tools.office.company_directory_find_email_address({ name: \"anaya\" });\nconst events = await tools.office.calendar_search_events({ time_min: \"2023-12-01 00:00:00\", time_max: \"2023-12-01 23:59:59\" });\nreturn { dir, events };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const task = await tools.office.project_management_create_task({ task_name: \"Improve engaged users\", assigned_to_email: \"anaya.patel@atlas.com\", list_name: \"Backlog\", due_date: \"2023-12-08\", board: \"Front end\" });\nconst evt = await tools.office.calendar_create_event({ event_name: \"Discuss engaged users\", participant_email: \"anaya.patel@atlas.com\", event_start: \"2023-12-01 13:00:00\", duration: \"30\" });\nreturn { task, evt };"
+      }
+     ]
+    ]
+   ],
+   "multi-200": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ query: \"office\", namespace: \"office\", limit: 30 });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const visits = await tools.office.analytics_total_visits_count({ time_min: \"2023-10-01\", time_max: \"2023-11-30\" });\nreturn visits;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const fatima = await tools.office.company_directory_find_email_address({ name: \"Fatima\" });\nconst nadia = await tools.office.company_directory_find_email_address({ name: \"Nadia\" });\nconst events = await tools.office.calendar_search_events({ time_min: \"2023-12-01 00:00:00\", time_max: \"2023-12-01 23:59:59\" });\nreturn { fatima, nadia, events };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const later = await tools.office.calendar_search_events({ time_min: \"2023-12-01 15:00:00\", time_max: \"2023-12-01 23:59:59\" });\nconst morning = await tools.office.calendar_search_events({ time_min: \"2023-12-01 00:00:00\", time_max: \"2023-12-01 09:00:00\" });\nreturn { later, morning };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const a = await tools.office.calendar_search_events({ time_min: \"2023-12-01 13:00:00\", time_max: \"2023-12-01 13:30:00\" });\nconst b = await tools.office.calendar_search_events({ time_min: \"2023-12-01 14:00:00\", time_max: \"2023-12-01 14:30:00\" });\nconst c = await tools.office.calendar_search_events({ time_min: \"2023-12-01 17:00:00\", time_max: \"2023-12-01 18:00:00\" });\nconst d = await tools.office.calendar_search_events({ time_min: \"2023-12-01 00:00:00\", time_max: \"2023-12-01 08:59:59\" });\nreturn { a, b, c, d };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const task = await tools.office.project_management_create_task({\n  task_name: \"Improve total visits\",\n  assigned_to_email: \"fatima.khan@atlas.com\",\n  list_name: \"Backlog\",\n  due_date: \"2023-12-08\",\n  board: \"Front end\"\n});\nconst event = await tools.office.calendar_create_event({\n  event_name: \"Discuss total visits\",\n  participant_email: \"fatima.khan@atlas.com\",\n  event_start: \"2023-12-01 13:00:00\",\n  duration: \"30\"\n});\nreturn { task, event };"
+      }
+     ]
+    ]
+   ],
+   "projects-000": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 30 });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.company_directory_find_email_address({ name: \"kofi\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.project_management_search_tasks({ assigned_to_email: \"kofi.mensah@atlas.com\", list_name: \"In Progress\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.project_management_search_tasks({ assigned_to_email: \"kofi.mensah@atlas.com\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const a = await tools.office.project_management_search_tasks({ assigned_to_email: \"kofi.mensah@atlas.com\", list_name: \"In progress\" });\nconst b = await tools.office.project_management_search_tasks({ list_name: \"In Progress\" });\nreturn { a, b };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const variants = [\"in progress\", \"In Progress\", \"IN PROGRESS\", \"in-progress\"];\nfor (const v of variants) {\n  const r = await tools.office.project_management_search_tasks({ assigned_to_email: \"kofi.mensah@atlas.com\", list_name: v });\n  console.log(JSON.stringify(v), Array.isArray(r) ? r.length : r);\n}\n// also check design board in progress full list\nconst d = await tools.office.project_management_search_tasks({ list_name: \"In Progress\", board: \"Design\" });\nreturn d;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const t = await tools.office.project_management_search_tasks({ assigned_to_email: \"olga.petrova@atlas.com\", list_name: \"In Progress\" });\nconst t2 = await tools.office.project_management_search_tasks({ assigned_to_email: \"kofi.mensah@atlas.com\", board: \"Design\" });\nreturn { olga: t, kofiDesignCount: Array.isArray(t2) ? t2.length : t2, kofiDesignLists: Array.isArray(t2) ? [...new Set(t2.map(x=>x.list_name))] : null };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const d1 = await tools.office.company_directory_find_email_address({ name: \"Kofi\" });\nconst d2 = await tools.office.company_directory_find_email_address({ name: \"Mensah\" });\nconst d3 = await tools.office.company_directory_find_email_address({ name: \"kofi mensah\" });\nreturn { d1, d2, d3 };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const lists = [\"Backlog\", \"In Progress\", \"In Review\", \"Completed\"];\nconst out = {};\nfor (const l of lists) {\n  const r = await tools.office.project_management_search_tasks({ assigned_to_email: \"kofi.mensah@atlas.com\", list_name: l });\n  out[l] = Array.isArray(r) ? r.length : r;\n}\nreturn out;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const e = await tools.office.email_search_emails({ query: \"kofi\" });\nreturn e;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const variants = [\"Kofi.Mensah@atlas.com\", \"KOFI.MENSAH@ATLAS.COM\", \"kofi.mensah@Atlas.com\"];\nfor (const v of variants) {\n  const r = await tools.office.project_management_search_tasks({ assigned_to_email: v, list_name: \"In Progress\" });\n  console.log(v, JSON.stringify(r));\n}\nreturn \"done\";"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const r = await tools.office.project_management_search_tasks({ assigned_to_email: \"jinsoo.kim@atlas.com\", list_name: \"In Progress\" });\nreturn r;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const t1 = await tools.office.project_management_search_tasks({ task_name: \"Implement payment gateway API\" });\nconst t2 = await tools.office.project_management_search_tasks({ task_name: \"Fix alignment issue in homepage\" });\nconst t3 = await tools.office.project_management_search_tasks({ task_name: \"Create wireframe for homepage\" });\nreturn { t1, t2, t3 };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const boards = [\"Back end\", \"Front end\", \"Design\"];\nconst out = {};\nfor (const b of boards) {\n  out[b] = await tools.office.project_management_search_tasks({ assigned_to_email: \"kofi.mensah@atlas.com\", list_name: \"In Progress\", board: b });\n}\n// also verify global In Progress totals per board\nconst glob = {};\nfor (const b of boards) {\n  const r = await tools.office.project_management_search_tasks({ list_name: \"In Progress\", board: b });\n  glob[b] = r.map(t => t.assigned_to_email);\n}\nreturn { out, glob };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "for (const v of [\"in progress\", \"Inprogress\", \"In_Progress\", \"IP\"]) {\n  const r = await tools.office.project_management_search_tasks({ list_name: v });\n  console.log(JSON.stringify(v), Array.isArray(r) ? r.length : r);\n}\nreturn \"ok\";"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "for (const v of [\"kofi@atlas.com\", \"k.mensah@atlas.com\", \"kmensah@atlas.com\", \"kofi.mensah@atlasinc.com\"]) {\n  const r = await tools.office.project_management_search_tasks({ assigned_to_email: v });\n  console.log(v, Array.isArray(r) ? r.length : r);\n}\nreturn \"ok\";"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const r = await tools.office.project_management_search_tasks({ assigned_to_email: \"kofi.mensah@atlas.com\" });\nreturn r.map(t => `${t.task_id} | ${t.list_name} | ${t.task_name}`).join(\"\\n\");"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const r = await tools.office.project_management_search_tasks({ assigned_to_email: \"fatima.khan@atlas.com\", list_name: \"In Progress\" });\nconsole.log(\"fatima:\", JSON.stringify(r));\nconst r2 = await tools.office.project_management_search_tasks({ assigned_to_email: \"kofi.mensah@atlas.com \", list_name: \"In Progress\" });\nconsole.log(\"kofi trailing space:\", JSON.stringify(r2));\nconst r3 = await tools.office.project_management_search_tasks({ assigned_to_email: \"kofi.mensah@atlas.com\", list_name: \"In Progress\" });\nconsole.log(\"kofi final:\", JSON.stringify(r3));\nreturn \"ok\";"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const e1 = await tools.office.email_search_emails({ query: \"kofi.mensah\" });\nconst senders = new Set();\nfor (const e of e1) console.log(e.sent_datetime, e[\"sender/recipient\"], e.subject);\nreturn \"done\";"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const all = await tools.office.project_management_search_tasks({});\nconsole.log(\"total tasks:\", all.length);\nconst kofi = all.filter(t => (t.assigned_to_email||\"\").toLowerCase().includes(\"kofi\"));\nconsole.log(\"kofi tasks:\", kofi.length);\nconst kofiIP = kofi.filter(t => t.list_name === \"In Progress\");\nconsole.log(\"kofi in progress:\", kofiIP.length);\nconst ipAll = all.filter(t => t.list_name === \"In Progress\");\nconsole.log(\"all in progress:\", ipAll.length);\nreturn \"ok\";"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const all = await tools.office.project_management_search_tasks({});\nconsole.log(JSON.stringify(all).slice(0, 3000));\nreturn typeof all;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "for (const v of [\"kofi.mensah@example.com\", \"kofi.mensah@example.org\", \"kofi.mensah@atlas.com.\"]) {\n  const r = await tools.office.project_management_search_tasks({ assigned_to_email: v, list_name: \"In Progress\" });\n  console.log(v, JSON.stringify(r));\n}\nreturn \"ok\";"
+      }
+     ]
+    ]
+   ],
+   "projects-010": [
+    [
+     [
+      "execute",
+      {
+       "code": "return search({ namespace: \"office\", limit: 50 })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.company_directory_find_email_address({ name: \"fatima\" })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.project_management_create_task({ task_name: \"Implement user profile management API\", assigned_to_email: \"fatima.khan@atlas.com\", list_name: \"Backlog\", due_date: \"2023-12-05\", board: \"Design\" })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.project_management_get_task_information_by_id({ task_id: \"00000300\" })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const f = [\"task_name\",\"assigned_to_email\",\"list_name\",\"due_date\",\"board\"];\nconst out = {};\nfor (const field of f) { out[field] = await tools.office.project_management_get_task_information_by_id({ task_id: \"00000300\", field }); }\nreturn out;"
+      }
+     ]
+    ]
+   ],
+   "projects-020": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 50 })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.company_directory_find_email_address({ name: \"Aisha\" })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.project_management_search_tasks({ assigned_to_email: \"aisha.chen@atlas.com\", list_name: \"Backlog\" })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const all = await tools.office.project_management_search_tasks({ assigned_to_email: \"aisha.chen@atlas.com\" });\nreturn all;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const bl = await tools.office.project_management_search_tasks({ list_name: \"Backlog\" });\nreturn { count: bl.length, tasks: bl };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const bl = await tools.office.project_management_search_tasks({ list_name: \"Backlog\" });\nconst aisha = bl.filter(t => t.assigned_to_email === \"aisha.chen@atlas.com\");\nreturn { totalBacklogReturned: bl.length, aishaBacklog: aisha, overdueAsOf2023_11_30: aisha.filter(t => t.due_date < \"2023-11-30\") };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const e = await tools.office.email_search_emails({ query: \"Aisha\" });\nreturn e;"
+      }
+     ]
+    ]
+   ],
+   "projects-030": [
+    [
+     [
+      "execute",
+      {
+       "code": "const r = await search({ namespace: 'office', limit: 50 });\nreturn r.items.map(i => i.path + ' :: ' + i.description);"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.company_directory_find_email_address({ name: \"Luis\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.project_management_search_tasks({ assigned_to_email: \"luis.ortiz@atlas.com\", list_name: \"In Review\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const a = await tools.office.email_search_emails({ query: \"00000249\" });\nconst b = await tools.office.email_search_emails({ query: \"00000272\" });\nreturn { a, b };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const a = await tools.office.email_search_emails({ query: \"logo e-commerce\" });\nconst b = await tools.office.email_search_emails({ query: \"review\" });\nreturn { a, b };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const a = await tools.office.email_search_emails({ query: \"brand colors\" });\nconst b = await tools.office.email_search_emails({ query: \"feedback submission\" });\nconst c = await tools.office.email_search_emails({ query: \"checkout process\" });\nreturn { a, b, c };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const a = await tools.office.email_search_emails({ query: \"luis.ortiz\" });\nreturn a;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const a = await tools.office.calendar_search_events({ query: \"review\" });\nconst b = await tools.office.calendar_search_events({ query: \"Luis\" });\nreturn { a, b };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const ids = [\"00000249\",\"00000272\",\"00000296\",\"00000280\"];\nconst results = [];\nfor (const id of ids) {\n  results.push(await tools.office.project_management_update_task({ task_id: id, field: \"list_name\", new_value: \"Completed\" }));\n}\nreturn results;"
+      }
+     ]
+    ]
+   ],
+   "projects-040": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({namespace: \"office\", limit: 50});"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const r1 = await tools.office.company_directory_find_email_address({name: \"dmitri\"});\nconst r2 = await tools.office.company_directory_find_email_address({name: \"jinsoo\"});\nreturn {r1, r2};"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.project_management_search_tasks({assigned_to_email: \"dmitri.ivanov@atlas.com\", list_name: \"In Progress\"});"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.project_management_search_tasks({assigned_to_email: \"dmitri.ivanov@atlas.com\"});"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.project_management_update_task({task_id: \"00000009\", field: \"assigned_to_email\", new_value: \"jinsoo.kim@atlas.com\"});"
+      }
+     ]
+    ]
+   ],
+   "projects-050": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 50 });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.company_directory_find_email_address({ name: \"Leila\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const ip = await tools.office.project_management_search_tasks({ assigned_to_email: \"leila.azizi@atlas.com\", list_name: \"In Progress\" });\nconst ir = await tools.office.project_management_search_tasks({ assigned_to_email: \"leila.azizi@atlas.com\", list_name: \"In Review\" });\nreturn { ip, ir };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.project_management_search_tasks({ assigned_to_email: \"leila.azizi@atlas.com\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const ids = [\"00000113\",\"00000157\",\"00000118\",\"00000121\"];\nconst results = [];\nfor (const id of ids) {\n  results.push(await tools.office.project_management_update_task({ task_id: id, field: \"list_name\", new_value: \"Backlog\" }));\n}\nreturn results;"
+      }
+     ]
+    ]
+   ],
+   "projects-060": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({namespace: \"office\", limit: 30});"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const jinsoo = await tools.office.company_directory_find_email_address({name: \"jinsoo\"});\nconst aisha = await tools.office.company_directory_find_email_address({name: \"aisha\"});\nreturn {jinsoo, aisha};"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const tasks = await tools.office.project_management_search_tasks({assigned_to_email: \"jinsoo.kim@atlas.com\"});\nreturn tasks;"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const r1 = await tools.office.project_management_update_task({task_id: \"00000250\", field: \"assigned_to_email\", new_value: \"aisha.chen@atlas.com\"});\nconst r2 = await tools.office.project_management_update_task({task_id: \"00000257\", field: \"assigned_to_email\", new_value: \"aisha.chen@atlas.com\"});\nreturn {r1, r2};"
+      }
+     ]
+    ]
+   ],
+   "projects-070": [
+    [
+     [
+      "execute",
+      {
+       "code": "return await search({ namespace: \"office\", limit: 30 })"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const dir = await tools.office.company_directory_find_email_address({ name: \"jinsoo\" });\nconst dir2 = await tools.office.company_directory_find_email_address({ name: \"kofi\" });\nreturn { dir, dir2 };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.project_management_search_tasks({ assigned_to_email: \"jinsoo.kim@atlas.com\" });"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const e1 = await tools.office.email_search_emails({ query: \"jinsoo\" });\nconst e2 = await tools.office.email_search_emails({ query: \"urgent\" });\nreturn { e1, e2 };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const a = await tools.office.email_search_emails({ query: \"Update brand colors in website\" });\nconst b = await tools.office.email_search_emails({ query: \"Develop prototype for payment gateway\" });\nconst c = await tools.office.email_search_emails({ query: \"Design logo for website\" });\nreturn { a, b, c };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "const cal = await tools.office.calendar_search_events({ query: \"Jinsoo\" });\nconst cal2 = await tools.office.calendar_search_events({ query: \"payment gateway\" });\nconst cal3 = await tools.office.calendar_search_events({ query: \"logo\" });\nreturn { cal, cal2, cal3 };"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "for (const q of [\"Update brand colors in website\", \"Develop prototype for payment gateway\", \"Design logo for website\"]) {\n  const r = await tools.office.email_search_emails({ query: q, date_min: \"2023-11-01\" });\n  const fromJinsoo = r.filter(e => e.sender/recipient === 'x');\n  console.log(q, JSON.stringify(r.map(e=>({from:e[\"sender/recipient\"], date:e.sent_datetime, subj:e.subject})), null, 1));\n}"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "for (const q of [\"Update brand colors in website\", \"Develop prototype for payment gateway\", \"Design logo for website\"]) {\n  const r = await tools.office.email_search_emails({ query: q, date_min: \"2023-11-01\" });\n  console.log(q, JSON.stringify(r.map(e=>({from:e[\"sender/recipient\"], date:e.sent_datetime}))));\n}"
+      }
+     ]
+    ],
+    [
+     [
+      "execute",
+      {
+       "code": "return await tools.office.project_management_update_task({ task_id: \"00000250\", field: \"assigned_to_email\", new_value: \"kofi.mensah@atlas.com\" });"
+      }
+     ]
+    ]
+   ]
+  }
+ },
+ "calls": {
+  "tarvik": {
+   "analytics-000": "706a68fd7542aece",
+   "analytics-010": "74d8f20ef5b7c45f",
+   "analytics-020": "4675292041d39977",
+   "analytics-030": "d1e835a3356fee85",
+   "analytics-040": "244b8dd2cf86c63e",
+   "analytics-050": "d1175e1708cae053",
+   "analytics-060": "59d580e336a3d08d",
+   "analytics-070": "03362aba2320b9eb",
+   "analytics-080": "6929e48197838adf",
+   "analytics-090": "085592df99997316",
+   "analytics-100": "5a0555177a4fe096",
+   "analytics-110": "2ed52f99a9535c4c",
+   "calendar-000": "e55d76aa383c888e",
+   "calendar-010": "8861e8490516bc90",
+   "calendar-020": "c4862c346496387e",
+   "calendar-030": "70d1a0d0a0ae6957",
+   "calendar-040": "7433d0e7d96c35f6",
+   "calendar-050": "ea4905f0ea1ae382",
+   "calendar-060": "7f26dcd7bc1a7bd5",
+   "calendar-070": "6f33e58140ea668a",
+   "calendar-080": "a531487ab6feb348",
+   "calendar-090": "cb23a4673eca95a5",
+   "calendar-100": "97b8cd72319cfb14",
+   "crm-000": "8fe0ede15831a665",
+   "crm-010": "1c7569f64de1b828",
+   "crm-020": "5724f33cedca4e35",
+   "crm-030": "5add444287452e09",
+   "crm-040": "3262c6c18ee36376",
+   "crm-050": "88b7f22d53a9f608",
+   "crm-060": "12498da5b299a93e",
+   "crm-070": "7ebc4f5ce036d786",
+   "email-000": "653b4b2dfd5b2580",
+   "email-010": "da344fdd465cccda",
+   "email-020": "94dd51faa99c60e9",
+   "email-030": "7d4810f3d26712c7",
+   "email-040": "1aac72a5968c12e5",
+   "email-050": "9bcb7e991287422a",
+   "email-060": "efbadbe64279af16",
+   "email-070": "832a60e99aa10543",
+   "email-080": "c16dd9c9afd21796",
+   "multi-000": "859b826d30abd103",
+   "multi-010": "45e783001bf050cd",
+   "multi-020": "c6f58d9c280cda88",
+   "multi-030": "622502f55deb5ae4",
+   "multi-040": "565e72fb578361ed",
+   "multi-050": "ce546378988aa6c2",
+   "multi-060": "f80791cf0939d5f5",
+   "multi-070": "70a74756eea9b87d",
+   "multi-080": "987de7e35a317f96",
+   "multi-090": "5b55a99355a46ced",
+   "multi-100": "7db9ee7108c9bf73",
+   "multi-110": "e05efe5d1954072b",
+   "multi-120": "69f0e48729677834",
+   "multi-130": "f37eca53fa106284",
+   "multi-140": "cd74431be43d1a30",
+   "multi-150": "91651859a52c82dc",
+   "multi-160": "6de397b207870a44",
+   "multi-170": "eb3cfacb9dedbdd8",
+   "multi-180": "1152aa2302ef07fc",
+   "multi-190": "f317d6df177672cd",
+   "multi-200": "734915cbb3972e12",
+   "projects-000": "7f1c14dd1db8d09b",
+   "projects-010": "035e33be219d7aa6",
+   "projects-020": "2774715d3f057fc6",
+   "projects-030": "fc59df364d728afc",
+   "projects-040": "5d97863b4f8fd23c",
+   "projects-050": "a51fe0b0e2fd7202",
+   "projects-060": "e1c3996a7db9e04b",
+   "projects-070": "c4d14cb897b412be"
+  },
+  "opencode": {
+   "analytics-000": "f917942b93c4da90",
+   "analytics-010": "395bb63b5d16864b",
+   "analytics-020": "14a87ef245cef9b0",
+   "analytics-030": "02508e8a63fb6861",
+   "analytics-040": "e70e14dc57a83476",
+   "analytics-050": "269fd75d28ab0d2d",
+   "analytics-060": "ec83e033eeda9d43",
+   "analytics-070": "16f28cfb84f31594",
+   "analytics-080": "572d1e1d89b92061",
+   "analytics-090": "efdfd94d68c0eb23",
+   "analytics-100": "8db264775e8a7d29",
+   "analytics-110": "1fe29724bfaeb77e",
+   "calendar-000": "630b5852271d1594",
+   "calendar-010": "4306a34cc817d92d",
+   "calendar-020": "db12d96dc01dc60c",
+   "calendar-030": "75b598e878b76744",
+   "calendar-040": "cd7f87f3b376b46b",
+   "calendar-050": "ab664db08c7e62f0",
+   "calendar-060": "92920cb443b8fbb4",
+   "calendar-070": "b8c7c1f0a5d97d62",
+   "calendar-080": "83ffc19e82504c79",
+   "calendar-090": "d72bfe2778743df6",
+   "calendar-100": "3bfd0e7de4697541",
+   "crm-000": "8c7af864a9675002",
+   "crm-010": "f5a2dde53fa3e38a",
+   "crm-020": "a081c9b33104f022",
+   "crm-030": "5add444287452e09",
+   "crm-040": "2f9cb21c95311c61",
+   "crm-050": "113fdb41438510cc",
+   "crm-060": "fd1d7069f74cb307",
+   "crm-070": "0ad9124dd8e9a1f4",
+   "email-000": "c31ba797cfcf3589",
+   "email-010": "b239ae1797ca9361",
+   "email-020": "676429fae12d4898",
+   "email-030": "0d1ec35e85d6a509",
+   "email-040": "e49fa007f5bdc2a7",
+   "email-050": "154f39b4157cdbf1",
+   "email-060": "11326ecab5d153ab",
+   "email-070": "0907416366083284",
+   "email-080": "6e1908972cf6d136",
+   "multi-000": "d9ce8ba4917c2b12",
+   "multi-010": "e2f3e4e8259be698",
+   "multi-020": "f154da96ab3e6b97",
+   "multi-030": "a3fedf3bc4fb96fc",
+   "multi-040": "190a7c2899edc36d",
+   "multi-050": "e944e3b2aa523230",
+   "multi-060": "e70d8fc1a70e011e",
+   "multi-070": "cb830be8c1d773a3",
+   "multi-080": "27cba20a194a7402",
+   "multi-090": "0d0d802631476ba3",
+   "multi-100": "0e68f83faa822c97",
+   "multi-110": "9a541172172ca440",
+   "multi-120": "2285da4848f98b21",
+   "multi-130": "776349d0e1e4ff1c",
+   "multi-140": "43be68af7177b327",
+   "multi-150": "f98bac9eb9a37cc3",
+   "multi-160": "111a0c79f9baa168",
+   "multi-170": "ef7781f5bd5d19a8",
+   "multi-180": "92c125ce79866bd7",
+   "multi-190": "3ce2476dac33d583",
+   "multi-200": "cf5044585719bee4",
+   "projects-000": "5bcdda7f8c5542bc",
+   "projects-010": "a8a1c47e1b25336d",
+   "projects-020": "ca4fd67a3f73a057",
+   "projects-030": "7f06e05efee57f56",
+   "projects-040": "d102c8b61445304f",
+   "projects-050": "a821a941801bbda0",
+   "projects-060": "9f223abd401f60b1",
+   "projects-070": "d29f9ed0fd7161b9"
+  }
+ }
+}
