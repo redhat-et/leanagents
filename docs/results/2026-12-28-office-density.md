@@ -44,9 +44,10 @@ memory (1,544 MiB) stays available.
 | Tarvik 500, repeat | passes | 1.06 | 1.17 | 7,396 MiB | 94% |
 | Tarvik 530 | fails on time | 1.13 | 1.29 | 6,803 MiB | 97% |
 
-- **All work was done correctly.** Together with one run per agent alone, the agents completed
-  160,839 tasks. None ended with an error, and the office server received exactly the recorded
-  calls.
+- **All work was done, without errors.** Together with one run per agent alone, the agents completed
+  160,839 tasks, and the office server received exactly the recorded calls. This doesn't mean that
+  every result is right: in the [recorded runs](2026-12-27-workbench.md), 7 of 69 tasks were wrong
+  with Tarvik and 6 with OpenCode, and the test repeats these mistakes.
 - **8 OpenCode agents are right at the limit.** One run passed and one failed, with a difference of
   1%. Our rule needs two passes, so we count 7.
 - **Memory:** each agent takes about 14 MiB of the server with Tarvik and about 310 MiB with
