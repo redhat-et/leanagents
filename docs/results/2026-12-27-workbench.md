@@ -66,7 +66,7 @@ of memory. With it, Tarvik needs about 17m and OpenCode about 228m.
 
 So the numbers of agents that we calculated for a real model on one server, [12 OpenCode or 265
 Tarvik](2026-12-27-podman-density.md), are valid for work like the contracts. With office work,
-it is [7 OpenCode or 300 Tarvik agents](2026-12-28-office-density.md).
+it is [7 OpenCode or 150 Tarvik agents](2026-12-28-office-density.md).
 
 ## Predictions
 

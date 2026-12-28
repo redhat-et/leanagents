@@ -65,6 +65,9 @@ delay in the mock model, 1.7 instead of 1.2 seconds per answer.
 
 ## From the mock model to a real one
 
+**This part of the plan was wrong.** The mock model used plain HTTP, and HTTPS doubles the CPU of a
+Tarvik task. See the [results](results/2026-12-28-office-density.md#why-https-matters-for-tarvik).
+
 The mock model hid more than half of Tarvik's CPU use with contracts. Here it doesn't, because the
 agents do the same steps as with the real model. In the trial, they needed even a little more CPU.
 So we don't correct the CPU per agent on the server. The number for a real model is the highest CPU

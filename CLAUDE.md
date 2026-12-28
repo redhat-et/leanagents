@@ -42,9 +42,9 @@ and request that. We compare runtimes, not models.
 - Office work through an API (WorkBench), single agents on a Mac: Tarvik needs the same CPU and
   memory as with contracts, OpenCode 31% more CPU. See
   `docs/results/2026-12-27-workbench.md`.
-- Office work on one server with Podman: 7 OpenCode or 500 Tarvik agents with a mock model that
-  repeats real runs, and 7 or 300 for a real model. So 12 or 265 are valid only for work like
-  contracts. See `docs/results/2026-12-28-office-density.md`.
+- Office work on one server with Podman: 7 OpenCode or 150 Tarvik agents for a real model. With a
+  mock model over HTTPS, 7 or 300. Runs over plain HTTP (500 Tarvik) hide half of Tarvik's CPU use.
+  So 12 or 265 are valid only for work like contracts. See `docs/results/2026-12-28-office-density.md`.
 - Questions about databases through a shell (BIRD), single agents on a Mac: same memory as with
   contracts, but about 60% more CPU for Tarvik and 26% more for OpenCode, without one very slow
   query per OpenCode run. See `docs/results/2026-12-27-bird.md`.

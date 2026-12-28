@@ -57,5 +57,23 @@ export WORK=office OFFICE_URL=http://MOCK_SERVER:8090/mcp LLM_BASE_URL=http://MO
 scripts/run-density.sh tarvik 1
 ```
 
+**Use HTTPS for the mock model.** Over plain HTTP, a Tarvik task needs only half as much CPU as with
+a real model. Create a CA and a certificate for the address of the second server:
+
+```bash
+openssl req -x509 -newkey rsa:2048 -nodes -days 7 -subj /CN=test-ca -keyout ca.key -out ca.pem
+openssl req -newkey rsa:2048 -nodes -subj /CN=mock -keyout mock.key -out mock.csr
+openssl x509 -req -in mock.csr -CA ca.pem -CAkey ca.key -CAcreateserial -days 7 \
+  -extfile <(echo "subjectAltName=IP:MOCK_SERVER") -out mock.crt
+cat mock.crt ca.pem >mock.pem
+```
+
+Start the mock model with `--https mock.pem mock.key`. On the first server, use
+`LLM_BASE_URL=https://MOCK_SERVER:8080/v1` and set `CA_DIR` as described in `run-density.sh`. Keep
+`ca.key` and `mock.key` out of that directory, because the agents can read it.
+
+For a real model, also set `MODEL`, `LLM_API_KEY` and the model's `LLM_BASE_URL`. Podman saves the
+key with each container until the script removes the container at the end.
+
 The results are in `bench/workbench/results/`. `density.py` works as for contracts. Then compare
 the calls on the second server with the recording: `python3 scripts/replay.py check calls`.

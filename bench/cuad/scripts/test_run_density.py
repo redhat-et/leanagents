@@ -14,7 +14,10 @@ KIT = Path(__file__).resolve().parent.parent
 PODMAN = """#!/bin/bash
 echo "$1" >>"$STUB/podman-calls"
 case "$1 $2" in
-"run -d") echo x >>"$STUB/started" ;;
+"run -d")
+  echo x >>"$STUB/started"
+  echo "$*" >"$STUB/arguments"
+  echo "$LLM_API_KEY" >"$STUB/key" ;;
 "info --format") echo k8s-file ;;
 "ps -aq") cat "$STUB/started" 2>/dev/null ;;
 "ps -q")
@@ -89,6 +92,39 @@ class FailedListTest(unittest.TestCase):
             # One more reading for sandboxes.txt.
             self.assertEqual((stub / "collected").read_text(), "logs after 4 readings\n")
             self.assertTrue((stub / "gone").exists(), "the script ended before the sandbox was gone")
+
+
+class ModelTest(unittest.TestCase):
+    def test_the_default_is_the_mock_model(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result, stub = run(tmp, "run-density.sh", LLM_API_KEY="secret", LLM_MODEL="big")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("-e LLM_MODEL=mock ", (stub / "arguments").read_text())
+            self.assertEqual((stub / "key").read_text(), "mock\n")
+
+    def test_a_real_model_gets_its_key_from_the_environment(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result, stub = run(tmp, "run-density.sh", LLM_API_KEY="secret", MODEL="big")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            arguments = (stub / "arguments").read_text()
+            self.assertIn("-e LLM_MODEL=big ", arguments)
+            self.assertIn("-e LLM_API_KEY ", arguments)
+            self.assertNotIn("secret", arguments + result.stdout + result.stderr)
+            self.assertEqual((stub / "key").read_text(), "secret\n")
+
+    def test_the_agents_trust_the_certificate_of_the_mock_model(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result, stub = run(tmp, "run-density.sh", CA_DIR="/ca")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            arguments = (stub / "arguments").read_text()
+            self.assertIn("-v /ca:/config/ca:ro,z -e SSL_CERT_FILE=/config/ca/bundle.pem ", arguments)
+
+    def test_a_real_model_needs_a_key(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result, stub = run(tmp, "run-density.sh", LLM_API_KEY="", MODEL="big")
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("LLM_API_KEY", result.stderr)
+            self.assertFalse((stub / "started").exists())
 
 
 class LateStartTest(unittest.TestCase):
