@@ -15,6 +15,7 @@ import sqlite3
 import statistics
 import sys
 import time
+from collections.abc import Iterator
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -34,7 +35,7 @@ def check_sqlite(version: tuple[int, ...]) -> None:
         sys.exit(f"Python's SQLite is too old to grade: {version}, needs {OLDEST_SQLITE}")
 
 
-def rows(db: Path, sql: str, timeout: float) -> set[tuple]:
+def rows(db: Path, sql: str, timeout: float) -> Iterator[tuple]:
     """Run one query that can only read this database, and stop it after the timeout."""
     con = sqlite3.connect(f"{db.resolve().as_uri()}?mode=ro", uri=True)
     try:
@@ -42,7 +43,7 @@ def rows(db: Path, sql: str, timeout: float) -> set[tuple]:
         con.text_factory = lambda raw: raw.decode(errors="replace")
         end = time.monotonic() + timeout
         con.set_progress_handler(lambda: time.monotonic() > end, 10_000)
-        return set(con.execute(sql).fetchall())
+        yield from con.execute(sql)
     finally:
         con.close()
 
@@ -50,11 +51,16 @@ def rows(db: Path, sql: str, timeout: float) -> set[tuple]:
 def grade(db: Path, answer: str | None, reference: str,
           timeout: float = TIMEOUT) -> tuple[bool, str]:
     """Return whether the answer is correct, and the reason if it isn't."""
-    expected = rows(db, reference, TIMEOUT)
+    expected = set(rows(db, reference, TIMEOUT))
     if not answer or not answer.strip():
         return False, "no answer"
     try:
-        found = rows(db, answer, timeout)
+        found = set()
+        for row in rows(db, answer, timeout):
+            # Stop here, because a wrong query can return millions of rows.
+            if row not in expected:
+                return False, "other rows"
+            found.add(row)
     except (sqlite3.Error, sqlite3.Warning, ValueError) as err:
         return False, f"error: {err}"
     return (True, "") if found == expected else (False, "other rows")

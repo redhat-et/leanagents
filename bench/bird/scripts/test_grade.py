@@ -66,6 +66,16 @@ class GradeTest(unittest.TestCase):
         self.assertFalse(correct)
         self.assertIn("interrupted", reason)
 
+    def test_a_wrong_answer_with_endless_rows_stops_at_the_first_wrong_row(self):
+        # Otherwise, all rows until the timeout would stay in memory.
+        endless = ("WITH RECURSIVE n(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM n)"
+                   " SELECT x FROM n")
+        self.assertEqual(grade.grade(self.db, endless, "SELECT 1", timeout=0.5),
+                         (False, "other rows"))
+
+    def test_missing_rows_are_wrong(self):
+        self.assertEqual(self.grade("SELECT 'pen' UNION ALL SELECT 'pen'"), (False, "other rows"))
+
     def test_old_sqlite_is_refused(self):
         # Older versions need minutes for queries that the agents' sqlite3 runs at once.
         with self.assertRaises(SystemExit):
