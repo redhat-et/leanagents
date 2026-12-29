@@ -124,7 +124,8 @@ server it was 13 MiB, and still growing a little during the test.
 
 - **Long conversations:** every task is a new session. An agent that keeps many sessions needs more
   memory.
-- **More frequent requests:** with one task every two minutes, CPU hardly matters. If all agents get
-  work at the same moment, the numbers of the density test apply.
+- **More frequent requests:** with one task every two minutes, CPU hardly matters. We haven't
+  measured how many services can work at the same moment. The density test measured agents that start
+  a new process for each task.
 - **A real model.** The mock model has the same delays as the recorded runs.
 - **A longer time than 20 minutes.** We don't know how much memory the agents use after a day.

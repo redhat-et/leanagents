@@ -123,4 +123,5 @@ uv run scripts/test_office_server.py
 uv run scripts/test_grade.py
 uv run scripts/test_replay.py
 uv run scripts/test_service_load.py
+uv run scripts/test_start_time.py
 ```

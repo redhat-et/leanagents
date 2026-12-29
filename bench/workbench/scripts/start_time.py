@@ -31,23 +31,29 @@ LOGIN = {"Authorization": "Basic " + base64.b64encode(b"opencode:bench").decode(
 STEPS = ["container started", "ready", "first task complete", "same task again"]
 
 
+def wait_until_ready(host: str, port: int, limit: float) -> None:
+    end = time.monotonic() + limit
+    while time.monotonic() < end:
+        connection = http.client.HTTPConnection(host, port, timeout=1)
+        try:
+            connection.request("GET", "/api/session", headers=LOGIN)
+            if connection.getresponse().status < 500:
+                return
+        except (OSError, http.client.HTTPException):
+            pass
+        finally:
+            connection.close()
+        time.sleep(.005)
+    raise TimeoutError(f"the agent is not ready after {limit:.0f} seconds")
+
+
 def probe(agent: str, run: str) -> None:
     """Runs in the network of the containers. Every input line stands for a new container."""
     host, port = os.environ["OFFICE"].split(":")
     prompt = (ROOT / "tasks" / f"{TASK}.txt").read_text()
     print("ready", flush=True)
     for _ in sys.stdin:
-        while True:
-            try:
-                connection = http.client.HTTPConnection(ADDRESS, AGENTS[agent][2], timeout=1)
-                connection.request("GET", "/api/session", headers=LOGIN)
-                if connection.getresponse().status < 500:
-                    break
-            except (OSError, http.client.HTTPException):
-                pass
-            finally:
-                connection.close()
-            time.sleep(.005)
+        wait_until_ready(ADDRESS, AGENTS[agent][2], 60)
         times = [time.monotonic()]
         for _ in range(2):
             send(host, int(port), f"/open/{run}/{TASK}", {}, 30)
@@ -95,7 +101,10 @@ def main() -> None:
             start(agent, run)
             started = time.monotonic()
             print("go", file=helper.stdin, flush=True)
-            ready, first, first_end, again, again_end = json.loads(helper.stdout.readline())
+            line = helper.stdout.readline()
+            if not line:
+                sys.exit("the measurement failed, see the error above")
+            ready, first, first_end, again, again_end = json.loads(line)
         finally:
             subprocess.run(["podman", "rm", "-f", "-t", "0", "start-time"],
                            stdout=subprocess.DEVNULL, check=False)
