@@ -49,6 +49,20 @@ class Office(unittest.TestCase):
     def logged(self, name="run1/task1"):
         return [json.loads(x) for x in (self.logs / f"{name}.jsonl").read_text().splitlines()]
 
+    def test_a_service_keeps_its_address_and_gets_the_task_that_is_open(self):
+        path = "/mcp/run1/current"
+        self.assertIn("tools", self.rpc("initialize", path=path)["result"]["capabilities"])
+        with self.assertRaises(urllib.error.HTTPError) as error:
+            self.call(LOOK, path)
+        error.exception.close()
+        self.assertEqual(error.exception.code, 409)
+        for name in ("task1", "task2"):
+            self.assertEqual(self.post(f"/open/run1/{name}", {})[0], 202)
+            self.assertFalse(self.call(LOOK, path)[1])  # task2 has fresh data
+            self.assertFalse(self.call(DELETE, path)[1])
+            self.assertEqual(len(self.logged(f"run1/{name}")), 2)
+        self.assertFalse((self.logs / "run1/current.jsonl").exists())
+
     def test_the_handshake_keeps_the_version_of_the_client(self):
         answer = self.rpc("initialize", {"protocolVersion": "2025-06-18"})
         self.assertEqual(answer["id"], 7)

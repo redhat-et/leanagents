@@ -24,6 +24,10 @@ download it at a fixed commit and don't copy it into this repository.
 | `replay.json` | The tool calls of two real runs, for the density test |
 | `scripts/replay.py` | Writes `replay.json`, and checks the calls of a density test |
 | `scripts/mock_office.py` | A mock model that repeats these calls |
+| `scripts/run-service.sh` | Many agents as services that mostly wait, on a Linux server |
+| `scripts/serve-agent.sh` | Runs in the container: starts the agent as a service |
+| `scripts/service_load.py` | Sends tasks to these agents and reports the result |
+| `scripts/start_time.py` | Measures the time from the start of a container to the first answer |
 | `scripts/test_*.py` | Tests for the scripts |
 
 ## Run it
@@ -90,10 +94,33 @@ Many agents on one server, with a mock model that repeats real runs. See
 [podman-density.md](../cuad/podman-density.md#office-tasks) and the
 [plan](../../docs/office-density-plan.md).
 
+## Agents that mostly wait
+
+Each agent runs as a service and gets a task about every two minutes. See the
+[plan](../../docs/waiting-agents-plan.md). Prepare the two servers as for the density test,
+including HTTPS, and then run on the server for the agents:
+
+```bash
+export LLM_BASE_URL=https://MOCK_SERVER:8080/v1 OFFICE=MOCK_SERVER:8090 CA_DIR=...
+PAUSE=0 WARM_UP=0 scripts/run-service.sh tarvik 1   # one agent alone, all tasks
+scripts/run-service.sh tarvik 100
+python3 scripts/service_load.py report results/ALONE results/RUN
+python3 scripts/start_time.py tarvik 10             # with nothing else running
+```
+
+**Raise the limit for inotify before you start more than 40 OpenCode agents.** The default is
+128 instances per user, and each of these agents needs 3. Without them, OpenCode accepts tasks
+but never finishes them, and its log shows no error:
+
+```bash
+sudo sysctl -w fs.inotify.max_user_instances=4096
+```
+
 ## Tests
 
 ```bash
 uv run scripts/test_office_server.py
 uv run scripts/test_grade.py
 uv run scripts/test_replay.py
+uv run scripts/test_service_load.py
 ```
