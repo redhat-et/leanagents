@@ -10,6 +10,9 @@ after another. The server writes every call to LOGS/RUN/TASK.jsonl for grade.py.
 
 It has no login. Use it only in a test network.
 
+An agent that runs as a service keeps one address for all tasks: /mcp/RUN/current. Before each
+task, POST /open/RUN/TASK says which task that is.
+
 With --cache, it remembers its answers. In a density test, all agents repeat the same calls,
 and the server should not become the limit.
 
@@ -29,7 +32,7 @@ from pathlib import Path
 from workbench import actions, all_tools, evaluation, state
 
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26")
-ADDRESS = re.compile(r"/mcp/([A-Za-z0-9_-]+)/([A-Za-z0-9_-]+)")
+ADDRESS = re.compile(r"/(mcp|open)/([A-Za-z0-9_-]+)/([A-Za-z0-9_-]+)")
 MAX_BODY = 1024 * 1024
 
 
@@ -119,16 +122,19 @@ class Office:
         self.cache: dict | None = {} if cache else None
         self.open: dict[str, tuple[str, Task]] = {}
 
-    def task(self, run: str, name: str) -> Task:
+    def task(self, run: str, name: str) -> Task | None:
+        """Return a task with its data. "current" is the open one, if there is one."""
         with self.lock:
             current = self.open.get(run)
+            if name == "current":
+                return current[1] if current else None
             if current is None or current[0] != name:
                 current = (name, Task(self.logs / run / f"{name}.jsonl", self.cache))
                 self.open[run] = current
             return current[1]
 
 
-def answer(task: Task, method: str, params: dict) -> dict | None:
+def answer(task: Task | None, method: str, params: dict) -> dict | None:
     """Return the result of one MCP request, or None for an unknown method."""
     if method == "initialize":
         asked = params.get("protocolVersion")
@@ -165,12 +171,18 @@ class Handler(BaseHTTPRequestHandler):
         address = ADDRESS.fullmatch(self.path)
         if not address:
             return self.reply(404)
+        kind, run, name = address.groups()
+        if kind == "open":
+            self.office.task(run, name)
+            return self.reply(202)
         try:
             request = json.loads(raw)
             method, params = request["method"], request.get("params") or {}
         except (ValueError, KeyError, TypeError, AttributeError):
             return self.reply(400)
-        task = self.office.task(*address.groups())
+        task = self.office.task(run, name)
+        if task is None and method == "tools/call":
+            return self.reply(409)
         if "id" not in request:
             return self.reply(202)
         result = answer(task, method, params)

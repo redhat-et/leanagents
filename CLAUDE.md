@@ -18,6 +18,7 @@ and request that. We compare runtimes, not models.
 | `docs/openshell-plan.md` | The plan for the OpenShell measurement, done |
 | `docs/podman-density-plan.md` | The plan for the density test on one server, done |
 | `docs/office-density-plan.md` | The plan for the density test with office work, done |
+| `docs/waiting-agents-plan.md` | The plan for agents that mostly wait, done |
 | `docs/results/` | One file per finished set of runs |
 | `bench/cuad/` | The benchmark kit; its `README.md` has all commands |
 | `bench/workbench/` | The second use case: office work through an API (MCP) |
@@ -25,7 +26,7 @@ and request that. We compare runtimes, not models.
 | `bench/*/results/` | Raw output, not in Git |
 | `patches/` | Tarvik patches, already merged as PRs 151, 152 and 153 |
 
-## Status on 2026-12-28
+## Status on 2026-12-29
 
 - The homelab runs and the OpenShift runs are done. Results are in
   `docs/results/`.
@@ -45,6 +46,9 @@ and request that. We compare runtimes, not models.
 - Office work on one server with Podman: 7 OpenCode or 150 Tarvik agents for a real model. With a
   mock model over HTTPS, 7 or 300. Runs over plain HTTP (500 Tarvik) hide half of Tarvik's CPU use.
   So 12 or 265 are valid only for work like contracts. See `docs/results/2026-12-28-office-density.md`.
+- Agents that mostly wait, one office task every 2 minutes: 42 OpenCode or 800 Tarvik agents on
+  one server. Memory is the limit. More than 40 OpenCode agents need a higher inotify limit.
+  See `docs/results/2026-12-29-waiting-agents.md`.
 - Questions about databases through a shell (BIRD), single agents on a Mac: same memory as with
   contracts, but about 60% more CPU for Tarvik and 26% more for OpenCode, without one very slow
   query per OpenCode run. See `docs/results/2026-12-27-bird.md`.
