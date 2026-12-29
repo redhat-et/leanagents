@@ -46,9 +46,9 @@ and request that. We compare runtimes, not models.
 - Office work on one server with Podman: 7 OpenCode or 150 Tarvik agents for a real model. With a
   mock model over HTTPS, 7 or 300. Runs over plain HTTP (500 Tarvik) hide half of Tarvik's CPU use.
   So 12 or 265 are valid only for work like contracts. See `docs/results/2026-12-28-office-density.md`.
-- Agents that mostly wait, one office task every 2 minutes: 800 Tarvik agents on one server, and at
-  least 40 OpenCode. Memory is the limit. The inotify default stopped OpenCode at 40, not the
-  hardware. See `docs/results/2026-12-29-waiting-agents.md`.
+- Agents that mostly wait, one office task every 2 minutes: 42 OpenCode or 800 Tarvik agents on
+  one server. Memory is the limit. More than 40 OpenCode agents need a higher inotify limit.
+  See `docs/results/2026-12-29-waiting-agents.md`.
 - Questions about databases through a shell (BIRD), single agents on a Mac: same memory as with
   contracts, but about 60% more CPU for Tarvik and 26% more for OpenCode, without one very slow
   query per OpenCode run. See `docs/results/2026-12-27-bird.md`.
@@ -59,9 +59,8 @@ and request that. We compare runtimes, not models.
 
 ## Next steps
 
-1. Find the highest number of waiting OpenCode agents with a higher inotify limit.
-2. Decide whether the density test also needs the questions about databases.
-3. Confirm the numbers for one server with a real model.
+1. Decide whether the density test also needs the questions about databases.
+2. Confirm the numbers for one server with a real model.
 
 For OpenShell runs, use the public images `quay.io/panni/clerk-tarvik:0.23.0` and
 `quay.io/panni/clerk-opencode:2.6.7`. Build them again when the prompt, the contracts or

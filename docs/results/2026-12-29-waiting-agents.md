@@ -1,8 +1,7 @@
 # Agents that mostly wait on one server, 2026-12-29
 
-**When agents mostly wait for work, 800 agents with Tarvik fit on one server, and at least 40 with
-OpenCode.** We tested no higher valid number with OpenCode, because a Linux setting stopped it first.
-From its memory use, we expect about 43. Memory is the limit for both, not CPU.
+**When agents mostly wait for work, 42 agents with OpenCode or 800 with Tarvik fit on one server.**
+Memory is the limit for both, not CPU.
 
 The agents run as services, each in its own container. Each gets an office task about every two
 minutes, so 5% to 7% of them work at the same time. The [plan](../waiting-agents-plan.md) describes the
@@ -24,12 +23,20 @@ stays available. The highest number must pass twice.
 | Tarvik 900 | fails on memory | 8,379 | 0 | 0.99 | 1.00 | 819 MiB | 4% |
 | Tarvik 900, repeat | fails on memory | 8,379 | 0 | 0.99 | 1.00 | 800 MiB | 3% |
 | Tarvik 950 | fails on memory | 8,804 | 0 | 0.99 | 1.00 | 917 MiB | 4% |
-| **OpenCode 40** | passes | 372 | 0 | 1.00 | 1.00 | 2,628 MiB | 7% |
+| OpenCode 40 | passes | 372 | 0 | 1.00 | 1.00 | 2,628 MiB | 7% |
 | OpenCode 40, repeat | passes | 372 | 0 | 1.00 | 1.00 | 2,551 MiB | 6% |
-| OpenCode 42 | not valid, see below | 378 | 26 | 1.00 | 1.03 | 2,064 MiB | 8% |
+| OpenCode 42, default inotify limit | not valid, see below | 378 | 26 | 1.00 | 1.03 | 2,064 MiB | 8% |
+| **OpenCode 42** | passes | 390 | 0 | 1.00 | 1.00 | 1,625 MiB | 7% |
+| OpenCode 42, repeat | passes | 390 | 0 | 1.00 | 1.00 | 1,907 MiB | 7% |
+| OpenCode 43 | passes | 404 | 0 | 1.00 | 1.00 | 1,553 MiB | 7% |
+| OpenCode 43, repeat | fails on memory | 404 | 0 | 1.00 | 1.00 | 1,047 MiB | 7% |
+| OpenCode 44 | fails on memory | 416 | 0 | 1.00 | 1.00 | 1,119 MiB | 7% |
 
-- **Tarvik fails only on the memory reserve.** Also with 950 agents, all tasks ended without an error
-  and without a delay. The server was far from busy.
+- **Both agents fail only on the memory reserve.** Also with 950 Tarvik or 44 OpenCode agents, all
+  tasks ended without an error and without a delay. The server was far from busy.
+- **43 OpenCode agents are at the edge.** They passed once with 9 MiB to spare. In the repeat, the
+  available memory fell by about 600 MiB in 20 seconds. The server's log shows no other job at that
+  time, so a likely reason is that several agents needed more memory at once.
 - **Agents made the same calls as in the recorded runs,** in all tasks that ended.
 - **950 agents left more memory than 900.** We can't explain this difference of about 100 MiB. It
   doesn't change the result, because both are far below the limit.
@@ -38,14 +45,14 @@ stays available. The highest number must pass twice.
 Two earlier runs used plain HTTP: 1,000 Tarvik agents failed on memory (364 MiB left, no errors), and
 40 OpenCode agents passed once.
 
-## A setting stopped OpenCode
+## A setting stopped OpenCode first
 
-With 42 agents, the last two never finished a task. The other 40 had no errors. Linux allows 128
-inotify instances for each user by default. Programs use them to watch files. OpenCode needs two for
-each agent, and Podman's `conmon` one.
+In the first run with 42 agents, the last two never finished a task. The other 40 had no errors.
+Linux allows 128 inotify instances for each user by default. Programs use them to watch files.
+OpenCode needs two for each agent, and Podman's `conmon` one.
 
 We checked this on the empty server: when another program held the remaining instances, a single
-OpenCode agent hung in the same way.
+OpenCode agent hung in the same way. Then we raised the limit to 4,096 and repeated the run with 42.
 
 - **This limit is a setting and not the hardware.** One command raises it, see the
   [benchmark kit](../../bench/workbench/README.md#agents-that-mostly-wait).
@@ -55,13 +62,13 @@ OpenCode agent hung in the same way.
 
 ## Memory of a waiting agent
 
-Average for each container, with 800 and 40 agents:
+Average for each container, with 800 and 42 agents:
 
 | | Tarvik | OpenCode |
 | --- | --- | --- |
 | After the start, before any work | 10 MiB | 73 MiB |
-| After 10 tasks | 13 MiB | 279 MiB |
-| At the end of the test | 14 MiB | 296 MiB |
+| After 10 tasks | 13 MiB | 275 MiB |
+| At the end of the test | 14 MiB | 294 MiB |
 | Memory that the server loses for each agent | about 15 MiB | about 275 MiB |
 
 An agent that has worked once needs much more than a fresh one, above all with OpenCode. A test with
@@ -108,7 +115,7 @@ times on the empty server, with the image already there:
 | | Predicted | Measured |
 | --- | --- | --- |
 | Tarvik | 1,000 | 800 |
-| OpenCode | 40 | At least 40 |
+| OpenCode | 40 | 42 |
 
 We predicted too many Tarvik agents. In the first trial, a container used 8 MiB after 10 tasks. On the
 server it was 13 MiB, and still growing a little during the test.
