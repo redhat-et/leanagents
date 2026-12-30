@@ -15,6 +15,7 @@ and request that. We compare runtimes, not models.
 | Path | Content |
 | --- | --- |
 | `docs/cuad-benchmark-plan.md` | The plan, fairness rules and phases. Read it first. |
+| `docs/reference-architecture.md` | Which components to choose, and which combinations we tested |
 | `docs/openshell-plan.md` | The plan for the OpenShell measurement, done |
 | `docs/podman-density-plan.md` | The plan for the density test on one server, done |
 | `docs/office-density-plan.md` | The plan for the density test with office work, done |
