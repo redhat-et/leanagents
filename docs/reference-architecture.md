@@ -15,22 +15,22 @@ Answer the questions from top to bottom. Each answer adds one component.
 
 ```mermaid
 flowchart TD
-    start([Many agents, each with its own prompt, skills and tools]) --> place{Do you already use OpenShift?}
-    place -- Yes --> ocp[OpenShift]
-    place -- Not yet --> server[One server: Podman and Quadlets]
-    ocp --> code{Does the agent run code or commands that you don't trust?}
-    server --> code
-    code -- Yes --> sandbox[Add a sandbox: OpenShell]
-    code -- No --> nosandbox[No sandbox: more agents fit]
-    sandbox --> user{Does the agent act for a user, or need its own rights?}
-    nosandbox --> user
-    user -- Yes --> identity[Add identity: SPIRE and a token issuer]
-    user -- No --> secrets[Give it keys as secrets]
-    identity --> change{How do changes reach the agents?}
-    secrets --> change
-    change -- From Git --> gitops[A GitOps tool]
-    change -- With existing automation --> ansible[Ansible]
-    change -- By hand --> manual[Copy the files]
+    A(["Many agents, each with its own prompt, skills and tools"]) --> B{"Do you already use OpenShift?"}
+    B -->|Yes| B1["OpenShift"]
+    B -->|Not yet| B2["One server: Podman and Quadlets"]
+    B1 --> C{"Does the agent run code or commands that you do not trust?"}
+    B2 --> C
+    C -->|Yes| C1["Add a sandbox: OpenShell"]
+    C -->|No| C2["No sandbox: more agents fit"]
+    C1 --> D{"Does the agent act for a user, or need its own rights?"}
+    C2 --> D
+    D -->|Yes| D1["Add identity: SPIRE and a token issuer"]
+    D -->|No| D2["Give it keys as secrets"]
+    D1 --> E{"How do changes reach the agents?"}
+    D2 --> E
+    E -->|From Git| E1["A GitOps tool"]
+    E -->|With existing automation| E2["Ansible"]
+    E -->|By hand| E3["Copy the files"]
 ```
 
 Not all paths work today. The [table of combinations](#what-we-tested) shows the gaps.
@@ -56,14 +56,14 @@ Three projects hold the parts:
 ## The tested solution: one server without a sandbox
 
 ```text
-Git ──▶ GitOps tool ──▶ Quadlets ──▶ systemd + Podman
-                                          │
-             ┌────────────────────────────┴─┐
-             ▼                              ▼
-      agent of Anna  ─┐              SPIRE (identity)
-      agent of Bob   ─┼─▶ Praxis ──▶ MCP servers ──▶ S3, GitHub, Jira …
-      …              ─┘      │
-                             └─────▶ token issuer (rights)
+Git --> GitOps tool --> Quadlets --> systemd and Podman (run all parts below)
+
+agent of Anna --+
+agent of Bob  --+--> Praxis --+--> MCP servers --> S3, GitHub, Jira ...
+...           --+             |
+       |                      +--> token issuer (rights)
+       v
+ SPIRE (identity)
 ```
 
 1. **One manifest per agent** holds its prompt, skills, MCP servers and limits. `tarvik deploy` turns the
