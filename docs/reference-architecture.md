@@ -15,18 +15,18 @@ Answer the questions from top to bottom. Each answer adds one component.
 
 ```mermaid
 flowchart TD
-    A(["Many agents, each with its own prompt, skills and tools"]) --> B{"Do you already use OpenShift?"}
+    A(["Many agents, each with its own prompt, skills and tools"]) --> B{{"Do you already use OpenShift?"}}
     B -->|Yes| B1["OpenShift"]
     B -->|Not yet| B2["One server: Podman and Quadlets"]
-    B1 --> C{"Does the agent run code or commands that you do not trust?"}
+    B1 --> C{{"Does the agent run code or commands that you do not trust?"}}
     B2 --> C
     C -->|Yes| C1["Add a sandbox: OpenShell"]
     C -->|No| C2["No sandbox: more agents fit"]
-    C1 --> D{"Does the agent act for a user, or need its own rights?"}
+    C1 --> D{{"Does the agent act for a user, or need its own rights?"}}
     C2 --> D
     D -->|Yes| D1["Add identity: SPIRE and a token issuer"]
     D -->|No| D2["Give it keys as secrets"]
-    D1 --> E{"How do changes reach the agents?"}
+    D1 --> E{{"How do changes reach the agents?"}}
     D2 --> E
     E -->|From Git| E1["A GitOps tool"]
     E -->|With existing automation| E2["Ansible"]
